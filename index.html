@@ -357,7 +357,7 @@ function mostrarCatalogoCards(){
  catalogo.forEach(function(s){
   var info=s.id==='teste-omec'?{tipo:'Sobrevivência • Zumbis',cor:'#7cc39c',tags:['Atributos','PR','Recursos','Inventário']}:
    s.id==='teste-brutal'?{tipo:'Terror • Slasher',cor:'#df7774',tags:['Sobreviventes','Arquétipos','Pilha de dados','Assassino']}:
-   {tipo:'Sistema personalizado',cor:'#dfba79',tags:[s.campos.length+' campos','Local neste aparelho']};
+   {tipo:'Sistema personalizado',cor:'#dfba79',tags:[s.campos.length+' campo(s)','Local neste aparelho']};
   var card=document.createElement('article');card.className='system-card';card.style.setProperty('--accent',info.cor);
   var label=document.createElement('p');label.className='system-type';label.textContent=info.tipo;card.appendChild(label);
   var h=document.createElement('h3');h.textContent=s.nome;card.appendChild(h);
@@ -391,8 +391,8 @@ function mostrarDefinicao() {
   var s=sistema(document.getElementById('editarSistema').value), area=document.getElementById('definicaoSistema'); area.replaceChildren();
   if (!s) return;
   var p=document.createElement('p'); p.textContent=s.campos.map(function(c){return c.categoria+': '+c.nome;}).join(' • '); area.appendChild(p);
-  document.getElementById('nomeCampoSistema').disabled=s.id==='teste-omec';
-  document.getElementById('msgSistemas').textContent=s.id==='teste-omec'?'Modelo mínimo de teste, sem livro ou texto de regras. Crie outro sistema para configurar os seus campos.':'';
+  document.getElementById('nomeCampoSistema').disabled=(s.id==='teste-omec'||s.id==='teste-brutal');
+  document.getElementById('msgSistemas').textContent=(s.id==='teste-omec'||s.id==='teste-brutal')?'Modelo de teste, sem livro ou texto de regras. Crie outro sistema para configurar os seus campos.':'';
 }
 function criarSistema() {
   var input=document.getElementById('nomeSistemaNovo'), nome=input.value.trim();
@@ -405,7 +405,7 @@ function criarSistema() {
 }
 function adicionarCampoSistema() {
   var s=sistema(document.getElementById('editarSistema').value), nome=document.getElementById('nomeCampoSistema').value.trim();
-  if (!s || s.id==='teste-omec') {document.getElementById('msgSistemas').textContent='Crie ou escolha um sistema próprio para editar.'; return;}
+  if (!s || s.id==='teste-omec' || s.id==='teste-brutal') {document.getElementById('msgSistemas').textContent='Crie ou escolha um sistema próprio para editar.'; return;}
   if (!nome || s.campos.some(function(c){return c.nome.toLowerCase()===nome.toLowerCase();})) {document.getElementById('msgSistemas').textContent='Digite um nome diferente dos campos existentes.';return;}
   if (s.campos.length>=50) {document.getElementById('msgSistemas').textContent='Limite de 50 campos neste teste.';return;}
   // Capture before rebuilding so already entered character values are not lost.
@@ -438,9 +438,7 @@ function renderSistema(f) {
       }else{e=document.createElement(c.tipo==='textarea'?'textarea':'input');if(c.tipo!=='textarea')e.type=c.tipo;}
       e.dataset.campoSistema=c.id;e.value=valores[c.id]==null?'':valores[c.id];e.maxLength=1800;l.appendChild(e);grid.appendChild(l);
       if(c.id==='papel')e.onchange=function(){
-        var current={};try{current=JSON.parse(f.valoresSistemas||'{}');}catch(_){}var currentValues=current[sid]||{};
-        document.querySelectorAll('[data-campo-sistema]').forEach(function(el){currentValues[el.dataset.campoSistema]=el.value;});
-        currentValues.papel=e.value;current[sid]=currentValues;f.valoresSistemas=JSON.stringify(current);fichas[atual]=f;gravar();renderSistema(f);
+        var atualizada=lerTela();fichas[atual]=atualizada;gravar();renderSistema(atualizada);
       };
     });
     section.appendChild(grid);area.appendChild(section);
