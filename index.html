@@ -21,6 +21,7 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
 [hidden]{display:none!important}.menu a[aria-current="page"]{background:#39303a;border-color:#85645b;color:white}.area-hub{min-width:0}.area-hub>details.ajuda{margin-bottom:16px} #avisoFicha{display:none;background:#24523c;color:#e7fff0;padding:10px;border-radius:10px;text-align:center;margin:10px 0} #aviso{display:none;background:#24523c;color:#e7fff0;padding:10px;border-radius:10px;text-align:center}
 .library-note{background:#1d2825;border:1px solid #385547;border-radius:12px;color:#c9e3d4;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:15px}.library-title{margin:22px 0 8px}.book-author{color:#cbd5e0!important;font-weight:700}.book-license{font-size:12px!important;border-left:2px solid var(--accent);padding-left:9px;margin-top:auto!important}.book-actions{margin-top:8px}.official-link{color:#f2c47e;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #6a5634;background:#2a251d;border-radius:10px;padding:10px 12px;margin-top:8px;font-weight:750;font-size:13px}.book-actions .official-link{width:100%}.official-link:hover{background:#403520}.saved-books{display:grid;gap:8px}.saved-book{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;background:#101720;border:1px solid #34404d;border-radius:12px;padding:12px}.saved-book p{margin:4px 0 0}.remove-book{width:auto;margin:0;background:#282f39;border-color:#4a5562;padding:9px 12px}.library-empty{color:#aab4c2;font-size:13px;background:#101720;padding:14px;border:1px dashed #3b4653;border-radius:12px}@media(max-width:560px){.saved-book{grid-template-columns:1fr 1fr}.saved-book>div{grid-column:1/-1}.saved-book .official-link,.saved-book .remove-book{width:100%}}
  .filtros-biblioteca{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filtros-biblioteca button{width:auto;margin:0;padding:9px 12px;background:#27313d;border-color:#465261}.filtros-biblioteca button[aria-pressed="true"]{background:#9b3b40;border-color:#df7370}.filtro-descricao{color:var(--muted);font-size:13px}
+.file-row{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#101720;border:1px solid #34404d;border-radius:12px;padding:12px;margin:8px 0}.file-row>span{flex:1;min-width:min(100%,220px);overflow-wrap:anywhere}.file-row>button{width:auto;margin:0;padding:9px 12px}.file-actions{display:grid;gap:9px;width:100%;padding:12px;background:#202a35;border:1px solid #536173;border-radius:10px}.file-actions[hidden]{display:none!important}.file-actions label{margin:0}.file-actions .file-action-buttons{display:flex;gap:8px;flex-wrap:wrap}.file-actions .file-action-buttons button{width:auto;margin:0}.file-actions .move-file{background:#24654e;border-color:#4b9d78}.file-actions .delete-file{background:#51282b;border-color:#a75255}.search-empty{padding:14px;border:1px dashed #3b4653;border-radius:10px;color:#c8d0da}
  #morto{display:none;background:#30191d;color:#f6a8a6;padding:10px;border-radius:10px;text-align:center;margin-top:10px}
 </style>
 </head>
@@ -87,11 +88,14 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
     <div class="panel-head"><div><p class="kicker">Sua coleção</p><h2>Biblioteca</h2><p>Organize suas referências e seus arquivos em categorias.</p></div></div>
     <div class="library-note">Livros da loja são <b>links oficiais</b>, não cópias. Seus arquivos ficam só neste navegador: não sincronizam, não são enviados à mesa e podem sumir se você limpar os dados. Guarde os originais.</div>
     <div id="filtrosBiblioteca" class="filtros-biblioteca" aria-label="Categorias da biblioteca"></div>
+    <label>Buscar arquivo pelo nome <input id="buscarArquivo" type="search" placeholder="Ex.: mapa, nome do livro, token…" autocomplete="off"></label>
+    <p class="pequeno">Clique com o botão direito num arquivo para mover ou excluir. No celular, use o botão <b>⋯ Ações</b>.</p>
     <div id="secaoLivrosSalvos"><h3 class="library-title">Meus livros da loja</h3><div id="minhaBibliotecaLivros" class="saved-books"></div><p class="pequeno">Adicione referências na <a href="#loja">Loja</a>.</p></div>
   </section>
 
   <section class="panel" id="novidades">
     <div class="panel-head"><div><p class="kicker">Diário do projeto</p><h2>Novidades do site</h2><p>O que foi publicado e o que ainda está em desenvolvimento.</p></div></div>
+    <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Ações e busca na biblioteca</h3><p>Encontre arquivos pelo nome e use o botão Ações ou o clique direito para movê-los entre categorias ou excluir. Os arquivos permanecem locais.</p></article>
     <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Regras da casa e exclusão de fichas</h3><p>Notas de regras da casa por sistema são locais e não alteram o livro original. O botão de apagar ficha ficou mais claro; confirme antes de excluir.</p></article>
     <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Loja e biblioteca por categorias</h3><p>Loja de links para materiais gratuitos nas fontes oficiais; filtros para livros, tokens de NPC, fichas, mobílias, locomoções/decorações, boss, mapas e outros. Arquivos guardados continuam locais a este navegador.</p></article>
     <article class="system-card" style="--accent:#e4ba72;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>App instalado</h3><p>O manifesto agora pede tela cheia nos dispositivos compatíveis. O sistema e o navegador podem continuar mostrando as barras; depende do aparelho e da forma de instalação.</p></article>
@@ -528,6 +532,14 @@ document.getElementById('sistemaSelecionado').onchange=function(){
 var filtroBiblioteca='Todos';
 var categoriasBiblioteca=['Todos','Livro de regras','Token de NPC','Ficha de personagem','Mobílias','Locomoções / decorações','Boss','Mapa','Outros'];
 function categoriaNoFiltro(item){var c=item.categoria||'Outro';if(filtroBiblioteca==='Todos')return true;if(filtroBiblioteca==='Token de NPC')return c==='Token de NPC'||c==='Token'||c==='NPC';if(filtroBiblioteca==='Outros')return categoriasBiblioteca.indexOf(c)===-1 && c!=='Token' && c!=='NPC';return c===filtroBiblioteca;}
+document.getElementById('buscarArquivo').addEventListener('input',listarArquivos);
+function fecharMenusArquivo(exceto){document.querySelectorAll('.file-actions').forEach(function(m){if(m!==exceto){m.hidden=true;var b=m.parentElement.querySelector('[aria-expanded]');if(b)b.setAttribute('aria-expanded','false');}});}
+function mudarCategoriaArquivo(item,categoria){var msg=document.getElementById('msgArquivos');if(!categoria||categoria===item.categoria){msg.textContent='Escolha uma categoria diferente da atual.';return;}
+ abrirBiblioteca().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('arquivos','readwrite');tx.objectStore('arquivos').put(Object.assign({},item,{categoria:categoria}));tx.oncomplete=function(){db.close();resolve();};tx.onerror=tx.onabort=function(){var e=tx.error;db.close();reject(e);};});}).then(function(){msg.textContent='Arquivo movido para “'+categoria+'”.';listarArquivos();}).catch(function(){msg.textContent='Não foi possível mover o arquivo.';});
+}
+function excluirArquivoBiblioteca(item){if(!confirm('Excluir “'+item.nome+'” deste aparelho? Esta ação não pode ser desfeita.'))return;
+ abrirBiblioteca().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('arquivos','readwrite');tx.objectStore('arquivos').delete(item.id);tx.oncomplete=function(){db.close();resolve();};tx.onerror=tx.onabort=function(){var e=tx.error;db.close();reject(e);};});}).then(function(){document.getElementById('msgArquivos').textContent='Arquivo excluído deste aparelho.';listarArquivos();}).catch(function(){document.getElementById('msgArquivos').textContent='Não foi possível excluir o arquivo.';});
+}
 function montarFiltrosBiblioteca(){var area=document.getElementById('filtrosBiblioteca');area.replaceChildren();categoriasBiblioteca.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c==='Livro de regras'?'Livros':c;b.setAttribute('aria-pressed',String(c===filtroBiblioteca));b.onclick=function(){filtroBiblioteca=c;montarFiltrosBiblioteca();document.getElementById('secaoLivrosSalvos').hidden=c!=='Todos'&&c!=='Livro de regras';if(c!=='Todos'&&c!=='Outros')document.getElementById('categoriaArquivo').value=c;else if(c==='Outros')document.getElementById('categoriaArquivo').value='Outro';listarArquivos();};area.appendChild(b);});}
 montarFiltrosBiblioteca();
 // Files are stored as Blobs in the browser only; never in GitHub or Firebase.
@@ -551,20 +563,32 @@ function adicionarArquivos() {
     });
   }).then(function(){input.value='';msg.textContent=arqs.length+' arquivo(s) guardado(s) neste navegador.';listarArquivos();}).catch(function(){msg.textContent='Não foi possível salvar. Pode faltar espaço ou o navegador pode bloquear armazenamento.';});
 }
+var pedidoListagem=0;
 function listarArquivos() {
+  var pedido=++pedidoListagem;
   abrirBiblioteca().then(function(db){
     var tx=db.transaction('arquivos','readonly'), req=tx.objectStore('arquivos').getAll();
     req.onsuccess=function(){
+      if(pedido!==pedidoListagem){db.close();return;}
       var area=document.getElementById('listaArquivos'); area.replaceChildren();
-      var encontrados=req.result.filter(categoriaNoFiltro);if(!encontrados.length){var vazio=document.createElement('p');vazio.className='library-empty';vazio.textContent='Nenhum arquivo nesta categoria.';area.appendChild(vazio);}
+      var termo=(document.getElementById('buscarArquivo').value||'').trim().toLocaleLowerCase('pt-BR');
+      var encontrados=req.result.filter(function(item){return categoriaNoFiltro(item)&&(!termo||String(item.nome||'').toLocaleLowerCase('pt-BR').includes(termo));});
+      if(!encontrados.length){var vazio=document.createElement('p');vazio.className='search-empty';vazio.textContent=termo?'Nenhum arquivo com esse nome nesta categoria. Tente “Todos” ou limpe a busca.':'Nenhum arquivo nesta categoria.';area.appendChild(vazio);}
       encontrados.forEach(function(item){
-        var linha=document.createElement('div'), label=document.createElement('span');
-        label.textContent=item.categoria+' — '+item.nome+' ('+(item.arquivo.size/1048576).toFixed(2)+' MB)'; linha.appendChild(label);
+        var linha=document.createElement('div');linha.className='file-row';linha.tabIndex=0;linha.setAttribute('aria-label',item.nome+'. Clique com botão direito ou use Ações para mover ou excluir.');
+        var label=document.createElement('span');label.textContent=(item.categoria||'Outro')+' — '+item.nome+' ('+(item.arquivo.size/1048576).toFixed(2)+' MB)';linha.appendChild(label);
         var abrir=document.createElement('button'); abrir.type='button'; abrir.className='cinza'; abrir.textContent='Baixar arquivo';
         abrir.onclick=function(){var url=URL.createObjectURL(item.arquivo), a=document.createElement('a');a.href=url;a.download=item.nome;a.click();setTimeout(function(){URL.revokeObjectURL(url);},30000);}; linha.appendChild(abrir);
-        var apagar=document.createElement('button'); apagar.type='button'; apagar.className='cinza'; apagar.textContent='Excluir do aparelho';
-        apagar.onclick=function(){if(!confirm('Excluir '+item.nome+' da biblioteca deste navegador?'))return; abrirBiblioteca().then(function(d){var t=d.transaction('arquivos','readwrite');t.objectStore('arquivos').delete(item.id);t.oncomplete=function(){d.close();listarArquivos();};t.onerror=function(){document.getElementById('msgArquivos').textContent='Não foi possível excluir.';};});};
-        linha.appendChild(apagar); area.appendChild(linha);
+        var acoesBtn=document.createElement('button');acoesBtn.type='button';acoesBtn.className='cinza';acoesBtn.textContent='⋯ Ações';acoesBtn.setAttribute('aria-expanded','false');linha.appendChild(acoesBtn);
+        var menu=document.createElement('div');menu.className='file-actions';menu.hidden=true;menu.setAttribute('role','group');menu.setAttribute('aria-label','Ações para '+item.nome);
+        var labelMove=document.createElement('label');labelMove.textContent='Mover para categoria';var select=document.createElement('select');
+        ['Livro de regras','Token de NPC','Ficha de personagem','Mobílias','Locomoções / decorações','Boss','Mapa','Token','NPC','Outro'].forEach(function(c){var op=document.createElement('option');op.value=c;op.textContent=c;if(c===(item.categoria||'Outro'))op.selected=true;select.appendChild(op);});labelMove.appendChild(select);menu.appendChild(labelMove);
+        var botoes=document.createElement('div');botoes.className='file-action-buttons';var mover=document.createElement('button');mover.type='button';mover.className='move-file';mover.textContent='Mover arquivo';mover.onclick=function(){mudarCategoriaArquivo(item,select.value);};botoes.appendChild(mover);
+        var apagar=document.createElement('button');apagar.type='button';apagar.className='delete-file';apagar.textContent='Excluir arquivo';apagar.onclick=function(){excluirArquivoBiblioteca(item);};botoes.appendChild(apagar);menu.appendChild(botoes);linha.appendChild(menu);
+        function alternarMenu(){var abrirMenu=menu.hidden;fecharMenusArquivo(menu);menu.hidden=!abrirMenu;acoesBtn.setAttribute('aria-expanded',String(abrirMenu));}
+        acoesBtn.onclick=function(e){e.stopPropagation();alternarMenu();};linha.addEventListener('contextmenu',function(e){e.preventDefault();fecharMenusArquivo(menu);if(menu.hidden){menu.hidden=false;acoesBtn.setAttribute('aria-expanded','true');}});
+        linha.addEventListener('keydown',function(e){if((e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10'))){e.preventDefault();alternarMenu();}});
+        area.appendChild(linha);
       }); db.close();
     }; req.onerror=function(){db.close();};
   }).catch(function(){document.getElementById('msgArquivos').textContent='Biblioteca indisponível neste navegador.';});
