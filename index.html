@@ -33,7 +33,7 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
     <p>Fichas e ferramentas para construir histórias do seu jeito.</p>
   </header>
   <nav class="menu" aria-label="Menu principal">
-    <a href="#catalogoSistemas">✧ Sistemas</a><a href="#loja">◇ Loja</a><a href="#livrosRegras">▤ Biblioteca</a><a href="#personagens">♙ Personagens</a><a href="#ferramentas">⚒ Ferramentas</a><a href="#musica">♫ Música</a><a href="#sessaoMesa">⌂ Mesa</a><a href="#login">☻ Conta</a>
+    <a href="#catalogoSistemas">✧ Sistemas</a><a href="#loja">◇ Loja</a><a href="#livrosRegras">▤ Biblioteca</a><a href="#novidades">✦ Novidades</a><a href="#personagens">♙ Personagens</a><a href="#ferramentas">⚒ Ferramentas</a><a href="#musica">♫ Música</a><a href="#sessaoMesa">⌂ Mesa</a><a href="#login">☻ Conta</a>
   </nav>
 
   <details class="ajuda">
@@ -45,7 +45,7 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
     <h3>Parte 1: o que já funciona <span class="tag ok">pronto</span></h3>
     <ol>
       <li><b>Entrar:</b> use o Google ou crie conta com e-mail e senha. Sem entrar, a ficha fica só neste aparelho.</li>
-      <li><b>Personagem:</b> crie quantos quiser com <b>Novo</b>. Troque entre eles na lista. <b>Excluir</b> pede confirmação.</li>
+      <li><b>Personagem:</b> crie quantos quiser com <b>Novo</b>, troque pela lista e toque em <b>Apagar ficha</b> para remover a ficha selecionada (confirme tocando de novo).</li>
       <li><b>Ficha simples:</b> nome, vida, atributos, inventário, anotações e até 10 campos extras. A área Sistemas cria fichas de teste só neste navegador.</li>
       <li><b>Arquivos:</b> a biblioteca de teste guarda arquivos apenas neste navegador. Não compartilha nem sincroniza.</li>
       <li><b>Música:</b> guarde links por sessão; ao abrir um, ele vai para o Spotify ou outro player. O áudio não é tocado nem sincronizado pelo RPG Hub.</li>
@@ -90,6 +90,16 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
     <div id="secaoLivrosSalvos"><h3 class="library-title">Meus livros da loja</h3><div id="minhaBibliotecaLivros" class="saved-books"></div><p class="pequeno">Adicione referências na <a href="#loja">Loja</a>.</p></div>
   </section>
 
+  <section class="panel" id="novidades">
+    <div class="panel-head"><div><p class="kicker">Diário do projeto</p><h2>Novidades do site</h2><p>O que foi publicado e o que ainda está em desenvolvimento.</p></div></div>
+    <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Regras da casa e exclusão de fichas</h3><p>Notas de regras da casa por sistema são locais e não alteram o livro original. O botão de apagar ficha ficou mais claro; confirme antes de excluir.</p></article>
+    <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Loja e biblioteca por categorias</h3><p>Loja de links para materiais gratuitos nas fontes oficiais; filtros para livros, tokens de NPC, fichas, mobílias, locomoções/decorações, boss, mapas e outros. Arquivos guardados continuam locais a este navegador.</p></article>
+    <article class="system-card" style="--accent:#e4ba72;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>App instalado</h3><p>O manifesto agora pede tela cheia nos dispositivos compatíveis. O sistema e o navegador podem continuar mostrando as barras; depende do aparelho e da forma de instalação.</p></article>
+    <article class="system-card" style="--accent:#d15b59;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Proteções iniciais da mesa</h3><p>Geração de código aleatório, validação de links externos e limpeza do painel ao trocar de mesa. Códigos difíceis não substituem uma lista de participantes autorizados.</p></article>
+    <article class="system-card" style="--accent:#e4ba72;min-height:0"><p class="system-type">Em desenvolvimento</p><h3>Chat dentro da mesa</h3><p>A conversa compartilhada ainda não foi ativada. Antes, é preciso restringir e testar o acesso às mesas para que mensagens não fiquem visíveis a quem só conhece o código.</p></article>
+    <p class="pequeno">Esta lista é uma nota de versão simples; não mostra atualizações automaticamente.</p>
+  </section>
+
   <div class="login" id="login">
     <div id="deslogado">
       <b>Entrar</b>
@@ -114,13 +124,15 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
     </label>
     <div class="linha">
       <button type="button" onclick="novo()" style="margin-top:8px;">Novo</button>
-      <button type="button" id="btnExcluir" class="cinza" onclick="excluir()" style="margin-top:8px;">Excluir</button>
+      <button type="button" id="btnExcluir" class="cinza" onclick="excluir()" style="margin-top:8px;" aria-label="Apagar a ficha atual">Apagar ficha</button>
     </div>
+    <p class="pequeno">Apaga a ficha selecionada deste navegador e tenta removê-la somente da mesa cujo código está preenchido. Não apaga cópias em outras mesas.</p>
+    <p class="pequeno" id="estadoExclusao" aria-live="polite"></p>
   </div>
 
   <details class="ajuda" id="configurarSistemas">
     <summary>Configurar sistemas próprios</summary>
-    <p>Crie um sistema e defina seus campos aqui. Sistemas e fichas deste teste ficam só neste navegador.</p>
+    <p>Crie um sistema e defina seus campos aqui. Sistemas, regras da casa e fichas deste teste ficam só neste navegador e não são compartilhados na mesa.</p>
     <label>Nome do novo sistema <input id="nomeSistemaNovo" maxlength="50" placeholder="Ex: Meu RPG"></label>
     <button type="button" onclick="criarSistema()">Criar sistema</button>
     <label>Sistema para configurar <select id="editarSistema"></select></label>
@@ -441,7 +453,11 @@ function mostrarDefinicao() {
   if (!s) return;
   var p=document.createElement('p'); p.textContent=s.campos.map(function(c){return c.categoria+': '+c.nome;}).join(' • '); area.appendChild(p);
   document.getElementById('nomeCampoSistema').disabled=(s.id==='teste-omec'||s.id==='teste-brutal');
-  document.getElementById('msgSistemas').textContent=(s.id==='teste-omec'||s.id==='teste-brutal')?'Modelo de teste, sem livro ou texto de regras. Crie outro sistema para configurar os seus campos.':'';
+  var aviso=document.createElement('p');aviso.className='pequeno';aviso.textContent='Anote suas regras da casa ou lembretes autorais. Isso não altera nem substitui o livro original. Salva neste navegador.';area.appendChild(aviso);
+  var rotulo=document.createElement('label');rotulo.textContent='Regras da casa / notas';var notas=document.createElement('textarea');notas.id='regrasCasaSistema';notas.maxLength=10000;notas.placeholder='Ex.: nesta mesa, a regra X funciona assim...';notas.value=typeof s.regrasCasa==='string'?s.regrasCasa:'';rotulo.appendChild(notas);area.appendChild(rotulo);
+  var estado=document.createElement('p');estado.id='estadoRegrasCasa';estado.className='pequeno';estado.setAttribute('aria-live','polite');area.appendChild(estado);
+  notas.addEventListener('input',function(){var anterior=s.regrasCasa;s.regrasCasa=notas.value.slice(0,10000);try{salvarCatalogo();estado.textContent='Notas salvas neste navegador.';}catch(e){s.regrasCasa=anterior;estado.textContent='Não foi possível salvar. Copie suas notas e confira o espaço do navegador.';}});
+  document.getElementById('msgSistemas').textContent=(s.id==='teste-omec'||s.id==='teste-brutal')?'Modelo de teste. As notas abaixo são suas anotações e não mudam o livro nem as regras automáticas.':'';
 }
 function criarSistema() {
   var input=document.getElementById('nomeSistemaNovo'), nome=input.value.trim();
@@ -475,6 +491,7 @@ function renderSistema(f) {
   var h=document.createElement('h3'); h.textContent=s.nome; area.appendChild(h);
   var descricao=document.createElement('p');descricao.className='sistema-descricao';descricao.textContent=s.descricao||'Ficha configurável localmente.';area.appendChild(descricao);
   var aviso=document.createElement('p');aviso.className='sistema-aviso';aviso.textContent=sid==='teste-omec'?'Ficha de teste, guardada só neste aparelho. PR zerado não significa morte automática; as regras de dano ainda não são automatizadas.':'Ficha de teste local, guardada só neste aparelho. Campos de organização, sem rolagens ou regras automáticas do livro.';area.appendChild(aviso);
+  if(typeof s.regrasCasa==='string' && s.regrasCasa.trim()){var casa=document.createElement('details');casa.className='ajuda';var sum=document.createElement('summary');sum.textContent='Regras da casa / notas';var texto=document.createElement('p');texto.style.whiteSpace='pre-wrap';texto.textContent=s.regrasCasa;casa.appendChild(sum);casa.appendChild(texto);area.appendChild(casa);}
   ['Atributos','Perícias','Recursos','Outros'].forEach(function(cat){
     var grupo=s.campos.filter(function(c){return c.categoria===cat && (!c.mostrarSe || Object.keys(c.mostrarSe).every(function(k){return valores[k]===c.mostrarSe[k];}));}); if(!grupo.length)return;
     var section=document.createElement('section');section.className='grupo-campos';var titulo=document.createElement('h3');titulo.textContent=cat;section.appendChild(titulo);
@@ -697,6 +714,7 @@ function mostra() {
 }
 
 function novo() {
+  confirmando=false; document.getElementById('btnExcluir').textContent='Apagar ficha';
   fichas[atual] = lerTela();
   atual = "p" + Date.now();
   fichas[atual] = {};
@@ -709,13 +727,15 @@ function excluir() {
   var btn = document.getElementById("btnExcluir");
   if (!confirmando) {
     confirmando = true;
-    btn.textContent = "Toque de novo";
-    setTimeout(function () { confirmando = false; btn.textContent = "Excluir"; }, 3000);
+    btn.textContent = "Confirmar apagar";
+    setTimeout(function () { confirmando = false; btn.textContent = "Apagar ficha"; }, 5000);
     return;
   }
   confirmando = false;
-  btn.textContent = "Excluir";
-  if (window.apagarDaMesa) window.apagarDaMesa(atual);
+  btn.textContent = "Apagar ficha";
+  var estado=document.getElementById('estadoExclusao');
+  if (window.apagarDaMesa) window.apagarDaMesa(atual).then(function(msg){estado.textContent=msg;});
+  else estado.textContent='Ficha apagada deste navegador. Não foi possível verificar a mesa.';
   delete fichas[atual];
   var ids = Object.keys(fichas);
   if (ids.length === 0) { atual = "p" + Date.now(); fichas[atual] = {}; }
@@ -726,6 +746,7 @@ function excluir() {
 }
 
 document.getElementById("lista").onchange = function () {
+  confirmando=false; document.getElementById('btnExcluir').textContent='Apagar ficha';
   fichas[atual] = lerTela();
   atual = this.value;
   gravar();
@@ -824,7 +845,7 @@ mostrarLinksMusica();
 mostrarCatalogoCards();
 montarBibliotecaLivros();
 // Separate screens preserve the original elements, handlers and local storage.
-var divisoesHub={catalogoSistemas:['catalogoSistemas','configurarSistemas'],loja:['loja'],livrosRegras:['livrosRegras','arquivos'],personagens:['personagens','areaFicha'],ferramentas:['ferramentas'],musica:['musica'],sessaoMesa:['sessaoMesa'],login:['login']};
+var divisoesHub={catalogoSistemas:['catalogoSistemas','configurarSistemas'],loja:['loja'],livrosRegras:['livrosRegras','arquivos'],novidades:['novidades'],personagens:['personagens','areaFicha'],ferramentas:['ferramentas'],musica:['musica'],sessaoMesa:['sessaoMesa'],login:['login']};
 var areasHub={};var raizHub=document.querySelector('.ficha');
 Object.keys(divisoesHub).forEach(function(key){var bloco=document.createElement('div');bloco.className='area-hub';bloco.setAttribute('data-area',key);bloco.hidden=true;divisoesHub[key].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;if(el.tagName==='DETAILS')el.open=true;bloco.appendChild(el);}});raizHub.appendChild(bloco);areasHub[key]=bloco;});
 var ajudaHub=document.querySelector('details.ajuda:not([id])');if(ajudaHub)areasHub.catalogoSistemas.prepend(ajudaHub);
@@ -919,7 +940,8 @@ window.publicar = function (id, ficha) {
 
 window.apagarDaMesa = function (id) {
   var c = codigoMesa();
-  if (c && usuario) remove(ref(db, "mesas/" + c + "/fichas/" + id)).catch(function () {});
+  if (!c || !usuario) return Promise.resolve('Ficha apagada deste navegador. A mesa não foi alterada: entre na conta e informe seu código antes de apagar.');
+  return remove(ref(db, "mesas/" + c + "/fichas/" + id)).then(function(){return 'Ficha apagada deste navegador e removida da mesa informada (se estava nela).';}).catch(function(){return 'Ficha apagada deste navegador, mas não foi possível remover a cópia da mesa.';});
 };
 
 window.souMestre = function () {
