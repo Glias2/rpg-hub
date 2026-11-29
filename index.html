@@ -940,7 +940,7 @@ window.publicar = function (id, ficha) {
 
 window.apagarDaMesa = function (id) {
   var c = codigoMesa();
-  if (!c || !usuario) return Promise.resolve('Ficha apagada deste navegador. A mesa não foi alterada: entre na conta e informe seu código antes de apagar.');
+  if (!c || !usuario) return Promise.resolve('Ficha apagada deste navegador. Sem conta conectada e código preenchido, qualquer cópia na mesa permanece lá.');
   return remove(ref(db, "mesas/" + c + "/fichas/" + id)).then(function(){return 'Ficha apagada deste navegador e removida da mesa informada (se estava nela).';}).catch(function(){return 'Ficha apagada deste navegador, mas não foi possível remover a cópia da mesa.';});
 };
 
