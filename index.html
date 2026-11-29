@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#70292b">
+<meta name="theme-color" content="#0b0e13">
 <style>
 :root{color-scheme:dark;--bg:#0b0e13;--panel:#141a22;--panel2:#1a222d;--line:#2c3541;--ink:#edf1f5;--muted:#aab4c2;--red:#d15b59;--gold:#e4ba72;--mint:#79c6a3;--radius:18px}
 *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px}
@@ -423,7 +423,11 @@ var exibidoSistema = '';
 var catalogoLivrosGratuitos=[
  {id:'cairn2',titulo:'Cairn — 2ª edição',autor:'Yochai Gal',idioma:'Inglês (site com opções de tradução)',descricao:'RPG de fantasia de exploração. As regras e arquivos oficiais estão disponíveis gratuitamente no site do projeto.',licenca:'Texto: Creative Commons BY-SA 4.0. Confira a licença para cada recurso/arquivo antes de reutilizar.',url:'https://cairnrpg.com/second-edition/'},
  {id:'olddragon2',titulo:'Old Dragon 2 — Regras Básicas',autor:'Old Dragon',idioma:'Português',descricao:'Livro básico de fantasia medieval disponibilizado gratuitamente em versão digital pelo site oficial.',licenca:'Gratuito na fonte oficial; confira os termos antes de reutilizar ou redistribuir.',url:'https://olddragon.com.br/livros/lb1'},
- {id:'ironsworn',titulo:'Ironsworn',autor:'Shawn Tomkin',idioma:'Inglês',descricao:'RPG de fantasia sombria; edição digital gratuita e completa oferecida pelo próprio autor.',licenca:'Gratuito para baixar na página oficial. A página não informa uma licença aberta geral: não redistribuir nem adaptar sem checar os termos.',url:'https://shawn-tomkin.itch.io/ironsworn'}
+ {id:'ironsworn',titulo:'Ironsworn',autor:'Shawn Tomkin',idioma:'Inglês',descricao:'RPG de fantasia sombria; edição digital gratuita e completa oferecida pelo próprio autor.',licenca:'Gratuito para baixar na página oficial. A página não informa uma licença aberta geral: não redistribuir nem adaptar sem checar os termos.',url:'https://shawn-tomkin.itch.io/ironsworn'},
+ {id:'mausritter-br',titulo:'Mausritter — versão brasileira',autor:'Caramelo Jogos',idioma:'Português (Brasil)',descricao:'Página da editora brasileira, com jogo disponível por preço livre (inclui opção gratuita) e materiais oficiais para baixar.',licenca:'A página oferece download por preço livre; isso não concede automaticamente permissão para redistribuir ou adaptar. Consulte os termos específicos de cada arquivo.',url:'https://caramelojogos.itch.io/mausritter'},
+ {id:'all-in-rpg',titulo:'All in RPG',autor:'Herbherth',idioma:'Português (Brasil)',descricao:'RPG narrativo criado pelo autor; a página disponibiliza gratuitamente o livro, regras rápidas e ficha para download.',licenca:'Página do criador indica download gratuito; licença aberta geral do texto não confirmada. Não redistribuir nem adaptar sem verificar termos.',url:'https://herbherth.itch.io/all-in-rpg-pt-br'},
+ {id:'d20age',titulo:'d20age RPG — Livro Base',autor:'Quiral / Caramelo Jogos',idioma:'Português (Brasil)',descricao:'Livro base disponível na página do autor/editora por preço livre (inclui opção gratuita).',licenca:'Preço livre na página oficial; isso não implica licença aberta. Verifique os termos e não redistribua os arquivos.',url:'https://caramelojogos.itch.io/d20age-rpg'},
+ {id:'cairn-ptbr',titulo:'Cairn 1e — versão brasileira',autor:'Rafa Arruda',idioma:'Português (Brasil)',descricao:'Tradução/adaptação brasileira disponibilizada gratuitamente pelo tradutor; a fonte também identifica licença CC BY 4.0 para os assets.',licenca:'A página do tradutor lista CC BY 4.0 para assets; para texto e demais materiais, consulte os termos do projeto Cairn antes de reutilizar. Link apenas, sem cópia de arquivos.',url:'https://rafaarruda.itch.io/cairn-pt-br'}
 ];
 function lerLivrosSalvos(){try{var d=JSON.parse(localStorage.getItem('rpgHubBibliotecaLivros')||'[]');return Array.isArray(d)?d:[];}catch(_){return[];}}
 function gravarLivrosSalvos(d){localStorage.setItem('rpgHubBibliotecaLivros',JSON.stringify(d));}
@@ -432,7 +436,7 @@ function montarBibliotecaLivros(){
  vitrine.replaceChildren();meus.replaceChildren();var salvos=lerLivrosSalvos();
  catalogoLivrosGratuitos.forEach(function(livro){
   var card=document.createElement('article');card.className='system-card';card.style.setProperty('--accent',livro.id==='cairn2'?'#79c6a3':'#e4ba72');
-  var tipo=document.createElement('p');tipo.className='system-type';tipo.textContent=livro.id==='cairn2'?'Fantasia • licença aberta':livro.id==='olddragon2'?'Fantasia • grátis oficial':'Fantasia sombria • grátis oficial';card.appendChild(tipo);
+  var tipo=document.createElement('p');tipo.className='system-type';var rotulos={cairn2:'Fantasia • licença aberta',olddragon2:'Fantasia • grátis oficial',ironsworn:'Fantasia sombria • grátis oficial', 'mausritter-br':'Aventura • fonte da editora','all-in-rpg':'Narrativo • fonte do autor',d20age:'Fantasia • preço livre','cairn-ptbr':'Aventura • tradução gratuita'};tipo.textContent=rotulos[livro.id]||'RPG • fonte do autor';card.appendChild(tipo);
   var h=document.createElement('h3');h.textContent=livro.titulo;card.appendChild(h);
   var autoria=document.createElement('p');autoria.className='book-author';autoria.textContent='Por '+livro.autor+' · '+livro.idioma;card.appendChild(autoria);
   var desc=document.createElement('p');desc.textContent=livro.descricao;card.appendChild(desc);
@@ -1134,6 +1138,22 @@ window.verMesa = function () {
   var selected=window.fichas&&window.fichas[window.atual];if(selected)window.renderSistema(selected);
 })();
 
+</script>
+<script>
+/* Welcome once on this browser; no remote assets or tracking. */
+(function(){
+  var key='rpgHubWelcomeSeenV1';
+  try{if(localStorage.getItem(key)==='1')return;}catch(_){/* still allow dismissing this visit */}
+  var css=document.createElement('style');css.textContent='.welcome-layer{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:#05080dcc;backdrop-filter:blur(8px);animation:welcomeFade .35s ease-out}.welcome-card{width:min(100%,480px);padding:clamp(22px,5vw,36px);border:1px solid #51414a;border-radius:22px;background:linear-gradient(145deg,#20232d,#131922);box-shadow:0 24px 80px #000a;animation:welcomeRise .45s cubic-bezier(.2,.75,.25,1) both}.welcome-card .kicker{margin-top:0}.welcome-card h2{font-size:clamp(25px,6vw,34px);margin:6px 0}.welcome-card p{color:#c1cad5}.welcome-card button{max-width:220px;margin-top:16px}@keyframes welcomeFade{from{opacity:0}to{opacity:1}}@keyframes welcomeRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.welcome-layer,.welcome-card{animation:none;scroll-behavior:auto;transition:none}}';document.head.appendChild(css);
+  var layer=document.createElement('div');layer.className='welcome-layer';layer.setAttribute('role','presentation');
+  var card=document.createElement('section');card.className='welcome-card';card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','welcomeTitle');card.setAttribute('aria-describedby','welcomeText');
+  var kicker=document.createElement('p');kicker.className='kicker';kicker.textContent='Bem-vindo ao RPG Hub';
+  var title=document.createElement('h2');title.id='welcomeTitle';title.textContent='Sua mesa, seus sistemas';
+  var text=document.createElement('p');text.id='welcomeText';text.textContent='Organize fichas e materiais do seu jeito. Comece escolhendo um sistema; o que você cria neste teste fica neste navegador.';
+  var button=document.createElement('button');button.type='button';button.textContent='Entrar no RPG Hub';
+  function dismiss(){try{localStorage.setItem(key,'1');}catch(_){}if(layer.parentNode)layer.parentNode.removeChild(layer);}
+  button.addEventListener('click',dismiss);layer.addEventListener('keydown',function(e){if(e.key==='Escape')dismiss();});card.appendChild(kicker);card.appendChild(title);card.appendChild(text);card.appendChild(button);layer.appendChild(card);document.body.appendChild(layer);button.focus();
+})();
 </script>
 </body>
 </html>
