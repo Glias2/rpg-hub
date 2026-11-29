@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPG Hub</title>
+<style>
+body { font-family: Arial, sans-serif; background: #1a1a1a; color: #eee; display: flex; justify-content: center; padding: 30px; }
+.ficha { background: #2a2a2a; padding: 24px; border-radius: 10px; width: 300px; }
+h1 { margin-top: 0; color: #e05555; }
+label { display: block; margin-top: 12px; font-size: 14px; }
+input, textarea, select { display: block; width: 100%; padding: 8px; margin-top: 4px; border: none; border-radius: 5px; box-sizing: border-box; font-family: Arial, sans-serif; }
+textarea { height: 90px; resize: vertical; }
+button { margin-top: 16px; width: 100%; padding: 10px; background: #e05555; color: white; border: none; border-radius: 5px; font-size: 16px; }
+#aviso { display: none; background: #2e7d32; padding: 10px; border-radius: 5px; text-align: center; }
+#morto { display: none; background: #000; color: #e05555; padding: 10px; border-radius: 5px; text-align: center; margin-top: 10px; }
+.dano { background: #2a2a2a; border: 1px solid #444; border-radius: 8px; padding: 12px; margin-top: 16px; }
+.linha { display: flex; gap: 6px; }
+.dano button { margin-top: 8px; }
+.cura { background: #2e7d32; }
+.cinza { background: #555; }
+.topo { border-bottom: 1px solid #444; padding-bottom: 16px; margin-bottom: 8px; }
+.mesa { background: #222; border: 1px solid #444; border-radius: 8px; padding: 12px; margin-top: 16px; }
+.card { background: #1a1a1a; border-left: 4px solid #e05555; border-radius: 6px; padding: 10px; margin-top: 10px; font-size: 14px; }
+.card b { color: #e05555; }
+.card.morto { opacity: 0.5; border-left-color: #555; }
+</style>
+</head>
+<body>
+
+<div class="ficha">
+  <h1>RPG Hub</h1>
+
+  <div class="topo">
+    <label style="margin-top:0;">Personagem
+      <select id="lista"></select>
+    </label>
+    <div class="linha">
+      <button type="button" onclick="novo()" style="margin-top:8px;">Novo</button>
+      <button type="button" id="btnExcluir" class="cinza" onclick="excluir()" style="margin-top:8px;">Excluir</button>
+    </div>
+  </div>
+
+  <label>Nome <input id="nome" type="text"></label>
+  <label>Vida
+    <div style="display:flex; gap:6px;">
+      <button type="button" onclick="mudaVida(-1)" style="margin-top:4px; width:50px;">-</button>
+      <input id="vida" type="number">
+      <button type="button" onclick="mudaVida(1)" style="margin-top:4px; width:50px;">+</button>
+    </div>
+  </label>
+  <p id="morto">Morto 💀</p>
+
+  <div class="dano">
+    <label style="margin-top:0;">Dano rápido
+      <input id="valor" type="number" placeholder="Ex: 5">
+    </label>
+    <div class="linha">
+      <button type="button" onclick="aplicar(-1)">Dano</button>
+      <button type="button" class="cura" onclick="aplicar(1)">Cura</button>
+    </div>
+  </div>
+
+  <label>Força <input id="forca" type="number"></label>
+  <label>Agilidade <input id="agilidade" type="number"></label>
+  <label>Inteligência <input id="inteligencia" type="number"></label>
+  <label>Inventário <textarea id="inventario" placeholder="Faca, lanterna, corda..."></textarea></label>
+  <label>Anotações <textarea id="anotacoes" placeholder="Pistas, segredos, nomes..."></textarea></label>
+
+  <div class="mesa">
+    <label style="margin-top:0;">Código da mesa
+      <input id="mesa" type="text" placeholder="Ex: terror13">
+    </label>
+    <button id="salvar">Salvar ficha</button>
+    <button type="button" class="cinza" onclick="verMesa()">Ver mesa (mestre)</button>
+    <p id="aviso">Ficha salva!</p>
+    <div id="painel"></div>
+  </div>
+</div>
+
+<script>
+var campos = ["nome", "vida", "forca", "agilidade", "inteligencia", "inventario", "anotacoes"];
+var numeros = ["vida", "forca", "agilidade", "inteligencia"];
+var fichas = JSON.parse(localStorage.getItem("fichas") || "{}");
+var atual = localStorage.getItem("atual");
+var confirmando = false;
+
+function gravar() {
+  localStorage.setItem("fichas", JSON.stringify(fichas));
+  localStorage.setItem("atual", atual);
+}
+
+function pad(id) {
+  var el = document.getElementById(id);
+  if (numeros.indexOf(id) !== -1 && el.value === "") el.value = "0";
+}
+
+function checaMorte() {
+  var v = Number(document.getElementById("vida").value);
+  document.getElementById("morto").style.display = v <= 0 ? "block" : "none";
+}
+
+function lerTela() {
+  var f = {};
+  campos.forEach(function (id) { pad(id); f[id] = document.getElementById(id).value; });
+  return f;
+}
+
+function montaLista() {
+  var sel = document.getElementById("lista");
+  sel.innerHTML = "";
+  Object.keys(fichas).forEach(function (id) {
+    var op = document.createElement("option");
+    op.value = id;
+    op.textContent = fichas[id].nome || "Sem nome";
+    if (id === atual) op.selected = true;
+    sel.appendChild(op);
+  });
+}
+
+function mostra() {
+  var f = fichas[atual] || {};
+  campos.forEach(function (id) {
+    document.getElementById(id).value = f[id] || "";
+    pad(id);
+  });
+  checaMorte();
+}
+
+function novo() {
+  fichas[atual] = lerTela();
+  atual = "p" + Date.now();
+  fichas[atual] = {};
+  gravar();
+  montaLista();
+  mostra();
+}
+
+function excluir() {
+  var btn = document.getElementById("btnExcluir");
+  if (!confirmando) {
+    confirmando = true;
+    btn.textContent = "Toque de novo";
+    setTimeout(function () { confirmando = false; btn.textContent = "Excluir"; }, 3000);
+    return;
+  }
+  confirmando = false;
+  btn.textContent = "Excluir";
+  if (window.apagarDaMesa) window.apagarDaMesa(atual);
+  delete fichas[atual];
+  var ids = Object.keys(fichas);
+  if (ids.length === 0) { atual = "p" + Date.now(); fichas[atual] = {}; }
+  else { atual = ids[0]; }
+  gravar();
+  montaLista();
+  mostra();
+}
+
+document.getElementById("lista").onchange = function () {
+  fichas[atual] = lerTela();
+  atual = this.value;
+  gravar();
+  montaLista();
+  mostra();
+};
+
+document.getElementById("vida").oninput = checaMorte;
+
+document.getElementById("mesa").value = localStorage.getItem("mesa") || "";
+document.getElementById("mesa").oninput = function () {
+  localStorage.setItem("mesa", this.value);
+};
+
+document.getElementById("salvar").onclick = function () {
+  fichas[atual] = lerTela();
+  gravar();
+  montaLista();
+  var aviso = document.getElementById("aviso");
+  var enviou = window.publicar ? window.publicar(atual, fichas[atual]) : false;
+  aviso.textContent = enviou ? "Ficha salva e enviada pra mesa!" : "Ficha salva!";
+  aviso.style.display = "block";
+  setTimeout(function () { aviso.style.display = "none"; }, 2500);
+};
+
+function mudaVida(n) {
+  var v = document.getElementById("vida");
+  v.value = Number(v.value) + n;
+  checaMorte();
+}
+
+function aplicar(sinal) {
+  var valor = Number(document.getElementById("valor").value);
+  var v = document.getElementById("vida");
+  v.value = Number(v.value) + sinal * valor;
+  document.getElementById("valor").value = "";
+  checaMorte();
+}
+
+if (Object.keys(fichas).length === 0) {
+  var antiga = {};
+  campos.forEach(function (id) { antiga[id] = localStorage.getItem(id) || ""; });
+  atual = "p" + Date.now();
+  fichas[atual] = antiga;
+  gravar();
+}
+if (!fichas[atual]) atual = Object.keys(fichas)[0];
+montaLista();
+mostra();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+var firebaseConfig = {
+  apiKey: "AIzaSyDl3bn2DM8XQToZXk1p9Ar-n5hFxuWbnBg",
+  authDomain: "rpg-hub-5868c.firebaseapp.com",
+  databaseURL: "https://rpg-hub-5868c-default-rtdb.firebaseio.com",
+  projectId: "rpg-hub-5868c",
+  storageBucket: "rpg-hub-5868c.firebasestorage.app",
+  messagingSenderId: "534041201471",
+  appId: "1:534041201471:web:bbac4c987811be67b0a18a"
+};
+
+var app = initializeApp(firebaseConfig);
+var db = getDatabase(app);
+var parar = null;
+
+function codigoMesa() {
+  return document.getElementById("mesa").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+window.publicar = function (id, ficha) {
+  var c = codigoMesa();
+  if (!c) return false;
+  set(ref(db, "mesas/" + c + "/" + id), ficha);
+  return true;
+};
+
+window.apagarDaMesa = function (id) {
+  var c = codigoMesa();
+  if (c) remove(ref(db, "mesas/" + c + "/" + id));
+};
+
+window.verMesa = function () {
+  var painel = document.getElementById("painel");
+  var c = codigoMesa();
+  if (!c) { painel.textContent = "Digite o código da mesa primeiro."; return; }
+  if (parar) parar();
+  painel.textContent = "Carregando...";
+  parar = onValue(ref(db, "mesas/" + c), function (snap) {
+    painel.innerHTML = "";
+    var dados = snap.val();
+    if (!dados) { painel.textContent = "Nenhuma ficha nessa mesa ainda."; return; }
+    Object.keys(dados).forEach(function (id) {
+      var f = dados[id];
+      var card = document.createElement("div");
+      card.className = "card" + (Number(f.vida) <= 0 ? " morto" : "");
+      var t = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = f.nome || "Sem nome";
+      t.appendChild(b);
+      if (Number(f.vida) <= 0) t.appendChild(document.createTextNode(" 💀"));
+      card.appendChild(t);
+      var s = document.createElement("div");
+      s.textContent = "Vida " + (f.vida || 0) + " | For " + (f.forca || 0) + " | Agi " + (f.agilidade || 0) + " | Int " + (f.inteligencia || 0);
+      card.appendChild(s);
+      if (f.inventario) {
+        var i = document.createElement("div");
+        i.textContent = "Inventário: " + f.inventario;
+        card.appendChild(i);
+      }
+      painel.appendChild(card);
+    });
+  });
+};
+</script>
+
+</body>
+</html>
