@@ -1071,5 +1071,69 @@ window.verMesa = function () {
 };
 </script>
 
+<script>
+/* Rolagens opt-in por campo para sistemas personalizados; não define regras dos modelos incluídos. */
+(function(){
+  var style=document.createElement('style');
+  style.textContent='.config-rolagem{margin-top:14px;padding:12px;border:1px solid #394553;border-radius:13px;background:#121923}.config-rolagem h4{margin:0 0 5px;color:#f0c17c}.config-rolagem>p{margin:0 0 10px}.roll-config-row{display:grid;grid-template-columns:minmax(150px,1fr) repeat(3,minmax(85px,110px)) auto;gap:8px;align-items:end;padding:10px 0;border-top:1px solid #303a46}.roll-config-row label{margin-top:0}.roll-config-row .roll-enable{align-self:center}.roll-config-row input[type=checkbox]{width:auto;display:inline-block;min-height:0;margin:0 6px 0 0;vertical-align:middle}.roll-config-row button{margin:0;width:auto;padding:9px 11px}.roll-config-row .roll-current,.roll-config-row .roll-config-state{grid-column:1/-1}.roll-config-row .roll-current{margin:0}.roll-config-state{margin:0;color:#79c6a3;font-size:12px}.campo-interativo{min-width:0}.campo-interativo>button{margin-top:6px}.roll-result{margin:5px 0 0;color:#f0d5a6;font-size:12px;min-height:1.4em}@media(max-width:600px){.roll-config-row{grid-template-columns:1fr 1fr}.roll-config-row .roll-enable,.roll-config-row .roll-current,.roll-config-row .roll-config-state,.roll-config-row button{grid-column:1/-1}.roll-config-row button{width:100%}}';
+  document.head.appendChild(style);
+  function canRoll(field){return field&&field.tipo==='number'&&(field.categoria==='Atributos'||field.categoria==='Perícias');}
+  var originalDefinition=window.mostrarDefinicion;
+  window.mostrarDefinicion=function(){
+    originalDefinition();
+    var system=window.sistema(document.getElementById('editarSistema').value), area=document.getElementById('definicaoSistema');
+    if(!system||system.id==='teste-omec'||system.id==='teste-brutal')return;
+    var fields=(system.campos||[]).filter(canRoll);if(!fields.length)return;
+    var box=document.createElement('section');box.className='config-rolagem';
+    var heading=document.createElement('h4');heading.textContent='Rolagens por campo';box.appendChild(heading);
+    var intro=document.createElement('p');intro.className='pequeno';intro.textContent='Ative apenas nos campos em que fizer sentido. Escolha os dados e o modificador deste sistema; não há fórmula padrão nem regra inferida. O valor do campo só entra na soma se você marcar a opção.';box.appendChild(intro);
+    fields.forEach(function(field){
+      var cfg=field.rolagem&&typeof field.rolagem==='object'?field.rolagem:{}, row=document.createElement('div');row.className='roll-config-row';
+      var enableLabel=document.createElement('label');enableLabel.className='roll-enable';var enabled=document.createElement('input');enabled.type='checkbox';enabled.checked=!!cfg.ativa;enableLabel.appendChild(enabled);enableLabel.appendChild(document.createTextNode('Ativar em '+field.nome));row.appendChild(enableLabel);
+      function numberControl(text,value,min,max){var label=document.createElement('label');label.textContent=text;var input=document.createElement('input');input.type='number';input.value=value==null?'':String(value);input.min=String(min);input.max=String(max);input.step='1';input.disabled=!enabled.checked;label.appendChild(input);row.appendChild(label);return input;}
+      var quantity=numberControl('Dados',cfg.quantidade,1,100), sides=numberControl('Lados',cfg.lados,2,1000000), modifier=numberControl('Modificador fixo',cfg.modificador==null?0:cfg.modificador,-1000000,1000000);
+      var addLabel=document.createElement('label');addLabel.className='roll-current';var addValue=document.createElement('input');addValue.type='checkbox';addValue.checked=!!cfg.somarValor;addValue.disabled=!enabled.checked;addLabel.appendChild(addValue);addLabel.appendChild(document.createTextNode('Somar o valor atual deste campo ao resultado'));row.appendChild(addLabel);
+      var save=document.createElement('button');save.type='button';save.className='cinza';save.textContent='Salvar configuração';row.appendChild(save);
+      var state=document.createElement('p');state.className='roll-config-state';state.setAttribute('aria-live','polite');row.appendChild(state);
+      enabled.addEventListener('change',function(){[quantity,sides,modifier,addValue].forEach(function(input){input.disabled=!enabled.checked;});});
+      save.addEventListener('click',function(){
+        var currentFicha=window.exibidoSistema===system.id?window.lerTela():null;
+        if(!enabled.checked){delete field.rolagem;window.salvarCatalogo();state.textContent='Rolagem desativada para este campo.';}
+        else{
+          var count=Number(quantity.value), dieSides=Number(sides.value), mod=modifier.value===''?0:Number(modifier.value);
+          if(!Number.isInteger(count)||count<1||count>100||!Number.isInteger(dieSides)||dieSides<2||dieSides>1000000||!Number.isInteger(mod)){state.textContent='Confira os limites: 1–100 dados, lados 2–1.000.000 e modificador inteiro.';return;}
+          field.rolagem={ativa:true,quantidade:count,lados:dieSides,modificador:mod,somarValor:addValue.checked};window.salvarCatalogo();state.textContent='Configuração salva neste navegador; ela aparecerá na próxima exibição da ficha.';
+        }
+        if(currentFicha){window.fichas[window.atual]=currentFicha;window.gravar();window.renderSistema(currentFicha);}
+      });
+      box.appendChild(row);
+    });
+    area.appendChild(box);
+  };
+  var originalRender=window.renderSistema;
+  window.renderSistema=function(ficha){
+    originalRender(ficha);
+    var system=window.sistema(ficha&&ficha.sistemaTeste||'');if(!system)return;
+    (system.campos||[]).filter(function(field){return canRoll(field)&&field.rolagem&&field.rolagem.ativa;}).forEach(function(field){
+      var input=Array.from(document.querySelectorAll('[data-campo-sistema]')).find(function(node){return node.dataset.campoSistema===field.id;});if(!input)return;
+      var label=input.closest('label');if(!label)return;
+      var button=document.createElement('button');button.type='button';button.className='cinza';button.textContent='Rolar';
+      var result=document.createElement('p');result.className='roll-result';result.setAttribute('aria-live','polite');
+      button.addEventListener('click',function(){
+        var rule=field.rolagem||{},count=Number(rule.quantidade),dieSides=Number(rule.lados),mod=Number(rule.modificador||0);
+        if(!Number.isInteger(count)||count<1||count>100||!Number.isInteger(dieSides)||dieSides<2||dieSides>1000000||!Number.isInteger(mod)){result.textContent='Configuração inválida. Revise este campo na área Sistemas.';return;}
+        var rolls=[];for(var i=0;i<count;i++)rolls.push(Math.floor(Math.random()*dieSides)+1);
+        var fieldValue=0;if(rule.somarValor){if(input.value===''){result.textContent='Preencha o valor do campo antes de rolar.';return;}fieldValue=Number(input.value);if(!Number.isFinite(fieldValue)){result.textContent='O valor do campo precisa ser numérico.';return;}}
+        var sum=rolls.reduce(function(total,value){return total+value;},0),total=sum+mod+fieldValue,parts=[count+'d'+dieSides+' ['+rolls.join(', ')+']'];
+        if(mod)parts.push('modificador '+(mod>0?'+ ':'− ')+Math.abs(mod));if(rule.somarValor)parts.push('valor do campo '+(fieldValue>0?'+ ':'− ')+Math.abs(fieldValue));result.textContent=parts.join(' · ')+' = '+total;
+      });
+      label.appendChild(button);label.appendChild(result);
+    });
+  };
+  window.mostrarDefinicion();
+  var selected=window.fichas&&window.fichas[window.atual];if(selected)window.renderSistema(selected);
+})();
+
+</script>
 </body>
 </html>
