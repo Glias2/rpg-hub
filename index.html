@@ -59,7 +59,8 @@ details.ajuda li { margin: 4px 0; }
     <ol>
       <li><b>Entrar:</b> use o Google ou crie conta com e-mail e senha. Sem entrar, a ficha fica só neste aparelho.</li>
       <li><b>Personagem:</b> crie quantos quiser com <b>Novo</b>. Troque entre eles na lista. <b>Excluir</b> pede confirmação.</li>
-      <li><b>Ficha:</b> nome, vida, atributos, inventário, anotações e até 10 campos extras de texto ou número, como Sanidade ou Nível.</li>
+      <li><b>Ficha simples:</b> nome, vida, atributos, inventário, anotações e até 10 campos extras. A área Sistemas cria fichas de teste só neste navegador.</li>
+      <li><b>Arquivos:</b> a biblioteca de teste guarda arquivos apenas neste navegador. Não compartilha nem sincroniza.</li>
       <li><b>Vida:</b> use <b>+</b> e <b>−</b>, ou o <b>Dano rápido</b>: digite um valor e toque em Dano ou Cura. Com vida 0 ou menos, aparece <b>Morto</b>.</li>
       <li><b>Rolagem de dados:</b> escolha quantos dados rolar, os lados e um modificador opcional.</li>
       <li><b>Salvar ficha:</b> guarda no aparelho. Com login e código da mesa, também envia pra mesa.</li>
@@ -72,7 +73,7 @@ details.ajuda li { margin: 4px 0; }
     <h3>Parte 2: avançado <span class="tag">planejado</span></h3>
     <p class="pequeno">Ainda não existe. É o que está nos planos:</p>
     <ul>
-      <li>Modelos prontos por sistema e mais opções avançadas de ficha</li>
+      <li>Sincronização e compartilhamento seguro de sistemas, fichas de sistema e arquivos</li>
       <li>Mestre editando a ficha dos jogadores</li>
       <li>Mural do grupo</li>
       <li>Imagens dos personagens, mapas e tokens</li>
@@ -110,7 +111,49 @@ details.ajuda li { margin: 4px 0; }
     </div>
   </div>
 
+  <details class="ajuda">
+    <summary>Sistemas — teste local</summary>
+    <p>Crie um sistema e defina seus campos aqui. Sistemas e fichas deste teste ficam só neste navegador.</p>
+    <label>Nome do novo sistema <input id="nomeSistemaNovo" maxlength="50" placeholder="Ex: Meu RPG"></label>
+    <button type="button" onclick="criarSistema()">Criar sistema</button>
+    <label>Sistema para configurar <select id="editarSistema"></select></label>
+    <div id="definicaoSistema"></div>
+    <label>Nome do campo <input id="nomeCampoSistema" maxlength="40"></label>
+    <label>Categoria <select id="categoriaSistema"><option>Atributos</option><option>Perícias</option><option>Recursos</option><option>Outros</option></select></label>
+    <label>Tipo <select id="tipoSistema"><option value="number">Número</option><option value="text">Texto</option><option value="textarea">Texto longo</option></select></label>
+    <button type="button" onclick="adicionarCampoSistema()">Adicionar campo ao sistema</button>
+    <p id="msgSistemas" class="pequeno" aria-live="polite"></p>
+  </details>
+  <details class="ajuda">
+    <summary>Arquivos — teste local</summary>
+    <p>Adicione apenas arquivos que você tem direito de usar. Eles ficam só neste navegador, não vão para o GitHub, não sincronizam nem são compartilhados na mesa. Limpar os dados do navegador pode apagá-los; mantenha os originais.</p>
+    <label>Categoria <select id="categoriaArquivo"><option>Livro de regras</option><option>Token</option><option>Mapa</option><option>NPC</option><option>Outro</option></select></label>
+    <label>Escolher arquivos <input id="selecionarArquivos" type="file" multiple></label>
+    <button type="button" onclick="adicionarArquivos()">Adicionar neste aparelho</button>
+    <p id="msgArquivos" class="pequeno" aria-live="polite"></p>
+    <div id="listaArquivos"></div>
+  </details>
+  <label>Sistema desta ficha <select id="sistemaSelecionado"></select></label>
   <label>Nome <input id="nome" type="text"></label>
+  <div class="dano">
+    <b>Rolar dados</b>
+    <div class="attrs" style="grid-template-columns: 1fr 1fr; gap: 0 8px;">
+      <label>Quantidade de dados (1 a 100)
+        <input id="qtdDados" type="number" min="1" max="100" step="1" value="1">
+      </label>
+      <label>Número de lados (2 ou mais)
+        <input id="ladosDados" type="number" min="2" max="1000000" step="1" value="20">
+      </label>
+    </div>
+    <label>Modificador (opcional)
+      <input id="modDados" type="number" placeholder="Ex: 2 ou -1">
+    </label>
+    <button type="button" onclick="rolarDados()">Rolar</button>
+    <p id="resultadoDados" aria-live="polite">Os resultados aparecem aqui.</p>
+  </div>
+
+  <div id="fichaSistema" style="display:none"></div>
+  <div id="fichaOriginal">
   <label>Vida
     <div style="display:flex; gap:6px;">
       <button type="button" onclick="mudaVida(-1)" style="margin-top:4px; width:50px;">-</button>
@@ -130,22 +173,6 @@ details.ajuda li { margin: 4px 0; }
     </div>
   </div>
 
-  <div class="dano">
-    <b>Rolar dados</b>
-    <div class="attrs" style="grid-template-columns: 1fr 1fr; gap: 0 8px;">
-      <label>Quantidade de dados (1 a 100)
-        <input id="qtdDados" type="number" min="1" max="100" step="1" value="1">
-      </label>
-      <label>Número de lados (2 ou mais)
-        <input id="ladosDados" type="number" min="2" max="1000000" step="1" value="20">
-      </label>
-    </div>
-    <label>Modificador (opcional)
-      <input id="modDados" type="number" placeholder="Ex: 2 ou -1">
-    </label>
-    <button type="button" onclick="rolarDados()">Rolar</button>
-    <p id="resultadoDados" aria-live="polite">Os resultados aparecem aqui.</p>
-  </div>
 
   <div class="attrs">
     <label>Força <input id="forca" type="number"></label>
@@ -170,6 +197,7 @@ details.ajuda li { margin: 4px 0; }
   </div>
   <label>Inventário <textarea id="inventario" placeholder="Faca, lanterna, corda..."></textarea></label>
   <label>Anotações <textarea id="anotacoes" placeholder="Pistas, segredos, nomes..."></textarea></label>
+  </div>
 
   <div class="mesa">
     <label style="margin-top:0;">Código da mesa
@@ -189,6 +217,138 @@ var numeros = ["vida", "forca", "agilidade", "inteligencia"];
 var fichas = JSON.parse(localStorage.getItem("fichas") || "{}");
 var atual = localStorage.getItem("atual");
 var confirmando = false;
+
+
+// Sistemas locais. Os dados antigos da ficha são preservados, sem migração.
+var catalogo;
+try { catalogo = JSON.parse(localStorage.getItem('rpgHubSistemasTeste') || '[]'); } catch (_) { catalogo = []; }
+if (!Array.isArray(catalogo)) catalogo = [];
+var teste = {id:'teste-omec', nome:'Os Mortos Estão Chegando — teste', campos:[
+  {id:'for', nome:'FOR', categoria:'Atributos', tipo:'number'},
+  {id:'des', nome:'DES', categoria:'Atributos', tipo:'number'},
+  {id:'von', nome:'VON', categoria:'Atributos', tipo:'number'},
+  {id:'pr', nome:'PR', categoria:'Recursos', tipo:'number'},
+  {id:'def', nome:'Defesa', categoria:'Recursos', tipo:'number'},
+  {id:'rec', nome:'Recursos', categoria:'Recursos', tipo:'text'},
+  {id:'ant', nome:'Antecedentes', categoria:'Outros', tipo:'text'},
+  {id:'inv', nome:'Inventário', categoria:'Outros', tipo:'textarea'},
+  {id:'notas', nome:'Anotações', categoria:'Outros', tipo:'textarea'}
+]};
+if (!catalogo.some(function(s){return s.id === teste.id;})) catalogo.unshift(teste);
+var exibidoSistema = '';
+function salvarCatalogo() { localStorage.setItem('rpgHubSistemasTeste', JSON.stringify(catalogo)); }
+function sistema(id) { return catalogo.find(function(s){ return s.id === id; }); }
+function mostrarSeletores(sid) {
+  var sel = document.getElementById('sistemaSelecionado'), edit = document.getElementById('editarSistema');
+  var editId = edit.value;
+  sel.replaceChildren(); edit.replaceChildren();
+  var op = document.createElement('option'); op.value = ''; op.textContent = 'Ficha simples (existente)'; sel.appendChild(op);
+  catalogo.forEach(function(s) {
+    var a=document.createElement('option'); a.value=s.id; a.textContent=s.nome; sel.appendChild(a);
+    var b=document.createElement('option'); b.value=s.id; b.textContent=s.nome; edit.appendChild(b);
+  });
+  sel.value = sid || ''; if (editId && sistema(editId)) edit.value = editId;
+  mostrarDefinicao();
+}
+function mostrarDefinicao() {
+  var s=sistema(document.getElementById('editarSistema').value), area=document.getElementById('definicaoSistema'); area.replaceChildren();
+  if (!s) return;
+  var p=document.createElement('p'); p.textContent=s.campos.map(function(c){return c.categoria+': '+c.nome;}).join(' • '); area.appendChild(p);
+  document.getElementById('nomeCampoSistema').disabled=s.id==='teste-omec';
+  document.getElementById('msgSistemas').textContent=s.id==='teste-omec'?'Modelo mínimo de teste, sem livro ou texto de regras. Crie outro sistema para configurar os seus campos.':'';
+}
+function criarSistema() {
+  var input=document.getElementById('nomeSistemaNovo'), nome=input.value.trim();
+  if (!nome) { document.getElementById('msgSistemas').textContent='Digite o nome do sistema.'; return; }
+  if (catalogo.some(function(s){return s.nome.toLowerCase()===nome.toLowerCase();})) {document.getElementById('msgSistemas').textContent='Já existe um sistema com esse nome.';return;}
+  var item={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nome:nome,campos:[]};
+  catalogo.push(item); salvarCatalogo(); input.value=''; mostrarSeletores(exibidoSistema);
+  document.getElementById('editarSistema').value=item.id; mostrarDefinicao();
+  document.getElementById('msgSistemas').textContent='Sistema criado neste aparelho. Agora adicione os campos.';
+}
+function adicionarCampoSistema() {
+  var s=sistema(document.getElementById('editarSistema').value), nome=document.getElementById('nomeCampoSistema').value.trim();
+  if (!s || s.id==='teste-omec') {document.getElementById('msgSistemas').textContent='Crie ou escolha um sistema próprio para editar.'; return;}
+  if (!nome || s.campos.some(function(c){return c.nome.toLowerCase()===nome.toLowerCase();})) {document.getElementById('msgSistemas').textContent='Digite um nome diferente dos campos existentes.';return;}
+  if (s.campos.length>=50) {document.getElementById('msgSistemas').textContent='Limite de 50 campos neste teste.';return;}
+  // Capture before rebuilding so already entered character values are not lost.
+  fichas[atual]=lerTela();
+  s.campos.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nome:nome,categoria:document.getElementById('categoriaSistema').value,tipo:document.getElementById('tipoSistema').value});
+  salvarCatalogo(); document.getElementById('nomeCampoSistema').value=''; mostrarDefinicao();
+  if(exibidoSistema===s.id) renderSistema(fichas[atual]);
+  document.getElementById('msgSistemas').textContent='Campo adicionado. Salve a ficha para guardar seus valores.';
+}
+function renderSistema(f) {
+  var sid=f.sistemaTeste || '', s=sistema(sid), area=document.getElementById('fichaSistema');
+  exibidoSistema=sid; area.replaceChildren(); document.getElementById('fichaOriginal').style.display=sid?'none':''; area.style.display=sid?'':'none';
+  if(!sid) return;
+  if(!s){ area.textContent='Sistema não encontrado neste navegador. Os dados guardados na ficha foram preservados.';return; }
+  var dados={}; try{dados=JSON.parse(f.valoresSistemas || '{}');}catch(_){}
+  var valores=dados[sid] || {};
+  var h=document.createElement('h3'); h.textContent=s.nome; area.appendChild(h);
+  var nota=document.createElement('p'); nota.className='pequeno'; nota.textContent='Teste local. Não enviado à mesa. Regras automáticas de dano não implementadas.'; area.appendChild(nota);
+  ['Atributos','Perícias','Recursos','Outros'].forEach(function(cat){
+    var grupo=s.campos.filter(function(c){return c.categoria===cat;}); if(!grupo.length)return;
+    var titulo=document.createElement('h3'); titulo.textContent=cat; area.appendChild(titulo);
+    grupo.forEach(function(c){
+      var l=document.createElement('label'); l.textContent=c.nome;
+      var e=document.createElement(c.tipo==='textarea'?'textarea':'input'); if(c.tipo!=='textarea') e.type=c.tipo; e.dataset.campoSistema=c.id; e.value=valores[c.id] == null?'':valores[c.id];
+      e.maxLength=1800; l.appendChild(e); area.appendChild(l);
+    });
+  });
+}
+function lerSistema(f) {
+  f.sistemaTeste=exibidoSistema;
+  var dados={}; try{dados=JSON.parse(f.valoresSistemas || '{}');}catch(_){}
+  if(exibidoSistema && sistema(exibidoSistema)) {
+    var vals=dados[exibidoSistema] || {};
+    document.querySelectorAll('[data-campo-sistema]').forEach(function(e){ vals[e.dataset.campoSistema]=e.value; });
+    dados[exibidoSistema]=vals;
+  }
+  f.valoresSistemas=JSON.stringify(dados); return f;
+}
+document.getElementById('editarSistema').onchange=mostrarDefinicao;
+document.getElementById('sistemaSelecionado').onchange=function(){
+  var id=this.value; fichas[atual]=lerTela(); fichas[atual].sistemaTeste=id; gravar(); renderSistema(fichas[atual]);
+};
+// Files are stored as Blobs in the browser only; never in GitHub or Firebase.
+function abrirBiblioteca() {
+  return new Promise(function(resolve,reject){
+    var req=indexedDB.open('rpgHubArquivosTeste',1);
+    req.onupgradeneeded=function(){req.result.createObjectStore('arquivos',{keyPath:'id'});};
+    req.onsuccess=function(){resolve(req.result);}; req.onerror=function(){reject(req.error);};
+  });
+}
+function adicionarArquivos() {
+  var input=document.getElementById('selecionarArquivos'), arqs=Array.from(input.files), msg=document.getElementById('msgArquivos');
+  if(!arqs.length){msg.textContent='Escolha pelo menos um arquivo.';return;}
+  if(arqs.some(function(f){return f.size>25*1024*1024;})){msg.textContent='Neste teste, cada arquivo pode ter até 25 MB.';return;}
+  var categoria=document.getElementById('categoriaArquivo').value;
+  abrirBiblioteca().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction('arquivos','readwrite'), store=tx.objectStore('arquivos');
+      arqs.forEach(function(f){store.add({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),nome:f.name,categoria:categoria,arquivo:f});});
+      tx.oncomplete=function(){db.close();resolve();}; tx.onabort=tx.onerror=function(){db.close();reject(tx.error);};
+    });
+  }).then(function(){input.value='';msg.textContent=arqs.length+' arquivo(s) guardado(s) neste navegador.';listarArquivos();}).catch(function(){msg.textContent='Não foi possível salvar. Pode faltar espaço ou o navegador pode bloquear armazenamento.';});
+}
+function listarArquivos() {
+  abrirBiblioteca().then(function(db){
+    var tx=db.transaction('arquivos','readonly'), req=tx.objectStore('arquivos').getAll();
+    req.onsuccess=function(){
+      var area=document.getElementById('listaArquivos'); area.replaceChildren();
+      req.result.forEach(function(item){
+        var linha=document.createElement('div'), label=document.createElement('span');
+        label.textContent=item.categoria+' — '+item.nome+' ('+(item.arquivo.size/1048576).toFixed(2)+' MB)'; linha.appendChild(label);
+        var abrir=document.createElement('button'); abrir.type='button'; abrir.className='cinza'; abrir.textContent='Baixar arquivo';
+        abrir.onclick=function(){var url=URL.createObjectURL(item.arquivo), a=document.createElement('a');a.href=url;a.download=item.nome;a.click();setTimeout(function(){URL.revokeObjectURL(url);},30000);}; linha.appendChild(abrir);
+        var apagar=document.createElement('button'); apagar.type='button'; apagar.className='cinza'; apagar.textContent='Excluir do aparelho';
+        apagar.onclick=function(){if(!confirm('Excluir '+item.nome+' da biblioteca deste navegador?'))return; abrirBiblioteca().then(function(d){var t=d.transaction('arquivos','readwrite');t.objectStore('arquivos').delete(item.id);t.oncomplete=function(){d.close();listarArquivos();};t.onerror=function(){document.getElementById('msgArquivos').textContent='Não foi possível excluir.';};});};
+        linha.appendChild(apagar); area.appendChild(linha);
+      }); db.close();
+    }; req.onerror=function(){db.close();};
+  }).catch(function(){document.getElementById('msgArquivos').textContent='Biblioteca indisponível neste navegador.';});
+}
 
 function lerExtrasDaFicha(valor) {
   var lista;
@@ -300,10 +460,10 @@ function checaMorte() {
 }
 
 function lerTela() {
-  var f = {};
+  var f = Object.assign({}, fichas[atual] || {});
   campos.forEach(function (id) { f[id] = document.getElementById(id).value; });
   f.extras = JSON.stringify(lerExtrasDaTela());
-  return f;
+  return lerSistema(f);
 }
 
 function montaLista() {
@@ -328,6 +488,8 @@ function mostra() {
   });
   mostrarExtras(lerExtrasDaFicha(f.extras));
   document.getElementById("avisoCampos").textContent = "";
+  mostrarSeletores(f.sistemaTeste || "");
+  renderSistema(f);
   checaMorte();
 }
 
@@ -385,8 +547,11 @@ document.getElementById("salvar").onclick = function () {
     aviso.style.display = "block";
     setTimeout(function () { aviso.style.display = "none"; }, 3500);
   }
+  if (fichas[atual].sistemaTeste) { msg("Ficha de sistema salva só neste aparelho. Compartilhamento na mesa ainda não está pronto."); return; }
   if (!window.publicar) { msg("Ficha salva neste aparelho."); return; }
-  window.publicar(atual, fichas[atual]).then(function (r) { msg(r); });
+  var fichaPublica = Object.assign({}, fichas[atual]);
+  delete fichaPublica.sistemaTeste; delete fichaPublica.valoresSistemas;
+  window.publicar(atual, fichaPublica).then(function (r) { msg(r); });
 };
 
 function rolarDados() {
@@ -441,6 +606,7 @@ if (Object.keys(fichas).length === 0) {
 if (!fichas[atual]) atual = Object.keys(fichas)[0];
 montaLista();
 mostra();
+listarArquivos();
 </script>
 
 <script type="module">
