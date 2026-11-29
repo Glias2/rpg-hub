@@ -525,7 +525,7 @@ function renderSistema(f) {
   area.className='ficha-sistema';
   var h=document.createElement('h3'); h.textContent=s.nome; area.appendChild(h);
   var descricao=document.createElement('p');descricao.className='sistema-descricao';descricao.textContent=s.descricao||'Ficha configurável localmente.';area.appendChild(descricao);
-  var aviso=document.createElement('p');aviso.className='sistema-aviso';aviso.textContent=sid==='teste-omec'?'Ficha de teste, guardada só neste aparelho. PR zerado não significa morte automática; as regras de dano ainda não são automatizadas.':'Ficha de teste local, guardada só neste aparelho. Campos de organização, sem rolagens ou regras automáticas do livro.';area.appendChild(aviso);
+  var aviso=document.createElement('p');aviso.className='sistema-aviso';aviso.textContent=sid==='teste-omec'?'Ficha de teste, guardada só neste aparelho. PR zerado não significa morte automática; as regras de dano ainda não são automatizadas.':sid==='teste-brutal'?'Ficha de teste local, guardada só neste aparelho. Campos de organização, sem rolagens ou regras automáticas do livro.':'Ficha local, guardada só neste aparelho. Campos personalizados; rolagens aparecem somente onde você configurar. Nenhuma regra é inferida automaticamente.';area.appendChild(aviso);
   if(typeof s.regrasCasa==='string' && s.regrasCasa.trim()){var casa=document.createElement('details');casa.className='ajuda';var sum=document.createElement('summary');sum.textContent='Regras da casa / notas';var texto=document.createElement('p');texto.style.whiteSpace='pre-wrap';texto.textContent=s.regrasCasa;casa.appendChild(sum);casa.appendChild(texto);area.appendChild(casa);}
   ['Atributos','Perícias','Recursos','Outros'].forEach(function(cat){
     var grupo=s.campos.filter(function(c){return c.categoria===cat && (!c.mostrarSe || Object.keys(c.mostrarSe).every(function(k){return valores[k]===c.mostrarSe[k];}));}); if(!grupo.length)return;
@@ -1114,6 +1114,7 @@ window.verMesa = function () {
     });
     area.appendChild(box);
   };
+  document.getElementById('editarSistema').onchange=window.mostrarDefinicion;
   var originalRender=window.renderSistema;
   window.renderSistema=function(ficha){
     originalRender(ficha);
