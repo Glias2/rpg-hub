@@ -167,4 +167,114 @@ document.getElementById("lista").onchange = function () {
 document.getElementById("vida").oninput = checaMorte;
 
 document.getElementById("mesa").value = localStorage.getItem("mesa") || "";
-document.getElementById("
+document.getElementById("mesa").oninput = function () {
+  localStorage.setItem("mesa", this.value);
+};
+
+document.getElementById("salvar").onclick = function () {
+  fichas[atual] = lerTela();
+  gravar();
+  montaLista();
+  var aviso = document.getElementById("aviso");
+  var enviou = window.publicar ? window.publicar(atual, fichas[atual]) : false;
+  aviso.textContent = enviou ? "Ficha salva e enviada pra mesa!" : "Ficha salva!";
+  aviso.style.display = "block";
+  setTimeout(function () { aviso.style.display = "none"; }, 2500);
+};
+
+function mudaVida(n) {
+  var v = document.getElementById("vida");
+  v.value = Number(v.value) + n;
+  checaMorte();
+}
+
+function aplicar(sinal) {
+  var valor = Number(document.getElementById("valor").value);
+  var v = document.getElementById("vida");
+  v.value = Number(v.value) + sinal * valor;
+  document.getElementById("valor").value = "";
+  checaMorte();
+}
+
+if (Object.keys(fichas).length === 0) {
+  var antiga = {};
+  campos.forEach(function (id) { antiga[id] = localStorage.getItem(id) || ""; });
+  atual = "p" + Date.now();
+  fichas[atual] = antiga;
+  gravar();
+}
+if (!fichas[atual]) atual = Object.keys(fichas)[0];
+montaLista();
+mostra();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+var firebaseConfig = {
+  apiKey: "AIzaSyDl3bn2DM8XQToZXk1p9Ar-n5hFxuWbnBg",
+  authDomain: "rpg-hub-5868c.firebaseapp.com",
+  databaseURL: "https://rpg-hub-5868c-default-rtdb.firebaseio.com",
+  projectId: "rpg-hub-5868c",
+  storageBucket: "rpg-hub-5868c.firebasestorage.app",
+  messagingSenderId: "534041201471",
+  appId: "1:534041201471:web:bbac4c987811be67b0a18a"
+};
+
+var app = initializeApp(firebaseConfig);
+var db = getDatabase(app);
+var parar = null;
+
+function codigoMesa() {
+  return document.getElementById("mesa").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+window.publicar = function (id, ficha) {
+  var c = codigoMesa();
+  if (!c) return false;
+  set(ref(db, "mesas/" + c + "/" + id), ficha);
+  return true;
+};
+
+window.apagarDaMesa = function (id) {
+  var c = codigoMesa();
+  if (c) remove(ref(db, "mesas/" + c + "/" + id));
+};
+
+window.verMesa = function () {
+  var painel = document.getElementById("painel");
+  var c = codigoMesa();
+  if (!c) { painel.textContent = "Digite o código da mesa primeiro."; return; }
+  if (parar) parar();
+  painel.textContent = "Carregando...";
+  parar = onValue(ref(db, "mesas/" + c), function (snap) {
+    painel.innerHTML = "";
+    var dados = snap.val();
+    if (!dados) { painel.textContent = "Nenhuma ficha nessa mesa ainda."; return; }
+    Object.keys(dados).forEach(function (id) {
+      var f = dados[id];
+      var card = document.createElement("div");
+      card.className = "card" + (Number(f.vida) <= 0 ? " morto" : "");
+      var t = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = f.nome || "Sem nome";
+      t.appendChild(b);
+      if (Number(f.vida) <= 0) t.appendChild(document.createTextNode(" 💀"));
+      card.appendChild(t);
+      var s = document.createElement("div");
+      s.textContent = "Vida " + (f.vida || 0) + " | For " + (f.forca || 0) + " | Agi " + (f.agilidade || 0) + " | Int " + (f.inteligencia || 0);
+      card.appendChild(s);
+      if (f.inventario) {
+        var i = document.createElement("div");
+        i.textContent = "Inventário: " + f.inventario;
+        card.appendChild(i);
+      }
+      painel.appendChild(card);
+    });
+  });
+};
+</script>
+
+</body>
+</html>
