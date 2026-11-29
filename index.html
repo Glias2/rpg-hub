@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>RPG Hub</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -230,10 +231,13 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
 
   </section>
   <div class="mesa" id="sessaoMesa">
-    <p class="sistema-aviso"><b>Teste:</b> a segurança da mesa online ainda precisa ser revisada. Não use dados sensíveis nem divulgue publicamente até essa revisão.</p>
+    <p class="sistema-aviso"><b>Mesa em teste:</b> quem tem uma conta e conhece este código pode ler a mesa. Um código longo reduz tentativas de adivinhação, mas não substitui uma lista de participantes. Não coloque dados sensíveis nem divulgue o código publicamente.</p>
     <label style="margin-top:0;">Código da mesa
-      <input id="mesa" type="text" placeholder="Ex: terror13">
+      <input id="mesa" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Código da mesa">
     </label>
+    <p id="avisoCodigo" class="pequeno" aria-live="polite"></p>
+    <button type="button" class="cinza" id="gerarCodigoMesa">Gerar código aleatório</button>
+    <p class="pequeno">Gerar um código só preenche o campo: não move dados de uma mesa antiga nem convida jogadores.</p>
     <button id="salvar">Salvar ficha</button>
     <button type="button" class="cinza" onclick="verMesa()">Ver mesa</button>
     <button type="button" class="cinza" onclick="souMestre()">Ser mestre desta mesa</button>
@@ -302,6 +306,8 @@ function gerarConteudo(){
 }
 
 
+// Links são sempre validados também ao recuperar dados já armazenados.
+function linkSeguro(raw){try{var u=new URL(raw);if((u.protocol==='https:'||u.protocol==='http:')&&!u.username&&!u.password)return u.href;}catch(_){}return null;}
 // Biblioteca de links externos: não autentica nem lê dados do Spotify.
 function lerBibliotecaMusica(){try{var d=JSON.parse(localStorage.getItem('rpgHubLinksMusica')||'[]');return Array.isArray(d)?d:[];}catch(_){return[];}}
 function salvarBibliotecaMusica(d){localStorage.setItem('rpgHubLinksMusica',JSON.stringify(d));}
@@ -309,14 +315,14 @@ function adicionarLinkMusica(){
  var grupo=document.getElementById('nomeBibliotecaMusica').value.trim().slice(0,50), titulo=document.getElementById('tituloMusica').value.trim().slice(0,100), raw=document.getElementById('urlMusica').value.trim(), msg=document.getElementById('avisoMusica');
  if(!grupo||!titulo||!raw){msg.textContent='Preencha o nome da sessão/biblioteca, o título e o link.';return;}
  var u;try{u=new URL(raw);}catch(_){msg.textContent='Esse link não parece válido.';return;}
- if(u.protocol!=='https:'&&u.protocol!=='http:'){msg.textContent='Use um link que comece com https:// ou http://.';return;}
+ if(!linkSeguro(raw)){msg.textContent='Use um link http ou https válido, sem usuário ou senha no endereço.';return;}
  var d=lerBibliotecaMusica();d.push({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),grupo:grupo,titulo:titulo,url:u.href});salvarBibliotecaMusica(d);
  document.getElementById('tituloMusica').value='';document.getElementById('urlMusica').value='';msg.textContent='Link guardado neste navegador.';mostrarLinksMusica();
 }
 function mostrarLinksMusica(){
  var area=document.getElementById('listaMusica');area.replaceChildren();var d=lerBibliotecaMusica();if(!d.length){area.textContent='Nenhum link guardado ainda.';return;}
  var grupos=[];d.forEach(function(item){if(!grupos.includes(item.grupo))grupos.push(item.grupo);});
- grupos.forEach(function(grupo){var h=document.createElement('h3');h.textContent=grupo;area.appendChild(h);d.filter(function(x){return x.grupo===grupo;}).forEach(function(item){var row=document.createElement('div');row.className='linha';var a=document.createElement('a');a.textContent=item.titulo;a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.style.flex='1';row.appendChild(a);var del=document.createElement('button');del.type='button';del.className='cinza';del.style.width='auto';del.textContent='Remover';del.onclick=function(){var next=lerBibliotecaMusica().filter(function(x){return x.id!==item.id;});salvarBibliotecaMusica(next);mostrarLinksMusica();};row.appendChild(del);area.appendChild(row);});});
+ grupos.forEach(function(grupo){var h=document.createElement('h3');h.textContent=grupo;area.appendChild(h);d.filter(function(x){return x.grupo===grupo;}).forEach(function(item){var row=document.createElement('div');row.className='linha';var a=document.createElement('a');a.textContent=item.titulo;var url=linkSeguro(item.url);if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}else{a.textContent+=' (link inválido)';}a.style.flex='1';row.appendChild(a);var del=document.createElement('button');del.type='button';del.className='cinza';del.style.width='auto';del.textContent='Remover';del.onclick=function(){var next=lerBibliotecaMusica().filter(function(x){return x.id!==item.id;});salvarBibliotecaMusica(next);mostrarLinksMusica();};row.appendChild(del);area.appendChild(row);});});
 }
 
 // Sistemas locais. Os dados antigos da ficha são preservados, sem migração.
@@ -388,7 +394,7 @@ function montarBibliotecaLivros(){
   var a=document.createElement('a');a.href=livro.url;a.target='_blank';a.rel='noopener noreferrer';a.className='official-link';a.textContent='Fonte oficial ↗';actions.appendChild(a);card.appendChild(actions);vitrine.appendChild(card);
  });
  if(!salvos.length){var empty=document.createElement('p');empty.className='library-empty';empty.textContent='Sua biblioteca está vazia. Adicione um título acima — ele ficará salvo neste navegador.';meus.appendChild(empty);return;}
- salvos.forEach(function(book){var row=document.createElement('div');row.className='saved-book';var info=document.createElement('div');var title=document.createElement('b');title.textContent=book.titulo;var meta=document.createElement('p');meta.className='pequeno';meta.textContent=book.autor+' · '+book.licenca;info.appendChild(title);info.appendChild(meta);var a=document.createElement('a');a.href=book.url;a.target='_blank';a.rel='noopener noreferrer';a.className='official-link';a.textContent='Abrir fonte';var del=document.createElement('button');del.type='button';del.className='remove-book';del.textContent='Remover';del.onclick=function(){gravarLivrosSalvos(lerLivrosSalvos().filter(function(x){return x.id!==book.id;}));montarBibliotecaLivros();};row.appendChild(info);row.appendChild(a);row.appendChild(del);meus.appendChild(row);});
+ salvos.forEach(function(book){var row=document.createElement('div');row.className='saved-book';var info=document.createElement('div');var title=document.createElement('b');title.textContent=book.titulo;var meta=document.createElement('p');meta.className='pequeno';meta.textContent=book.autor+' · '+book.licenca;info.appendChild(title);info.appendChild(meta);var a=document.createElement('a');var url=linkSeguro(book.url);if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}a.className='official-link';a.textContent=url?'Abrir fonte':'Link inválido';var del=document.createElement('button');del.type='button';del.className='remove-book';del.textContent='Remover';del.onclick=function(){gravarLivrosSalvos(lerLivrosSalvos().filter(function(x){return x.id!==book.id;}));montarBibliotecaLivros();};row.appendChild(info);row.appendChild(a);row.appendChild(del);meus.appendChild(row);});
 }
 function mostrarCatalogoCards(){
  var area=document.getElementById('cartoesSistemas');if(!area)return;area.replaceChildren();
@@ -718,9 +724,19 @@ document.getElementById("lista").onchange = function () {
 document.getElementById("vida").oninput = checaMorte;
 
 document.getElementById("mesa").value = localStorage.getItem("mesa") || "";
+function atualizarAvisoCodigo(){var v=document.getElementById('mesa').value.trim(), c=v.toLowerCase().replace(/[^a-z0-9]/g,'');document.getElementById('avisoCodigo').textContent=!v?'Gere um código longo para uma mesa nova.':c.length<16?'Código curto: mais fácil de adivinhar. Prefira gerar um para uma mesa nova.':'Código com 16 ou mais caracteres. Só isso não limita a leitura a convidados.';}
 document.getElementById("mesa").oninput = function () {
   localStorage.setItem("mesa", this.value);
+  atualizarAvisoCodigo();
+  if(window.pararVisualizacaoMesa) window.pararVisualizacaoMesa();
 };
+document.getElementById('gerarCodigoMesa').onclick=function(){
+ var input=document.getElementById('mesa');
+ if(input.value && !confirm('Gerar um novo código? A mesa antiga não será movida nem apagada. Anote o código atual se precisar voltar.'))return;
+ if(!window.crypto || !window.crypto.getRandomValues){document.getElementById('avisoCodigo').textContent='Este navegador não oferece geração segura. Use um navegador atualizado.';return;}
+ var bytes=new Uint8Array(16);window.crypto.getRandomValues(bytes);input.value=Array.from(bytes,function(n){return n.toString(16).padStart(2,'0');}).join('');input.dispatchEvent(new Event('input',{bubbles:true}));
+};
+atualizarAvisoCodigo();
 
 document.getElementById("salvar").onclick = function () {
   fichas[atual] = lerTela();
@@ -845,7 +861,12 @@ function erroLogin(e) {
   return "Não deu certo (" + c + ").";
 }
 
+window.pararVisualizacaoMesa = function () {
+  if (parar) { parar(); parar = null; }
+  $("painel").replaceChildren();
+};
 onAuthStateChanged(auth, function (u) {
+  if ((usuario && usuario.uid) !== (u && u.uid)) window.pararVisualizacaoMesa();
   usuario = u;
   $("deslogado").style.display = u ? "none" : "block";
   $("logado").style.display = u ? "block" : "none";
@@ -907,7 +928,7 @@ window.verMesa = function () {
   var c = codigoMesa();
   if (!usuario) { painel.textContent = "Entre na sua conta pra ver a mesa."; return; }
   if (!c) { painel.textContent = "Digite o código da mesa primeiro."; return; }
-  if (parar) parar();
+  if (parar) { parar(); parar = null; }
   painel.textContent = "Carregando...";
   parar = onValue(ref(db, "mesas/" + c + "/fichas"), function (snap) {
     painel.innerHTML = "";
