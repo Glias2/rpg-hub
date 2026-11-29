@@ -80,6 +80,7 @@ body[data-theme] .sistema-aviso b,body[data-theme] .file-row b{color:var(--ink)}
 .front-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);align-items:center;gap:32px;padding:clamp(18px,4vw,44px) 0}
 .front-hero h1{font-size:clamp(40px,7vw,72px);line-height:.98;max-width:760px;letter-spacing:-.045em}.front-hero .lead{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:650px;margin:18px 0 24px}
 .front-actions{display:flex;flex-wrap:wrap;gap:10px}.front-actions button,.front-actions a{width:auto;min-height:46px;margin:0;padding:12px 18px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800}
+.front-actions a.front-primary{background:var(--button);border:1px solid color-mix(in srgb,var(--button) 65%,white);color:#fff}
 .front-secondary{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--ink)!important}.front-theme{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.front-theme select{min-width:150px;width:auto;margin:0}
 .front-art{min-height:250px;border-radius:24px;padding:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--red) 22%,var(--panel)),var(--panel2));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
 .front-art:after{content:"✦";position:absolute;right:8px;bottom:-88px;font-size:300px;line-height:1;color:color-mix(in srgb,var(--gold) 14%,transparent);pointer-events:none}.front-art>*{position:relative;z-index:1}.front-art-label{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-weight:900}.front-art-card{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);padding:14px;border-radius:15px;max-width:290px;box-shadow:0 10px 30px #0002}.front-art-card strong{display:block;color:var(--ink);font-size:18px}.front-art-card span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
@@ -110,8 +111,8 @@ body:not(.app-open){padding:12px}body:not(.app-open) .ficha{display:none!importa
       <h1 id="frontTitle">Histórias próprias.<br>Regras do seu jeito.</h1>
       <p class="lead">Crie fichas, organize ideias e leve ferramentas úteis para a sua próxima mesa de RPG — sem prender sua imaginação a um único sistema ou gênero.</p>
       <div class="front-actions">
-        <button type="button" id="exploreHub">Explorar como visitante</button>
-        <button type="button" id="loginHub" class="front-secondary">Entrar ou criar conta</button>
+        <a href="#catalogoSistemas" id="exploreHub" class="front-primary">Explorar como visitante</a>
+        <a href="#login" id="loginHub" class="front-secondary">Entrar ou criar conta</a>
         <button type="button" id="installHub" class="front-secondary">Instalar no dispositivo</button>
       </div>
       <details id="installHelp" hidden>
@@ -1076,8 +1077,7 @@ try{aplicarTemaHub(localStorage.getItem('rpgHubTemaVisual')||'noite');}catch(e){
 ['themeFront','themeApp'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){aplicarTemaHub(el.value);});});
 function abrirInicio(){document.body.classList.remove('app-open');if(location.hash!=='#frontDoor')location.hash='frontDoor';window.scrollTo({top:0,behavior:'smooth'});}
 function abrirAplicativo(hash){document.body.classList.add('app-open');if(hash&&location.hash!=='#'+hash)location.hash=hash;else{abrirArea(hash||'catalogoSistemas');if(hash){var destino=document.getElementById(hash);if(destino)destino.scrollIntoView({block:'start'});}}}
-document.getElementById('exploreHub').addEventListener('click',function(){abrirAplicativo('catalogoSistemas');});
-document.getElementById('loginHub').addEventListener('click',function(){abrirAplicativo('login');});
+
 document.getElementById('homeNav').addEventListener('click',function(){document.body.classList.remove('app-open');window.scrollTo({top:0,behavior:'smooth'});});
 var installEvent=null;var installHelp=document.getElementById('installHelp');var installStatus=document.getElementById('installStatus');
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvent=e;});
