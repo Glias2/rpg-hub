@@ -20,6 +20,7 @@ section.panel, .topo,.login,.mesa,details.ajuda,.dano{background:linear-gradient
 label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb}input,textarea,select{display:block;width:100%;padding:11px 12px;margin-top:6px;border:1px solid #3c4653;border-radius:10px;box-sizing:border-box;background:#0d131b;color:var(--ink);font:inherit;min-height:42px}textarea{height:100px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #d15b5988;border-color:var(--red)}button{cursor:pointer;margin-top:14px;width:100%;padding:11px 14px;background:linear-gradient(135deg,#c94f50,#a63e42);color:white;border:1px solid #df7370;border-radius:11px;font-size:14px;font-weight:750;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.linha{display:flex;gap:8px}.linha button{flex:1}.cinza{background:#27313d;border-color:#465261;color:#e5ebf2}.cura{background:#24654e;border-color:#4b9d78}.topo{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}.mesa{background:linear-gradient(145deg,#1a2028,#111720);border:1px solid #485363;border-radius:var(--radius);padding:16px;margin-top:16px}.card{background:#18212b;border:1px solid #333e4b;border-left:4px solid var(--red);border-radius:12px;padding:13px;margin-top:10px;font-size:14px}.card b{color:#f1c17b}.card.morto{opacity:.55;border-left-color:#59616c}.login{background:#111720;border:1px solid #384352;border-radius:var(--radius);padding:16px;margin-bottom:16px;font-size:14px}.login button{margin-top:8px}.login input{margin-top:8px}.pequeno{font-size:12px;color:var(--muted);margin:6px 0 0}.dano{background:#111720;border:1px solid #34404d;border-radius:14px;padding:14px;margin-top:16px}.dano button{margin-top:8px}details.ajuda{background:#141a22;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:14px;font-size:14px}details.ajuda summary{cursor:pointer;font-weight:800;color:#f0c17c}details.ajuda h3{font-size:15px;margin:14px 0 6px;color:#f3d7ad}details.ajuda ol,details.ajuda ul{padding-left:20px;margin:6px 0}details.ajuda li{margin:5px 0;line-height:1.45}.tag.ok{background:#1e4d3d;color:#b6eed1}.tag{background:#34404b;margin-left:4px}.ficha-sistema{background:linear-gradient(160deg,#171f29,#111720);border:1px solid #394452;border-radius:18px;padding:16px;margin:14px 0}.ficha-sistema>h3{font-size:24px;color:#fff;margin:0 0 5px}.sistema-descricao{color:#b8c3cf;font-size:13px;margin:0 0 14px}.grupo-campos{padding:12px 0 4px;border-top:1px solid #303a46}.grupo-campos h3{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}.campos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:4px 12px}.sistema-aviso{padding:10px 12px;border-radius:10px;background:#28251c;border:1px solid #5c4d2e;color:#f4d8a3;font-size:12px;margin:12px 0}.campo-nota{font-size:11px;color:#9faab7;display:block;margin-top:4px}.system-title{display:flex;align-items:center;gap:10px}.icon-sistema{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#32242a;color:#efb37d;font-size:18px}.section-gap{margin-top:16px}
 [hidden]{display:none!important}.menu a[aria-current="page"]{background:#39303a;border-color:#85645b;color:white}.area-hub{min-width:0}.area-hub>details.ajuda{margin-bottom:16px} #avisoFicha{display:none;background:#24523c;color:#e7fff0;padding:10px;border-radius:10px;text-align:center;margin:10px 0} #aviso{display:none;background:#24523c;color:#e7fff0;padding:10px;border-radius:10px;text-align:center}
 .library-note{background:#1d2825;border:1px solid #385547;border-radius:12px;color:#c9e3d4;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:15px}.library-title{margin:22px 0 8px}.book-author{color:#cbd5e0!important;font-weight:700}.book-license{font-size:12px!important;border-left:2px solid var(--accent);padding-left:9px;margin-top:auto!important}.book-actions{margin-top:8px}.official-link{color:#f2c47e;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #6a5634;background:#2a251d;border-radius:10px;padding:10px 12px;margin-top:8px;font-weight:750;font-size:13px}.book-actions .official-link{width:100%}.official-link:hover{background:#403520}.saved-books{display:grid;gap:8px}.saved-book{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;background:#101720;border:1px solid #34404d;border-radius:12px;padding:12px}.saved-book p{margin:4px 0 0}.remove-book{width:auto;margin:0;background:#282f39;border-color:#4a5562;padding:9px 12px}.library-empty{color:#aab4c2;font-size:13px;background:#101720;padding:14px;border:1px dashed #3b4653;border-radius:12px}@media(max-width:560px){.saved-book{grid-template-columns:1fr 1fr}.saved-book>div{grid-column:1/-1}.saved-book .official-link,.saved-book .remove-book{width:100%}}
+ .filtros-biblioteca{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filtros-biblioteca button{width:auto;margin:0;padding:9px 12px;background:#27313d;border-color:#465261}.filtros-biblioteca button[aria-pressed="true"]{background:#9b3b40;border-color:#df7370}.filtro-descricao{color:var(--muted);font-size:13px}
  #morto{display:none;background:#30191d;color:#f6a8a6;padding:10px;border-radius:10px;text-align:center;margin-top:10px}
 </style>
 </head>
@@ -32,7 +33,7 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
     <p>Fichas e ferramentas para construir histórias do seu jeito.</p>
   </header>
   <nav class="menu" aria-label="Menu principal">
-    <a href="#catalogoSistemas">✧ Sistemas</a><a href="#livrosRegras">▤ Biblioteca</a><a href="#personagens">♙ Personagens</a><a href="#ferramentas">⚒ Ferramentas</a><a href="#arquivos">▧ Arquivos</a><a href="#musica">♫ Música</a><a href="#sessaoMesa">⌂ Mesa</a><a href="#login">☻ Conta</a>
+    <a href="#catalogoSistemas">✧ Sistemas</a><a href="#loja">◇ Loja</a><a href="#livrosRegras">▤ Biblioteca</a><a href="#personagens">♙ Personagens</a><a href="#ferramentas">⚒ Ferramentas</a><a href="#musica">♫ Música</a><a href="#sessaoMesa">⌂ Mesa</a><a href="#login">☻ Conta</a>
   </nav>
 
   <details class="ajuda">
@@ -76,14 +77,17 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
     <p class="pequeno" style="margin-top:12px">Projeto independente. Os modelos organizam campos de ficha e não incluem livros, páginas, ilustrações ou regras completas.</p>
   </section>
 
-  <section class="panel" id="livrosRegras">
-    <div class="panel-head"><div><p class="kicker">Biblioteca de regras</p><h2>Encontre um sistema gratuito</h2><p>Adicione à sua lista pessoal e abra a fonte oficial para ler ou baixar.</p></div></div>
-    <div class="library-note"><b>Como funciona:</b> o RPG Hub guarda apenas o nome, o link oficial e a licença informada. Não baixa nem redistribui livros. Cada autor decide o que pode ser copiado ou compartilhado.</div>
+  <section class="panel" id="loja">
+    <div class="panel-head"><div><p class="kicker">Explore novos mundos</p><h2>Loja — livros gratuitos</h2><p>Materiais gratuitos disponibilizados pelos autores ou editoras nas páginas oficiais.</p></div></div>
+    <div class="library-note"><b>Sem compra no RPG Hub:</b> adicione a referência à sua biblioteca e abra a página oficial para ler ou baixar. Gratuito não significa licença livre: confira os termos de cada obra antes de copiar ou compartilhar.</div>
     <div class="catalog-grid" id="livrosGratuitos"></div>
-    <h3 class="library-title">Minha biblioteca</h3>
-    <div id="minhaBibliotecaLivros" class="saved-books"></div>
     <p class="pequeno" id="avisoBiblioteca" aria-live="polite"></p>
-    <p class="pequeno">Também dá para guardar arquivos próprios em <a href="#arquivos">Arquivos</a>. Use somente material que você tem direito de armazenar.</p>
+  </section>
+  <section class="panel" id="livrosRegras">
+    <div class="panel-head"><div><p class="kicker">Sua coleção</p><h2>Biblioteca</h2><p>Organize suas referências e seus arquivos em categorias.</p></div></div>
+    <div class="library-note">Livros da loja são <b>links oficiais</b>, não cópias. Seus arquivos ficam só neste navegador: não sincronizam, não são enviados à mesa e podem sumir se você limpar os dados. Guarde os originais.</div>
+    <div id="filtrosBiblioteca" class="filtros-biblioteca" aria-label="Categorias da biblioteca"></div>
+    <div id="secaoLivrosSalvos"><h3 class="library-title">Meus livros da loja</h3><div id="minhaBibliotecaLivros" class="saved-books"></div><p class="pequeno">Adicione referências na <a href="#loja">Loja</a>.</p></div>
   </section>
 
   <div class="login" id="login">
@@ -128,9 +132,9 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
     <p id="msgSistemas" class="pequeno" aria-live="polite"></p>
   </details>
   <details class="ajuda" id="arquivos">
-    <summary>Biblioteca de arquivos — local</summary>
+    <summary>Adicionar e ver arquivos — local</summary>
     <p>Adicione apenas arquivos que você tem direito de usar. Eles ficam só neste navegador, não vão para o GitHub, não sincronizam nem são compartilhados na mesa. Limpar os dados do navegador pode apagá-los; mantenha os originais.</p>
-    <label>Categoria <select id="categoriaArquivo"><option>Livro de regras</option><option>Token</option><option>Mapa</option><option>NPC</option><option>Outro</option></select></label>
+    <label>Categoria do arquivo <select id="categoriaArquivo"><option>Livro de regras</option><option>Token de NPC</option><option>Ficha de personagem</option><option>Mobílias</option><option>Locomoções / decorações</option><option>Boss</option><option>Mapa</option><option>Token</option><option>NPC</option><option>Outro</option></select></label>
     <label>Escolher arquivos <input id="selecionarArquivos" type="file" multiple></label>
     <button type="button" onclick="adicionarArquivos()">Adicionar neste aparelho</button>
     <p id="msgArquivos" class="pequeno" aria-live="polite"></p>
@@ -375,6 +379,7 @@ salvarCatalogo();
 var exibidoSistema = '';
 var catalogoLivrosGratuitos=[
  {id:'cairn2',titulo:'Cairn — 2ª edição',autor:'Yochai Gal',idioma:'Inglês (site com opções de tradução)',descricao:'RPG de fantasia de exploração. As regras e arquivos oficiais estão disponíveis gratuitamente no site do projeto.',licenca:'Texto: Creative Commons BY-SA 4.0. Confira a licença para cada recurso/arquivo antes de reutilizar.',url:'https://cairnrpg.com/second-edition/'},
+ {id:'olddragon2',titulo:'Old Dragon 2 — Regras Básicas',autor:'Old Dragon',idioma:'Português',descricao:'Livro básico de fantasia medieval disponibilizado gratuitamente em versão digital pelo site oficial.',licenca:'Gratuito na fonte oficial; confira os termos antes de reutilizar ou redistribuir.',url:'https://olddragon.com.br/livros/lb1'},
  {id:'ironsworn',titulo:'Ironsworn',autor:'Shawn Tomkin',idioma:'Inglês',descricao:'RPG de fantasia sombria; edição digital gratuita e completa oferecida pelo próprio autor.',licenca:'Gratuito para baixar na página oficial. A página não informa uma licença aberta geral: não redistribuir nem adaptar sem checar os termos.',url:'https://shawn-tomkin.itch.io/ironsworn'}
 ];
 function lerLivrosSalvos(){try{var d=JSON.parse(localStorage.getItem('rpgHubBibliotecaLivros')||'[]');return Array.isArray(d)?d:[];}catch(_){return[];}}
@@ -384,7 +389,7 @@ function montarBibliotecaLivros(){
  vitrine.replaceChildren();meus.replaceChildren();var salvos=lerLivrosSalvos();
  catalogoLivrosGratuitos.forEach(function(livro){
   var card=document.createElement('article');card.className='system-card';card.style.setProperty('--accent',livro.id==='cairn2'?'#79c6a3':'#e4ba72');
-  var tipo=document.createElement('p');tipo.className='system-type';tipo.textContent=livro.id==='cairn2'?'Fantasia • licença aberta':'Fantasia sombria • grátis oficial';card.appendChild(tipo);
+  var tipo=document.createElement('p');tipo.className='system-type';tipo.textContent=livro.id==='cairn2'?'Fantasia • licença aberta':livro.id==='olddragon2'?'Fantasia • grátis oficial':'Fantasia sombria • grátis oficial';card.appendChild(tipo);
   var h=document.createElement('h3');h.textContent=livro.titulo;card.appendChild(h);
   var autoria=document.createElement('p');autoria.className='book-author';autoria.textContent='Por '+livro.autor+' · '+livro.idioma;card.appendChild(autoria);
   var desc=document.createElement('p');desc.textContent=livro.descricao;card.appendChild(desc);
@@ -393,7 +398,7 @@ function montarBibliotecaLivros(){
   var add=document.createElement('button');add.type='button';add.className='cinza';add.textContent=salvos.some(function(x){return x.id===livro.id;})?'Já está na biblioteca':'Adicionar à biblioteca';add.disabled=salvos.some(function(x){return x.id===livro.id;});add.onclick=function(){var list=lerLivrosSalvos();if(!list.some(function(x){return x.id===livro.id;})){list.push(livro);gravarLivrosSalvos(list);montarBibliotecaLivros();document.getElementById('avisoBiblioteca').textContent=livro.titulo+' adicionado à biblioteca deste navegador.';}};actions.appendChild(add);
   var a=document.createElement('a');a.href=livro.url;a.target='_blank';a.rel='noopener noreferrer';a.className='official-link';a.textContent='Fonte oficial ↗';actions.appendChild(a);card.appendChild(actions);vitrine.appendChild(card);
  });
- if(!salvos.length){var empty=document.createElement('p');empty.className='library-empty';empty.textContent='Sua biblioteca está vazia. Adicione um título acima — ele ficará salvo neste navegador.';meus.appendChild(empty);return;}
+ if(!salvos.length){var empty=document.createElement('p');empty.className='library-empty';empty.textContent='Nenhum livro adicionado ainda. Explore a Loja para guardar referências neste navegador.';meus.appendChild(empty);return;}
  salvos.forEach(function(book){var row=document.createElement('div');row.className='saved-book';var info=document.createElement('div');var title=document.createElement('b');title.textContent=book.titulo;var meta=document.createElement('p');meta.className='pequeno';meta.textContent=book.autor+' · '+book.licenca;info.appendChild(title);info.appendChild(meta);var a=document.createElement('a');var url=linkSeguro(book.url);if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}a.className='official-link';a.textContent=url?'Abrir fonte':'Link inválido';var del=document.createElement('button');del.type='button';del.className='remove-book';del.textContent='Remover';del.onclick=function(){gravarLivrosSalvos(lerLivrosSalvos().filter(function(x){return x.id!==book.id;}));montarBibliotecaLivros();};row.appendChild(info);row.appendChild(a);row.appendChild(del);meus.appendChild(row);});
 }
 function mostrarCatalogoCards(){
@@ -502,6 +507,12 @@ document.getElementById('editarSistema').onchange=mostrarDefinicao;
 document.getElementById('sistemaSelecionado').onchange=function(){
   var id=this.value; fichas[atual]=lerTela(); fichas[atual].sistemaTeste=id; gravar(); renderSistema(fichas[atual]);
 };
+// Filtros locais: preservar categorias antigas sem modificar os dados guardados.
+var filtroBiblioteca='Todos';
+var categoriasBiblioteca=['Todos','Livro de regras','Token de NPC','Ficha de personagem','Mobílias','Locomoções / decorações','Boss','Mapa','Outros'];
+function categoriaNoFiltro(item){var c=item.categoria||'Outro';if(filtroBiblioteca==='Todos')return true;if(filtroBiblioteca==='Token de NPC')return c==='Token de NPC'||c==='Token'||c==='NPC';if(filtroBiblioteca==='Outros')return categoriasBiblioteca.indexOf(c)===-1 && c!=='Token' && c!=='NPC';return c===filtroBiblioteca;}
+function montarFiltrosBiblioteca(){var area=document.getElementById('filtrosBiblioteca');area.replaceChildren();categoriasBiblioteca.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c==='Livro de regras'?'Livros':c;b.setAttribute('aria-pressed',String(c===filtroBiblioteca));b.onclick=function(){filtroBiblioteca=c;montarFiltrosBiblioteca();document.getElementById('secaoLivrosSalvos').hidden=c!=='Todos'&&c!=='Livro de regras';if(c!=='Todos'&&c!=='Outros')document.getElementById('categoriaArquivo').value=c;else if(c==='Outros')document.getElementById('categoriaArquivo').value='Outro';listarArquivos();};area.appendChild(b);});}
+montarFiltrosBiblioteca();
 // Files are stored as Blobs in the browser only; never in GitHub or Firebase.
 function abrirBiblioteca() {
   return new Promise(function(resolve,reject){
@@ -528,7 +539,8 @@ function listarArquivos() {
     var tx=db.transaction('arquivos','readonly'), req=tx.objectStore('arquivos').getAll();
     req.onsuccess=function(){
       var area=document.getElementById('listaArquivos'); area.replaceChildren();
-      req.result.forEach(function(item){
+      var encontrados=req.result.filter(categoriaNoFiltro);if(!encontrados.length){var vazio=document.createElement('p');vazio.className='library-empty';vazio.textContent='Nenhum arquivo nesta categoria.';area.appendChild(vazio);}
+      encontrados.forEach(function(item){
         var linha=document.createElement('div'), label=document.createElement('span');
         label.textContent=item.categoria+' — '+item.nome+' ('+(item.arquivo.size/1048576).toFixed(2)+' MB)'; linha.appendChild(label);
         var abrir=document.createElement('button'); abrir.type='button'; abrir.className='cinza'; abrir.textContent='Baixar arquivo';
@@ -812,14 +824,14 @@ mostrarLinksMusica();
 mostrarCatalogoCards();
 montarBibliotecaLivros();
 // Separate screens preserve the original elements, handlers and local storage.
-var divisoesHub={catalogoSistemas:['catalogoSistemas','configurarSistemas'],livrosRegras:['livrosRegras'],personagens:['personagens','areaFicha'],ferramentas:['ferramentas'],arquivos:['arquivos'],musica:['musica'],sessaoMesa:['sessaoMesa'],login:['login']};
+var divisoesHub={catalogoSistemas:['catalogoSistemas','configurarSistemas'],loja:['loja'],livrosRegras:['livrosRegras','arquivos'],personagens:['personagens','areaFicha'],ferramentas:['ferramentas'],musica:['musica'],sessaoMesa:['sessaoMesa'],login:['login']};
 var areasHub={};var raizHub=document.querySelector('.ficha');
 Object.keys(divisoesHub).forEach(function(key){var bloco=document.createElement('div');bloco.className='area-hub';bloco.setAttribute('data-area',key);bloco.hidden=true;divisoesHub[key].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;if(el.tagName==='DETAILS')el.open=true;bloco.appendChild(el);}});raizHub.appendChild(bloco);areasHub[key]=bloco;});
 var ajudaHub=document.querySelector('details.ajuda:not([id])');if(ajudaHub)areasHub.catalogoSistemas.prepend(ajudaHub);
 var salvarFichaAtalho=document.createElement('button');salvarFichaAtalho.type='button';salvarFichaAtalho.textContent='Salvar ficha';salvarFichaAtalho.onclick=function(){document.getElementById('salvar').click();};document.getElementById('areaFicha').appendChild(salvarFichaAtalho);
 var avisoFicha=document.createElement('p');avisoFicha.id='avisoFicha';avisoFicha.setAttribute('aria-live','polite');document.getElementById('areaFicha').appendChild(avisoFicha);
 var observadorAviso=new MutationObserver(function(){var origem=document.getElementById('aviso');avisoFicha.textContent=origem.textContent;avisoFicha.style.display=origem.style.display;});observadorAviso.observe(document.getElementById('aviso'),{attributes:true,childList:true,characterData:true,subtree:true});
-function abrirArea(id){var key=id==='configurarSistemas'?'catalogoSistemas':id==='areaFicha'?'personagens':id;if(!areasHub[key])key='catalogoSistemas';Object.keys(areasHub).forEach(function(k){areasHub[k].hidden=k!==key;});document.querySelectorAll('.menu a').forEach(function(a){if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+function abrirArea(id){var key=id==='configurarSistemas'?'catalogoSistemas':id==='areaFicha'?'personagens':id==='arquivos'?'livrosRegras':id;if(!areasHub[key])key='catalogoSistemas';Object.keys(areasHub).forEach(function(k){areasHub[k].hidden=k!==key;});document.querySelectorAll('.menu a').forEach(function(a){if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 function trocarAreaPorHash(){abrirArea(location.hash.slice(1)||'catalogoSistemas');}
 document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){abrirArea(a.getAttribute('href').slice(1));});});
 window.addEventListener('hashchange',trocarAreaPorHash);trocarAreaPorHash();
