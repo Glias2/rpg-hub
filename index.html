@@ -61,6 +61,7 @@ details.ajuda li { margin: 4px 0; }
       <li><b>Personagem:</b> crie quantos quiser com <b>Novo</b>. Troque entre eles na lista. <b>Excluir</b> pede confirmação.</li>
       <li><b>Ficha:</b> nome, vida, força, agilidade, inteligência, inventário e anotações.</li>
       <li><b>Vida:</b> use <b>+</b> e <b>−</b>, ou o <b>Dano rápido</b>: digite um valor e toque em Dano ou Cura. Com vida 0 ou menos, aparece <b>Morto</b>.</li>
+      <li><b>Rolagem de dados:</b> escolha quantos dados rolar, os lados e um modificador opcional.</li>
       <li><b>Salvar ficha:</b> guarda no aparelho. Com login e código da mesa, também envia pra mesa.</li>
       <li><b>Mesa:</b> todos usam o mesmo <b>código da mesa</b>. Use um código difícil de adivinhar.</li>
       <li><b>Ser mestre desta mesa:</b> o primeiro a tocar vira o mestre. Depois disso, ninguém toma o lugar.</li>
@@ -72,7 +73,6 @@ details.ajuda li { margin: 4px 0; }
     <p class="pequeno">Ainda não existe. É o que está nos planos:</p>
     <ul>
       <li>Fichas adaptáveis ao sistema, com campos que você mesmo cria</li>
-      <li>Rolagem de dados</li>
       <li>Mestre editando a ficha dos jogadores</li>
       <li>Mural do grupo</li>
       <li>Imagens dos personagens, mapas e tokens</li>
@@ -128,6 +128,23 @@ details.ajuda li { margin: 4px 0; }
       <button type="button" onclick="aplicar(-1)">Dano</button>
       <button type="button" class="cura" onclick="aplicar(1)">Cura</button>
     </div>
+  </div>
+
+  <div class="dano">
+    <b>Rolar dados</b>
+    <div class="attrs" style="grid-template-columns: 1fr 1fr; gap: 0 8px;">
+      <label>Quantidade de dados (1 a 100)
+        <input id="qtdDados" type="number" min="1" max="100" step="1" value="1">
+      </label>
+      <label>Número de lados (2 ou mais)
+        <input id="ladosDados" type="number" min="2" max="1000000" step="1" value="20">
+      </label>
+    </div>
+    <label>Modificador (opcional)
+      <input id="modDados" type="number" placeholder="Ex: 2 ou -1">
+    </label>
+    <button type="button" onclick="rolarDados()">Rolar</button>
+    <p id="resultadoDados" aria-live="polite">Os resultados aparecem aqui.</p>
   </div>
 
   <div class="attrs">
@@ -258,6 +275,32 @@ document.getElementById("salvar").onclick = function () {
   if (!window.publicar) { msg("Ficha salva neste aparelho."); return; }
   window.publicar(atual, fichas[atual]).then(function (r) { msg(r); });
 };
+
+function rolarDados() {
+  var qtd = Number(document.getElementById("qtdDados").value);
+  var lados = Number(document.getElementById("ladosDados").value);
+  var campoMod = document.getElementById("modDados");
+  var mod = campoMod.value === "" ? 0 : Number(campoMod.value);
+  var saida = document.getElementById("resultadoDados");
+
+  if (!Number.isInteger(qtd) || qtd < 1 || qtd > 100) {
+    saida.textContent = "Escolha de 1 a 100 dados.";
+    return;
+  }
+  if (!Number.isInteger(lados) || lados < 2 || lados > 1000000 || !Number.isFinite(mod)) {
+    saida.textContent = "Os lados precisam ser um número inteiro entre 2 e 1.000.000.";
+    return;
+  }
+
+  var resultados = [];
+  for (var i = 0; i < qtd; i++) {
+    resultados.push(Math.floor(Math.random() * lados) + 1);
+  }
+  var soma = resultados.reduce(function (total, valor) { return total + valor; }, 0);
+  var total = soma + mod;
+  var textoMod = mod > 0 ? " + " + mod : mod < 0 ? " - " + Math.abs(mod) : "";
+  saida.textContent = qtd + "d" + lados + textoMod + " → " + resultados.join(" + ") + textoMod + " = " + total;
+}
 
 function mudaVida(n) {
   var v = document.getElementById("vida");
