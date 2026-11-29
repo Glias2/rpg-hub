@@ -61,6 +61,7 @@ details.ajuda li { margin: 4px 0; }
       <li><b>Personagem:</b> crie quantos quiser com <b>Novo</b>. Troque entre eles na lista. <b>Excluir</b> pede confirmação.</li>
       <li><b>Ficha simples:</b> nome, vida, atributos, inventário, anotações e até 10 campos extras. A área Sistemas cria fichas de teste só neste navegador.</li>
       <li><b>Arquivos:</b> a biblioteca de teste guarda arquivos apenas neste navegador. Não compartilha nem sincroniza.</li>
+      <li><b>Música:</b> guarde links por sessão; ao abrir um, ele vai para o Spotify ou outro player. O áudio não é tocado nem sincronizado pelo RPG Hub.</li>
       <li><b>Vida:</b> use <b>+</b> e <b>−</b>, ou o <b>Dano rápido</b>: digite um valor e toque em Dano ou Cura. Com vida 0 ou menos, aparece <b>Morto</b>.</li>
       <li><b>Rolagem de dados:</b> escolha quantos dados rolar, os lados e um modificador opcional.</li>
       <li><b>Salvar ficha:</b> guarda no aparelho. Com login e código da mesa, também envia pra mesa.</li>
@@ -147,6 +148,16 @@ details.ajuda li { margin: 4px 0; }
     </label>
     <button type="button" onclick="gerarConteudo()">Gerar</button>
     <div id="resultadoGerador" aria-live="polite"></div>
+  </details>
+  <details class="ajuda" id="bibliotecaMusica">
+    <summary>Bibliotecas de música por sessão</summary>
+    <p>Guarde links de Spotify ou de outro player e abra cada faixa no aplicativo/site escolhido. O RPG Hub não reproduz nem sincroniza o áudio. Esta biblioteca fica só neste navegador.</p>
+    <label>Nome da sessão ou biblioteca <input id="nomeBibliotecaMusica" maxlength="50" placeholder="Ex: Exploração — sessão 1"></label>
+    <label>Nome da faixa ou playlist <input id="tituloMusica" maxlength="100" placeholder="Ex: Playlist de exploração"></label>
+    <label>Link do Spotify ou player <input id="urlMusica" type="url" placeholder="https://..."></label>
+    <button type="button" onclick="adicionarLinkMusica()">Guardar link</button>
+    <p id="avisoMusica" class="pequeno" aria-live="polite"></p>
+    <div id="listaMusica"></div>
   </details>
   <label>Sistema desta ficha <select id="sistemaSelecionado"></select></label>
   <label>Nome <input id="nome" type="text"></label>
@@ -283,6 +294,24 @@ function gerarConteudo(){
  if(tipo==='mobilia')box.textContent=escolha(mobílias)+': '+escolha(usos)+'.';
  if(tipo==='local')box.textContent='No local, '+escolha(detalhes)+'. Há também '+escolha(mobílias)+', que '+escolha(usos)+'.';
  area.appendChild(box);
+}
+
+
+// Biblioteca de links externos: não autentica nem lê dados do Spotify.
+function lerBibliotecaMusica(){try{var d=JSON.parse(localStorage.getItem('rpgHubLinksMusica')||'[]');return Array.isArray(d)?d:[];}catch(_){return[];}}
+function salvarBibliotecaMusica(d){localStorage.setItem('rpgHubLinksMusica',JSON.stringify(d));}
+function adicionarLinkMusica(){
+ var grupo=document.getElementById('nomeBibliotecaMusica').value.trim().slice(0,50), titulo=document.getElementById('tituloMusica').value.trim().slice(0,100), raw=document.getElementById('urlMusica').value.trim(), msg=document.getElementById('avisoMusica');
+ if(!grupo||!titulo||!raw){msg.textContent='Preencha o nome da sessão/biblioteca, o título e o link.';return;}
+ var u;try{u=new URL(raw);}catch(_){msg.textContent='Esse link não parece válido.';return;}
+ if(u.protocol!=='https:'&&u.protocol!=='http:'){msg.textContent='Use um link que comece com https:// ou http://.';return;}
+ var d=lerBibliotecaMusica();d.push({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),grupo:grupo,titulo:titulo,url:u.href});salvarBibliotecaMusica(d);
+ document.getElementById('tituloMusica').value='';document.getElementById('urlMusica').value='';msg.textContent='Link guardado neste navegador.';mostrarLinksMusica();
+}
+function mostrarLinksMusica(){
+ var area=document.getElementById('listaMusica');area.replaceChildren();var d=lerBibliotecaMusica();if(!d.length){area.textContent='Nenhum link guardado ainda.';return;}
+ var grupos=[];d.forEach(function(item){if(!grupos.includes(item.grupo))grupos.push(item.grupo);});
+ grupos.forEach(function(grupo){var h=document.createElement('h3');h.textContent=grupo;area.appendChild(h);d.filter(function(x){return x.grupo===grupo;}).forEach(function(item){var row=document.createElement('div');row.className='linha';var a=document.createElement('a');a.textContent=item.titulo;a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.style.flex='1';row.appendChild(a);var del=document.createElement('button');del.type='button';del.className='cinza';del.style.width='auto';del.textContent='Remover';del.onclick=function(){var next=lerBibliotecaMusica().filter(function(x){return x.id!==item.id;});salvarBibliotecaMusica(next);mostrarLinksMusica();};row.appendChild(del);area.appendChild(row);});});
 }
 
 // Sistemas locais. Os dados antigos da ficha são preservados, sem migração.
@@ -673,6 +702,7 @@ if (!fichas[atual]) atual = Object.keys(fichas)[0];
 montaLista();
 mostra();
 listarArquivos();
+mostrarLinksMusica();
 </script>
 
 <script type="module">
