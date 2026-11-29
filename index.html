@@ -59,7 +59,7 @@ details.ajuda li { margin: 4px 0; }
     <ol>
       <li><b>Entrar:</b> use o Google ou crie conta com e-mail e senha. Sem entrar, a ficha fica só neste aparelho.</li>
       <li><b>Personagem:</b> crie quantos quiser com <b>Novo</b>. Troque entre eles na lista. <b>Excluir</b> pede confirmação.</li>
-      <li><b>Ficha:</b> nome, vida, força, agilidade, inteligência, inventário e anotações.</li>
+      <li><b>Ficha:</b> nome, vida, atributos, inventário, anotações e até 10 campos extras de texto ou número, como Sanidade ou Nível.</li>
       <li><b>Vida:</b> use <b>+</b> e <b>−</b>, ou o <b>Dano rápido</b>: digite um valor e toque em Dano ou Cura. Com vida 0 ou menos, aparece <b>Morto</b>.</li>
       <li><b>Rolagem de dados:</b> escolha quantos dados rolar, os lados e um modificador opcional.</li>
       <li><b>Salvar ficha:</b> guarda no aparelho. Com login e código da mesa, também envia pra mesa.</li>
@@ -72,7 +72,7 @@ details.ajuda li { margin: 4px 0; }
     <h3>Parte 2: avançado <span class="tag">planejado</span></h3>
     <p class="pequeno">Ainda não existe. É o que está nos planos:</p>
     <ul>
-      <li>Fichas adaptáveis ao sistema, com campos que você mesmo cria</li>
+      <li>Modelos prontos por sistema e mais opções avançadas de ficha</li>
       <li>Mestre editando a ficha dos jogadores</li>
       <li>Mural do grupo</li>
       <li>Imagens dos personagens, mapas e tokens</li>
@@ -152,6 +152,22 @@ details.ajuda li { margin: 4px 0; }
     <label>Agilidade <input id="agilidade" type="number"></label>
     <label>Inteligência <input id="inteligencia" type="number"></label>
   </div>
+  <div class="dano">
+    <b>Campos extras da ficha</b>
+    <p class="pequeno">Crie até 10 campos de texto ou número, como Sanidade, Nível ou Perícias.</p>
+    <label>Nome do campo
+      <input id="novoCampoNome" type="text" maxlength="30" placeholder="Ex: Sanidade">
+    </label>
+    <label>Tipo do campo
+      <select id="novoCampoTipo">
+        <option value="text">Texto</option>
+        <option value="number">Número</option>
+      </select>
+    </label>
+    <button type="button" class="cinza" onclick="adicionarCampo()">Adicionar campo</button>
+    <p class="pequeno" id="avisoCampos" aria-live="polite"></p>
+    <div id="camposExtras"></div>
+  </div>
   <label>Inventário <textarea id="inventario" placeholder="Faca, lanterna, corda..."></textarea></label>
   <label>Anotações <textarea id="anotacoes" placeholder="Pistas, segredos, nomes..."></textarea></label>
 
@@ -174,6 +190,100 @@ var fichas = JSON.parse(localStorage.getItem("fichas") || "{}");
 var atual = localStorage.getItem("atual");
 var confirmando = false;
 
+function lerExtrasDaFicha(valor) {
+  var lista;
+  try { lista = typeof valor === "string" ? JSON.parse(valor || "[]") : valor; }
+  catch (e) { lista = []; }
+  if (!Array.isArray(lista)) return [];
+  return lista.slice(0, 10).map(function (campo) {
+    return {
+      nome: String(campo && campo.nome || "Campo").slice(0, 30),
+      tipo: campo && campo.tipo === "number" ? "number" : "text",
+      valor: String(campo && campo.valor != null ? campo.valor : "").slice(0, 100)
+    };
+  });
+}
+
+window.lerExtrasDaFicha = lerExtrasDaFicha;
+
+function lerExtrasDaTela() {
+  return Array.prototype.slice.call(document.querySelectorAll(".campo-extra")).map(function (linha) {
+    var campo = linha.querySelector("input[data-valor]");
+    return {
+      nome: linha.getAttribute("data-nome") || "Campo",
+      tipo: linha.getAttribute("data-tipo") === "number" ? "number" : "text",
+      valor: String(campo ? campo.value : "").slice(0, 100)
+    };
+  });
+}
+
+function mostrarExtras(lista) {
+  var area = document.getElementById("camposExtras");
+  area.innerHTML = "";
+  lista.forEach(function (campo, indice) {
+    var linha = document.createElement("div");
+    linha.className = "campo-extra";
+    linha.setAttribute("data-nome", campo.nome);
+    linha.setAttribute("data-tipo", campo.tipo);
+    var grupo = document.createElement("div");
+    grupo.className = "linha";
+    var label = document.createElement("label");
+    label.style.flex = "1";
+    label.textContent = campo.nome;
+    var entrada = document.createElement("input");
+    entrada.type = campo.tipo;
+    entrada.setAttribute("data-valor", "");
+    entrada.value = campo.valor;
+    if (campo.tipo === "text") entrada.maxLength = 100;
+    label.appendChild(entrada);
+    var botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "cinza";
+    botao.style.width = "auto";
+    botao.textContent = "Excluir";
+    botao.onclick = function () { removerCampo(indice); };
+    grupo.appendChild(label);
+    grupo.appendChild(botao);
+    linha.appendChild(grupo);
+    area.appendChild(linha);
+  });
+}
+
+function adicionarCampo() {
+  var entradaNome = document.getElementById("novoCampoNome");
+  var nome = entradaNome.value.trim().slice(0, 30);
+  var tipo = document.getElementById("novoCampoTipo").value === "number" ? "number" : "text";
+  var aviso = document.getElementById("avisoCampos");
+  var extras = lerExtrasDaTela();
+  if (!nome) { aviso.textContent = "Escreva um nome para o campo."; return; }
+  if (extras.length >= 10) { aviso.textContent = "Esta ficha já tem o limite de 10 campos extras."; return; }
+  if (extras.some(function (campo) { return campo.nome.toLowerCase() === nome.toLowerCase(); })) {
+    aviso.textContent = "Já existe um campo com esse nome nesta ficha.";
+    return;
+  }
+  extras.push({ nome: nome, tipo: tipo, valor: "" });
+  var ficha = lerTela();
+  ficha.extras = JSON.stringify(extras);
+  fichas[atual] = ficha;
+  gravar();
+  entradaNome.value = "";
+  aviso.textContent = "Campo adicionado. Salve a ficha para enviar para a mesa.";
+  mostrarExtras(extras);
+}
+
+function removerCampo(indice) {
+  var extras = lerExtrasDaTela();
+  if (!extras[indice]) return;
+  if (!confirm("Excluir o campo ‘" + extras[indice].nome + "’ e o valor dele desta ficha?")) return;
+  extras.splice(indice, 1);
+  var ficha = lerTela();
+  ficha.extras = JSON.stringify(extras);
+  fichas[atual] = ficha;
+  gravar();
+  mostrarExtras(extras);
+  document.getElementById("avisoCampos").textContent = "Campo removido. Salve a ficha para enviar para a mesa.";
+}
+
 function gravar() {
   localStorage.setItem("fichas", JSON.stringify(fichas));
   localStorage.setItem("atual", atual);
@@ -192,6 +302,7 @@ function checaMorte() {
 function lerTela() {
   var f = {};
   campos.forEach(function (id) { f[id] = document.getElementById(id).value; });
+  f.extras = JSON.stringify(lerExtrasDaTela());
   return f;
 }
 
@@ -215,6 +326,8 @@ function mostra() {
     if (numeros.indexOf(id) !== -1 && (valor === "0" || valor === 0)) valor = "";
     document.getElementById(id).value = valor == null ? "" : valor;
   });
+  mostrarExtras(lerExtrasDaFicha(f.extras));
+  document.getElementById("avisoCampos").textContent = "";
   checaMorte();
 }
 
@@ -394,6 +507,7 @@ window.publicar = function (id, ficha) {
   var c = codigoMesa();
   if (!usuario) return Promise.resolve("Ficha salva neste aparelho. Entre na sua conta pra enviar pra mesa.");
   if (!c) return Promise.resolve("Ficha salva neste aparelho. Digite o código da mesa pra enviar.");
+  if (ficha.extras && ficha.extras.length > 2000) return Promise.resolve("Ficha salva neste aparelho. Encurte os campos extras antes de enviar para a mesa.");
   var dados = {};
   Object.keys(ficha).forEach(function (k) { dados[k] = String(ficha[k]).slice(0, 2000); });
   dados.dono = usuario.uid;
@@ -451,6 +565,13 @@ window.verMesa = function () {
         i.textContent = "Inventário: " + f.inventario;
         card.appendChild(i);
       }
+      var extras = window.lerExtrasDaFicha(f.extras);
+      extras.forEach(function (campo) {
+        if (!campo.valor) return;
+        var linhaExtra = document.createElement("div");
+        linhaExtra.textContent = campo.nome + ": " + campo.valor;
+        card.appendChild(linhaExtra);
+      });
       painel.appendChild(card);
     });
   }, function () {
