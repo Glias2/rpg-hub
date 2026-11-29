@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#70292b">
 <style>
 body { font-family: Arial, sans-serif; background: #0b0b0b; color: #e6e6e6; display: flex; justify-content: center; padding: 24px 12px; margin: 0; min-height: 100vh; }
 html { background: #000; }
@@ -163,18 +163,18 @@ function gravar() {
 }
 
 function pad(id) {
-  var el = document.getElementById(id);
-  if (numeros.indexOf(id) !== -1 && el.value === "") el.value = "0";
+  // Mantido vazio de propósito: campos numéricos não começam com 0.
 }
 
 function checaMorte() {
-  var v = Number(document.getElementById("vida").value);
-  document.getElementById("morto").style.display = v <= 0 ? "block" : "none";
+  var vida = document.getElementById("vida").value;
+  var morto = vida !== "" && Number(vida) <= 0;
+  document.getElementById("morto").style.display = morto ? "block" : "none";
 }
 
 function lerTela() {
   var f = {};
-  campos.forEach(function (id) { pad(id); f[id] = document.getElementById(id).value; });
+  campos.forEach(function (id) { f[id] = document.getElementById(id).value; });
   return f;
 }
 
@@ -193,8 +193,10 @@ function montaLista() {
 function mostra() {
   var f = fichas[atual] || {};
   campos.forEach(function (id) {
-    document.getElementById(id).value = f[id] || "";
-    pad(id);
+    var valor = f[id];
+    // Zeros antigos eram preenchidos automaticamente; mostram vazio agora.
+    if (numeros.indexOf(id) !== -1 && (valor === "0" || valor === 0)) valor = "";
+    document.getElementById(id).value = valor == null ? "" : valor;
   });
   checaMorte();
 }
@@ -264,10 +266,12 @@ function mudaVida(n) {
 }
 
 function aplicar(sinal) {
-  var valor = Number(document.getElementById("valor").value);
+  var campoValor = document.getElementById("valor");
+  if (campoValor.value === "") return;
+  var valor = Number(campoValor.value);
   var v = document.getElementById("vida");
   v.value = Number(v.value) + sinal * valor;
-  document.getElementById("valor").value = "";
+  campoValor.value = "";
   checaMorte();
 }
 
