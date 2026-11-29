@@ -25,18 +25,134 @@ label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb
  #morto{display:none;background:#30191d;color:#f6a8a6;padding:10px;border-radius:10px;text-align:center;margin-top:10px}
 @media(max-width:760px){body{padding:10px 10px calc(92px + env(safe-area-inset-bottom))}.ficha>.menu{position:fixed;left:50%;bottom:calc(7px + env(safe-area-inset-bottom));top:auto;transform:translateX(-50%);width:calc(100% - 18px);max-width:700px;display:flex;flex-direction:row;gap:5px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;z-index:20;padding:7px;background:#10151eF2;box-shadow:0 8px 30px #000b}.ficha>.menu::-webkit-scrollbar{display:none}.menu:before{display:none}.menu a{flex:0 0 auto;white-space:nowrap;padding:9px 11px;font-size:12px}.menu a[aria-current="page"]{background:#39303a;border-color:#85645b}.ficha>.hero{padding-bottom:14px}.ficha{width:100%;min-width:0}.panel-head{align-items:start;flex-direction:column}.linha{flex-wrap:wrap}.linha button{min-width:120px}}
 .quick-rolls,.initiative-box{background:#101720;border:1px solid #34404d;border-radius:14px;padding:14px;margin-top:14px}.quick-roll-list,.roll-history,.initiative-list{display:grid;gap:8px;margin-top:10px}.quick-roll-item,.roll-entry,.initiative-entry{background:#18212b;border:1px solid #333e4b;border-radius:10px;padding:10px}.quick-roll-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.quick-roll-item button{width:auto;margin:0}.quick-roll-item .roll-now{flex:1}.roll-entry{font-size:13px}.roll-entry b{color:#f1c17b}.initiative-entry{display:flex;gap:9px;align-items:center;justify-content:space-between}.initiative-entry.active{border-color:#e4ba72;box-shadow:0 0 0 1px #e4ba7244}.initiative-entry button{width:auto;margin:0;padding:7px 10px}.initiative-entry .turn-order{color:#e4ba72;font-weight:800;min-width:26px}.initiative-actions{display:flex;gap:8px;flex-wrap:wrap}.initiative-actions button{width:auto;flex:1;min-width:130px}.local-feature-note{font-size:12px;color:#aab4c2;margin:6px 0 0}
+
+.theme-inline{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin-top:12px}.theme-inline select{width:auto;min-width:145px;margin:0}
+@media(max-width:760px){.theme-inline{width:100%}.theme-inline select{flex:1}}
+/* RPG Hub appearance themes. Legacy app colors are overridden here without changing their controls or data. */
+:root{color-scheme:dark}
+body[data-theme="noite"]{--bg:#0b0e13;--panel:#141a22;--panel2:#1a222d;--line:#34404d;--ink:#edf1f5;--muted:#b9c3cf;--red:#d15b59;--gold:#e4ba72;--mint:#79c6a3;--surface:#111820;--surface2:#171f29;--field:#0d131b;--fieldline:#465261;--nav:#0d121a;--navtext:#e3e9ef;--focus:#f4ce83;--button:#a93b3b;--button2:#812d32;--okbg:#194633;--oktext:#d9ffe9;color-scheme:dark}
+body[data-theme="oled"]{--bg:#000;--panel:#08090b;--panel2:#111316;--line:#363a40;--ink:#f5f6f7;--muted:#c5c9cf;--red:#ff7774;--gold:#ffd477;--mint:#7ee0b4;--surface:#050607;--surface2:#0d0f11;--field:#050607;--fieldline:#4b5058;--nav:#050607;--navtext:#f5f6f7;--focus:#ffe08b;--button:#b52f34;--button2:#8f232b;--okbg:#123c2b;--oktext:#d9ffec;color-scheme:dark}
+body[data-theme="azul"]{--bg:#08111f;--panel:#101d30;--panel2:#172944;--line:#354d6d;--ink:#eef5ff;--muted:#c3d0e1;--red:#ff817d;--gold:#f3cd82;--mint:#83d9b0;--surface:#0b1728;--surface2:#14233a;--field:#091525;--fieldline:#405b7e;--nav:#0b1728;--navtext:#edf4ff;--focus:#ffda91;--button:#a93639;--button2:#812e37;--okbg:#163c35;--oktext:#d9fff0;color-scheme:dark}
+body[data-theme="claro"]{--bg:#f2f4f7;--panel:#fff;--panel2:#f7f8fa;--line:#c8d0da;--ink:#192330;--muted:#4c5a69;--red:#8f2630;--gold:#715000;--mint:#176948;--surface:#fff;--surface2:#f2f5f8;--field:#fff;--fieldline:#8996a4;--nav:#fff;--navtext:#253244;--focus:#704c00;--button:#922b32;--button2:#76222a;--okbg:#dcefe4;--oktext:#124a31;color-scheme:light}
+body[data-theme]{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--red) 14%,transparent) 0,transparent 34%),radial-gradient(ellipse at 92% 22%,color-mix(in srgb,var(--panel2) 80%,transparent) 0,transparent 35%),var(--bg);color:var(--ink)}
+body[data-theme] .ficha{background:color-mix(in srgb,var(--panel) 96%,transparent);border-color:var(--line)}
+body[data-theme] h1,body[data-theme] h2,body[data-theme] h3,body[data-theme] .system-card h3,body[data-theme] .ficha-sistema>h3{color:var(--ink)}
+body[data-theme] .hero p,body[data-theme] .panel-head p,body[data-theme] .system-card p,body[data-theme] .sistema-descricao,body[data-theme] .pequeno,body[data-theme] .campo-nota{color:var(--muted)}
+body[data-theme] .menu,body[data-theme] .ficha>.menu{background:var(--nav);border-color:var(--line)}
+body[data-theme] .menu a{color:var(--navtext)}
+body[data-theme] .menu a:hover,body[data-theme] .menu a:focus,body[data-theme] .menu a[aria-current="page"]{background:color-mix(in srgb,var(--red) 18%,var(--panel2));border-color:var(--red);color:var(--ink)}
+body[data-theme] section.panel,body[data-theme] .topo,body[data-theme] .login,body[data-theme] .mesa,body[data-theme] details.ajuda,body[data-theme] .dano{background:var(--panel);border-color:var(--line);color:var(--ink)}
+body[data-theme] .system-card,body[data-theme] .ficha-sistema{background:var(--surface2);border-color:var(--line)}
+body[data-theme] .sistema-descricao,body[data-theme] .system-card p{color:var(--muted)}
+body[data-theme] .grupo-campos{border-color:var(--line)}
+body[data-theme] .system-card .system-type,body[data-theme] .kicker,body[data-theme] details.ajuda summary,body[data-theme] details.ajuda h3{color:var(--gold)}
+body[data-theme] input,body[data-theme] textarea,body[data-theme] select{background:var(--field);border-color:var(--fieldline);color:var(--ink)}
+body[data-theme] input::placeholder,body[data-theme] textarea::placeholder{color:var(--muted);opacity:.85}
+body[data-theme] input:focus,body[data-theme] textarea:focus,body[data-theme] select:focus,body[data-theme] button:focus-visible,body[data-theme] a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+body[data-theme] button{background:var(--button);border-color:color-mix(in srgb,var(--button) 65%,white);color:#fff}
+body[data-theme] button.cinza,body[data-theme] .filtros-biblioteca button{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+body[data-theme] button.cura{background:#176342;border-color:#2c8a62;color:#fff}
+body[data-theme] .chip,body[data-theme] .tag,body[data-theme] .filtros-biblioteca button{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+body[data-theme] .tag.ok{background:var(--okbg);color:var(--oktext);border-color:color-mix(in srgb,var(--oktext) 35%,var(--line))}
+body[data-theme] .file-row,body[data-theme] .quick-rolls,body[data-theme] .initiative-box,body[data-theme] .quick-roll-item,body[data-theme] .roll-entry,body[data-theme] .initiative-item{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body[data-theme] .library-note{background:color-mix(in srgb,var(--mint) 12%,var(--panel));border-color:color-mix(in srgb,var(--mint) 35%,var(--line));color:var(--ink)}
+body[data-theme] .sistema-aviso{background:color-mix(in srgb,var(--gold) 13%,var(--panel));border-color:color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--ink)}
+body[data-theme] #morto{background:#7d2026;color:#fff}
+body[data-theme="claro"] .system-card .system-type,body[data-theme="claro"] .kicker,body[data-theme="claro"] details.ajuda summary,body[data-theme="claro"] details.ajuda h3{color:#664700}
+body[data-theme="claro"] .icon-sistema{background:#f0e6dc;color:#713b19}
+body[data-theme="claro"] .login{color:var(--ink)}
+body[data-theme] a{color:var(--red)}
+body[data-theme] .official-link{color:var(--gold);background:var(--panel2);border-color:var(--line)}
+body[data-theme] .menu a{text-decoration:none}
+body[data-theme] label{color:var(--ink)}
+body[data-theme] .ficha-sistema>h3{color:var(--ink)!important}
+body[data-theme] .config-rolagem,body[data-theme] .file-actions,body[data-theme] .saved-book{background:var(--surface2);border-color:var(--line);color:var(--ink)}
+body[data-theme] .roll-config-row{border-color:var(--line)}
+body[data-theme] .roll-result,body[data-theme] .roll-entry b,body[data-theme] .initiative-entry .turn-order,body[data-theme] .config-rolagem h4{color:var(--gold)}
+body[data-theme] .book-author,body[data-theme] .library-empty,body[data-theme] .search-empty,body[data-theme] .local-feature-note{color:var(--muted)!important}
+body[data-theme] .book-license{color:var(--muted)!important}
+body[data-theme] .library-empty,body[data-theme] .search-empty{background:var(--surface);border-color:var(--line)}
+body[data-theme] .file-actions label{color:var(--ink)}
+body[data-theme] .initiative-entry.active{border-color:var(--gold);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent)}
+body[data-theme] .ficha-sistema>h3{color:var(--ink)!important}
+body[data-theme] .sistema-aviso b,body[data-theme] .file-row b{color:var(--ink)}
+#frontDoor{max-width:1100px;margin:clamp(18px,6vh,72px) auto 28px;padding:clamp(18px,4vw,42px);border:1px solid var(--line);border-radius:28px;background:var(--panel);box-shadow:0 24px 80px #0003}
+.front-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}.front-brand{font-size:14px;font-weight:900;letter-spacing:.06em;color:var(--ink)}
+.front-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);align-items:center;gap:32px;padding:clamp(18px,4vw,44px) 0}
+.front-hero h1{font-size:clamp(40px,7vw,72px);line-height:.98;max-width:760px;letter-spacing:-.045em}.front-hero .lead{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:650px;margin:18px 0 24px}
+.front-actions{display:flex;flex-wrap:wrap;gap:10px}.front-actions button,.front-actions a{width:auto;min-height:46px;margin:0;padding:12px 18px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800}
+.front-actions a.front-primary{background:var(--button);border:1px solid color-mix(in srgb,var(--button) 65%,white);color:#fff}
+.front-secondary{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--ink)!important}.front-theme{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.front-theme select{min-width:150px;width:auto;margin:0}
+.front-art{min-height:250px;border-radius:24px;padding:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--red) 22%,var(--panel)),var(--panel2));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.front-art:after{content:"✦";position:absolute;right:8px;bottom:-88px;font-size:300px;line-height:1;color:color-mix(in srgb,var(--gold) 14%,transparent);pointer-events:none}.front-art>*{position:relative;z-index:1}.front-art-label{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-weight:900}.front-art-card{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);padding:14px;border-radius:15px;max-width:290px;box-shadow:0 10px 30px #0002}.front-art-card strong{display:block;color:var(--ink);font-size:18px}.front-art-card span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.front-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 30px}.front-highlight{padding:17px;border-radius:16px;border:1px solid var(--line);background:var(--panel2)}.front-highlight b{display:block;margin-bottom:6px;color:var(--ink)}.front-highlight p{margin:0;color:var(--muted);font-size:13px}
+.front-more{border-top:1px solid var(--line);padding-top:22px}.front-more summary{font-weight:800;cursor:pointer;color:var(--ink)}.front-more p,.front-more li{color:var(--muted);line-height:1.6}.front-more a{color:var(--red)}.front-bottom{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#installHelp{margin-top:12px;padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);color:var(--ink)}#installHelp summary{cursor:pointer;font-weight:800}#installHelp p,#installHelp li{color:var(--muted);font-size:13px;line-height:1.55}
+body:not(.app-open){padding:12px}body:not(.app-open) .ficha{display:none!important}body.app-open #frontDoor{display:none}body.app-open .ficha{display:grid!important}
+#frontDoor [hidden]{display:none!important}
+@media(max-width:760px){#frontDoor{margin:8px auto 18px;padding:18px;border-radius:20px}.front-top{align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}.front-hero{grid-template-columns:1fr;gap:18px;padding:16px 0 22px}.front-art{min-height:180px}.front-highlights{grid-template-columns:1fr}.front-theme{width:100%}.front-theme select{flex:1}.front-actions{display:grid;grid-template-columns:1fr}.front-actions button,.front-actions a{width:100%}}
+@media(prefers-reduced-motion:reduce){#frontDoor *,#frontDoor *:before,#frontDoor *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
-<body>
+<body data-theme="noite">
+
+<main id="frontDoor" aria-labelledby="frontTitle">
+  <div class="front-top">
+    <div class="front-brand">✦ RPG HUB</div>
+    <label class="front-theme" for="themeFront">Tema visual
+      <select id="themeFront" aria-label="Escolher tema visual">
+        <option value="noite">Noite</option><option value="oled">OLED</option><option value="azul">Azul</option><option value="claro">Claro</option>
+      </select>
+    </label>
+  </div>
+  <section class="front-hero">
+    <div>
+      <p class="kicker">Sua mesa, seus sistemas</p>
+      <h1 id="frontTitle">Histórias próprias.<br>Regras do seu jeito.</h1>
+      <p class="lead">Crie fichas, organize ideias e leve ferramentas úteis para a sua próxima mesa de RPG — sem prender sua imaginação a um único sistema ou gênero.</p>
+      <div class="front-actions">
+        <a href="#catalogoSistemas" id="exploreHub" class="front-primary">Explorar como visitante</a>
+        <a href="#login" id="loginHub" class="front-secondary">Entrar ou criar conta</a>
+        <button type="button" id="installHub" class="front-secondary">Instalar no dispositivo</button>
+      </div>
+      <details id="installHelp" hidden>
+        <summary>Instalação depende do navegador e do dispositivo</summary>
+        <p id="installStatus" aria-live="polite">Se o navegador não mostrar uma janela de instalação, use as opções dele:</p>
+        <ul><li><b>Android / Chrome:</b> menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”.</li><li><b>iPhone / iPad (Safari):</b> Compartilhar → “Adicionar à Tela de Início”.</li><li><b>Computador:</b> procure o ícone de instalação na barra de endereço ou a opção de instalar no menu do navegador.</li></ul>
+        <p>O nome e a disponibilidade dessas opções variam por navegador. O RPG Hub é um site/PWA; este botão não baixa um APK.</p>
+      </details>
+    </div>
+    <aside class="front-art" aria-label="Prévia visual de uma ficha de RPG">
+      <span class="front-art-label">Um espaço para sua próxima aventura</span>
+      <div class="front-art-card"><strong>Fichas + ferramentas</strong><span>Sistemas, histórias e sessões organizados em um só lugar.</span></div>
+    </aside>
+  </section>
+  <section class="front-highlights" aria-label="Conheça o RPG Hub">
+    <article class="front-highlight"><b>✧ Sistemas e fichas</b><p>Explore modelos e monte campos para os sistemas que você joga. Fichas de sistema personalizadas ainda ficam neste navegador.</p></article>
+    <article class="front-highlight"><b>⚒ Ferramentas de mesa</b><p>Use rolagens, iniciativa local e geradores simples de mapas, NPCs, cenários e ideias.</p></article>
+    <article class="front-highlight"><b>♙ Suas coisas, com clareza</b><p>Arquivos, sistemas próprios e vários controles permanecem locais. A sincronização é limitada às funções explicadas dentro do app.</p></article>
+  </section>
+  <details class="front-more">
+    <summary>Um passeio rápido: como começar</summary>
+    <ol>
+      <li><b>Explore:</b> abra Sistemas para escolher um modelo ou criar a estrutura de um sistema seu.</li>
+      <li><b>Monte sua ficha:</b> visite Personagens. A ficha simples pode ser salva localmente; fichas de sistema ficam neste aparelho.</li>
+      <li><b>Prepare a sessão:</b> em Ferramentas, encontre rolagens rápidas, iniciativa local e geradores; em Mesa, há funções de colaboração que exigem conta.</li>
+    </ol>
+    <p>O RPG Hub está em desenvolvimento. Arquivos locais e fichas de sistema não são enviados nem sincronizados. Para conhecer todas as limitações, use “Como usar o RPG Hub” dentro do app.</p>
+  </details>
+  <footer class="front-bottom"><span>Projeto independente, em desenvolvimento.</span><span>Feito para criar histórias no seu próprio ritmo.</span></footer>
+</main>
 
 <div class="ficha">
   <header class="hero" id="inicio">
     <p class="kicker">Sua mesa, seus sistemas</p>
     <h1>RPG Hub</h1>
-    <p>Fichas e ferramentas para construir histórias do seu jeito.</p>
+    <p>Fichas e ferramentas para construir histórias do seu jeito.</p><label class="theme-inline" for="themeApp">Tema visual <select id="themeApp" aria-label="Escolher tema visual"><option value="noite">Noite</option><option value="oled">OLED</option><option value="azul">Azul</option><option value="claro">Claro</option></select></label>
   </header>
   <nav class="menu" aria-label="Menu principal"><span class="sr-only">Navegação principal — no celular, deslize para o lado.</span>
-    <a href="#catalogoSistemas">✧ Sistemas</a><a href="#loja">◇ Loja</a><a href="#livrosRegras">▤ Biblioteca</a><a href="#novidades">✦ Novidades</a><a href="#personagens">♙ Personagens</a><a href="#ferramentas">⚒ Ferramentas</a><a href="#musica">♫ Música</a><a href="#sessaoMesa">⌂ Mesa</a><a href="#login">☻ Conta</a>
+    <a href="#frontDoor" id="homeNav">⌂ Início</a><a href="#catalogoSistemas">✧ Sistemas</a><a href="#loja">◇ Loja</a><a href="#livrosRegras">▤ Biblioteca</a><a href="#novidades">✦ Novidades</a><a href="#personagens">♙ Personagens</a><a href="#ferramentas">⚒ Ferramentas</a><a href="#musica">♫ Música</a><a href="#sessaoMesa">⌂ Mesa</a><a href="#login">☻ Conta</a>
   </nav>
 
   <details class="ajuda">
@@ -956,7 +1072,23 @@ var observadorAviso=new MutationObserver(function(){var origem=document.getEleme
 function abrirArea(id){var key=id==='configurarSistemas'?'catalogoSistemas':id==='areaFicha'?'personagens':id==='arquivos'?'livrosRegras':id;if(!areasHub[key])key='catalogoSistemas';Object.keys(areasHub).forEach(function(k){areasHub[k].hidden=k!==key;});document.querySelectorAll('.menu a').forEach(function(a){if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 function trocarAreaPorHash(){abrirArea(location.hash.slice(1)||'catalogoSistemas');}
 document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){abrirArea(a.getAttribute('href').slice(1));});});
-window.addEventListener('hashchange',trocarAreaPorHash);trocarAreaPorHash();
+
+function aplicarTemaHub(tema){var permitidos=['noite','oled','azul','claro'];if(!permitidos.includes(tema))tema='noite';document.body.setAttribute('data-theme',tema);try{localStorage.setItem('rpgHubTemaVisual',tema);}catch(e){}var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',tema==='claro'?'#f2f4f7':tema==='oled'?'#000000':tema==='azul'?'#08111f':'#0b0e13');['themeFront','themeApp'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=tema;});}
+try{aplicarTemaHub(localStorage.getItem('rpgHubTemaVisual')||'noite');}catch(e){aplicarTemaHub('noite');}
+['themeFront','themeApp'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){aplicarTemaHub(el.value);});});
+function abrirInicio(){document.body.classList.remove('app-open');if(location.hash!=='#frontDoor')location.hash='frontDoor';window.scrollTo({top:0,behavior:'smooth'});}
+function abrirAplicativo(hash){document.body.classList.add('app-open');if(hash&&location.hash!=='#'+hash)location.hash=hash;else{abrirArea(hash||'catalogoSistemas');if(hash){var destino=document.getElementById(hash);if(destino)destino.scrollIntoView({block:'start'});}}}
+
+document.getElementById('homeNav').addEventListener('click',function(){document.body.classList.remove('app-open');window.scrollTo({top:0,behavior:'smooth'});});
+var installEvent=null;var installHelp=document.getElementById('installHelp');var installStatus=document.getElementById('installStatus');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvent=e;});
+window.addEventListener('appinstalled',function(){installEvent=null;if(installStatus)installStatus.textContent='Instalação concluída. Você pode abrir o RPG Hub pela tela inicial ou pelo menu de aplicativos.';});
+document.getElementById('installHub').addEventListener('click',function(){installHelp.hidden=false;installHelp.open=true;installHelp.scrollIntoView({behavior:'smooth',block:'nearest'});if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true){installStatus.textContent='O RPG Hub parece já estar instalado neste dispositivo.';return;}if(installEvent){var solicitado=installEvent;installEvent=null;installStatus.textContent='Seu navegador pode exibir uma solicitação de instalação. Se ela não aparecer ou você preferir, use as opções específicas abaixo.';try{solicitado.prompt();solicitado.userChoice.then(function(res){installStatus.textContent=res&&res.outcome==='accepted'?'O navegador aceitou a solicitação de instalação. A conclusão depende do navegador e do dispositivo.':'A solicitação foi cancelada ou adiada. Você ainda pode usar as opções do menu do navegador.';}).catch(function(){installStatus.textContent='Não foi possível abrir a solicitação nesta sessão. Use as opções do menu do navegador abaixo.';});}catch(e){installStatus.textContent='Não foi possível abrir a solicitação nesta sessão. Use as opções do menu do navegador abaixo.';}}else{installStatus.textContent='Este navegador não disponibilizou uma janela de instalação agora. Siga as opções específicas acima; nem todos os navegadores oferecem instalação.';}});
+function trocarAreaPorHash(){var rota=location.hash.slice(1);if(rota==='frontDoor'){document.body.classList.remove('app-open');window.scrollTo({top:0});return;}if(rota){document.body.classList.add('app-open');abrirArea(rota);}else{document.body.classList.remove('app-open');}}
+window.addEventListener('hashchange',trocarAreaPorHash);
+// This replaces the earlier initial hash handler: a fresh home is a single landing, not an extra modal.
+trocarAreaPorHash();
+
 </script>
 
 <script type="module">
