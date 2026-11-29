@@ -236,12 +236,12 @@ var confirmando = false;
 
 
 var nomesNpc=['Mara','Davi','Luna','Caio','Nara','Ivo','Rosa','Téo','Samira','Bento','Yara','Noah'];
-var papeisNpc=['mecânica improvisadora','radialista desconfiado','cozinheira que protege o grupo','guia que conhece atalhos','pesquisadora em fuga','comerciante de objetos usados','vigia cansado','médica sem suprimentos'];
+var papeisNpc=['guia que conhece atalhos','comerciante de objetos raros','pesquisadora curiosa','guarda desconfiado','artesã habilidosa','curandeira cautelosa','viajante observador','mensageira apressada'];
 var motivosNpc=['procura alguém desaparecido','esconde um ferimento','quer trocar informação por abrigo','não confia em recém-chegados','protege um segredo do grupo','precisa atravessar uma área perigosa'];
-var lugares=['um hospital sem energia','uma estação de ônibus alagada','um mercado saqueado','um prédio residencial isolado','um posto de estrada','uma escola transformada em abrigo','um laboratório abandonado','uma vila cercada por mata'];
-var ameacas=['um grupo rival','uma criatura que reage ao som','uma falha no gerador','uma tempestade que se aproxima','um morador que sumiu','um bloqueio inesperado'];
-var objetivos=['recuperar um remédio urgente','encontrar uma pessoa desaparecida','retirar um gerador antes do anoitecer','negociar passagem segura','descobrir por que o rádio voltou a transmitir','escoltar alguém até um abrigo'];
-var detalhes=['uma luz acesa no andar de cima','marcas recentes na porta','um rádio repetindo a mesma frase','pegadas que terminam numa parede','um mapa com uma área riscada','um pedido de socorro vindo do telhado'];
+var lugares=['uma torre abandonada','um mercado movimentado','uma estação isolada','uma vila cercada por mata','um templo antigo','um laboratório esquecido','uma biblioteca misteriosa','um castelo em ruínas'];
+var ameacas=['um grupo rival','uma criatura que reage ao som','uma armadilha escondida','uma tempestade que se aproxima','um morador que sumiu','um bloqueio inesperado'];
+var objetivos=['recuperar um objeto perdido','encontrar uma pessoa desaparecida','escapar antes do anoitecer','negociar passagem segura','descobrir a origem de uma mensagem','escoltar alguém até um abrigo'];
+var detalhes=['uma luz acesa no andar de cima','marcas recentes na porta','uma mensagem repetindo a mesma frase','pegadas que terminam numa parede','um mapa com uma área riscada','um pedido de socorro vindo do alto'];
 var mobílias=['armário tombado','mesa de metal com uma gaveta trancada','cadeiras empilhadas bloqueando a passagem','estante prestes a cair','sofá rasgado com algo escondido','cama improvisada atrás de um biombo','bancada com ferramentas espalhadas','arquivo de fichas parcialmente queimado'];
 var usos=['serve de cobertura, mas atrapalha a fuga','guarda uma pista ou objeto pequeno','faz barulho se alguém mexer','pode ser arrastado para bloquear uma porta','está danificado e precisa de cuidado','tem uma marca que aponta para outro lugar'];
 var paletas=['#d95f59','#4f83cc','#4d9b73','#b17bd1','#d0923b','#4aa6a6'];
@@ -272,13 +272,13 @@ function mapaAleatorio(){
 function gerarConteudo(){
  var tipo=document.getElementById('tipoGerador').value, area=document.getElementById('resultadoGerador');area.replaceChildren();
  if(tipo==='mapa'){
-  var titulo=document.createElement('p');titulo.textContent='Mapa esquemático aleatório — os números marcam as salas. Edite a disposição para encaixar na sua aventura.';area.appendChild(titulo);var svg=mapaAleatorio();area.appendChild(svg);
+  var titulo=document.createElement('p');titulo.textContent='Mapa esquemático aleatório — os números marcam as salas. Você pode baixar e editar o arquivo em outro programa.';area.appendChild(titulo);var svg=mapaAleatorio();area.appendChild(svg);
   var b=document.createElement('button');b.type='button';b.className='cinza';b.textContent='Baixar mapa SVG';b.onclick=function(){var blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mapa-rpg.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);};area.appendChild(b);return;
  }
  var box=document.createElement('div');box.className='card';
  if(tipo==='aventura')box.textContent='GANCHO: Em '+escolha(lugares)+', o grupo precisa '+escolha(objetivos)+'. Complicação: '+escolha(ameacas)+'. Pista: '+escolha(detalhes)+'.';
  if(tipo==='npc'){
-  var nome=escolha(nomesNpc), papel=escolha(papeisNpc), motiv=escolha(motivosNpc);box.textContent=nome+' — '+papel+'. Agora '+motiv+'.';area.appendChild(box);area.appendChild(tokenNpc(nome,papel));return;
+  var nome=escolha(nomesNpc), papel=escolha(papeisNpc), motiv=escolha(motivosNpc);box.textContent=nome+' — '+papel+'. Agora '+motiv+'.';area.appendChild(box);var token=tokenNpc(nome,papel);area.appendChild(token);var baixar=document.createElement('button');baixar.type='button';baixar.className='cinza';baixar.textContent='Baixar token SVG';baixar.onclick=function(){var blob=new Blob([new XMLSerializer().serializeToString(token)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='token-npc.svg';a.click();setTimeout(function(){URL.revokeObjectURL(url);},10000);};area.appendChild(baixar);return;
  }
  if(tipo==='mobilia')box.textContent=escolha(mobílias)+': '+escolha(usos)+'.';
  if(tipo==='local')box.textContent='No local, '+escolha(detalhes)+'. Há também '+escolha(mobílias)+', que '+escolha(usos)+'.';
