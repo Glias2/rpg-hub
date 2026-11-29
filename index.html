@@ -9,45 +9,26 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#70292b">
 <style>
-body { font-family: Arial, sans-serif; background: #0b0b0b; color: #e6e6e6; display: flex; justify-content: center; padding: 24px 12px; margin: 0; min-height: 100vh; }
-html { background: #000; }
-.ficha { background: #1c1c1c; padding: 24px; border-radius: 10px; width: 100%; max-width: 720px; box-sizing: border-box; height: fit-content; }
-.attrs { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
-@media (min-width: 700px) { .attrs { grid-template-columns: 1fr 1fr 1fr; } .ficha { padding: 32px; } }
-h1 { margin-top: 0; color: #a83a3a; }
-label { display: block; margin-top: 12px; font-size: 14px; }
-input, textarea, select { display: block; width: 100%; padding: 8px; margin-top: 4px; border: none; border-radius: 5px; box-sizing: border-box; font-family: Arial, sans-serif; }
-textarea { height: 90px; resize: vertical; }
-button { margin-top: 16px; width: 100%; padding: 10px; background: #a83a3a; color: white; border: none; border-radius: 5px; font-size: 16px; }
-#aviso { display: none; background: #2e7d32; padding: 10px; border-radius: 5px; text-align: center; }
-#morto { display: none; background: #000; color: #a83a3a; padding: 10px; border-radius: 5px; text-align: center; margin-top: 10px; }
-.dano { background: #161616; border: 1px solid #333; border-radius: 8px; padding: 12px; margin-top: 16px; }
-.linha { display: flex; gap: 6px; }
-.dano button { margin-top: 8px; }
-.cura { background: #2e7d32; }
-.cinza { background: #555; }
-.topo { border-bottom: 1px solid #444; padding-bottom: 16px; margin-bottom: 8px; }
-.mesa { background: #151515; border: 1px solid #444; border-radius: 8px; padding: 12px; margin-top: 16px; }
-.card { background: #1a1a1a; border-left: 4px solid #a83a3a; border-radius: 6px; padding: 10px; margin-top: 10px; font-size: 14px; }
-.card b { color: #a83a3a; }
-.card.morto { opacity: 0.5; border-left-color: #555; }
-.login { background: #151515; border: 1px solid #444; border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 14px; }
-.login button { margin-top: 8px; }
-.login input { margin-top: 8px; }
-.pequeno { font-size: 12px; color: #aaa; margin: 6px 0 0; }
-details.ajuda { background: #151515; border: 1px solid #444; border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; font-size: 14px; }
-details.ajuda summary { cursor: pointer; font-weight: bold; color: #a83a3a; }
-details.ajuda h3 { font-size: 15px; margin: 14px 0 6px; color: #eee; }
-details.ajuda ol, details.ajuda ul { padding-left: 20px; margin: 6px 0; }
-details.ajuda li { margin: 4px 0; }
-.tag { display: inline-block; font-size: 11px; background: #555; border-radius: 4px; padding: 1px 6px; margin-left: 4px; }
-.tag.ok { background: #2e7d32; }
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#141a22;--panel2:#1a222d;--line:#2c3541;--ink:#edf1f5;--muted:#aab4c2;--red:#d15b59;--gold:#e4ba72;--mint:#79c6a3;--radius:18px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 12% 0%,#392327 0,transparent 34%),radial-gradient(ellipse at 92% 22%,#19283a 0,transparent 35%),var(--bg);color:var(--ink);display:flex;justify-content:center;padding:24px 14px;margin:0;min-height:100vh}
+.ficha{background:rgba(17,22,30,.96);border:1px solid #303945;padding:clamp(16px,3vw,32px);border-radius:24px;width:100%;max-width:1120px;box-shadow:0 22px 80px #0008;height:fit-content}
+h1{margin:0;color:#fff;font-size:clamp(30px,5vw,48px);letter-spacing:-1.8px}h2{font-size:23px;margin:0 0 8px}h3{margin:12px 0 8px;color:#f3d7ad}p{line-height:1.55}.hero{padding:8px 2px 20px}.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;margin:0 0 8px}.hero p{color:var(--muted);margin:6px 0 0}.menu{position:sticky;top:8px;z-index:5;display:flex;gap:8px;overflow:auto;padding:8px;margin:0 0 18px;background:#0d121ae8;border:1px solid var(--line);border-radius:15px;backdrop-filter:blur(12px)}.menu a{white-space:nowrap;color:#d9e0e8;text-decoration:none;border:1px solid transparent;border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700}.menu a:hover,.menu a:focus{background:#272f3b;border-color:#485363;color:#fff}
+section.panel, .topo,.login,.mesa,details.ajuda,.dano{background:linear-gradient(145deg,#171e28,#121820);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 16px;box-shadow:0 8px 24px #0002}.panel-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.panel-head p{margin:0;color:var(--muted);font-size:13px}.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.system-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#232c38,#171d26);border:1px solid #36414e;border-radius:18px;padding:18px;display:flex;flex-direction:column;min-height:230px}.system-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent,var(--red))}.system-card .system-type{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent,var(--gold));margin:0 0 10px}.system-card h3{font-size:20px;color:#fff;margin:0 0 7px}.system-card p{color:#b7c0cb;font-size:13px;margin:0 0 12px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.chip,.tag{display:inline-flex;align-items:center;border:1px solid #3d4855;background:#232c37;color:#d8e0e8;border-radius:999px;padding:4px 9px;font-size:11px}.system-card button{margin-top:auto}.attrs{display:grid;grid-template-columns:1fr;gap:0 12px}@media(min-width:700px){.attrs{grid-template-columns:repeat(3,minmax(0,1fr))}.ficha{padding:32px}}@media(max-width:560px){body{padding:10px}.ficha{border-radius:18px;padding:14px}.menu{top:4px}.menu a{padding:8px 11px;font-size:12px}.panel-head{align-items:start;flex-direction:column}}
+label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb}input,textarea,select{display:block;width:100%;padding:11px 12px;margin-top:6px;border:1px solid #3c4653;border-radius:10px;box-sizing:border-box;background:#0d131b;color:var(--ink);font:inherit;min-height:42px}textarea{height:100px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #d15b5988;border-color:var(--red)}button{cursor:pointer;margin-top:14px;width:100%;padding:11px 14px;background:linear-gradient(135deg,#c94f50,#a63e42);color:white;border:1px solid #df7370;border-radius:11px;font-size:14px;font-weight:750;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.linha{display:flex;gap:8px}.linha button{flex:1}.cinza{background:#27313d;border-color:#465261;color:#e5ebf2}.cura{background:#24654e;border-color:#4b9d78}.topo{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}.mesa{background:linear-gradient(145deg,#1a2028,#111720);border:1px solid #485363;border-radius:var(--radius);padding:16px;margin-top:16px}.card{background:#18212b;border:1px solid #333e4b;border-left:4px solid var(--red);border-radius:12px;padding:13px;margin-top:10px;font-size:14px}.card b{color:#f1c17b}.card.morto{opacity:.55;border-left-color:#59616c}.login{background:#111720;border:1px solid #384352;border-radius:var(--radius);padding:16px;margin-bottom:16px;font-size:14px}.login button{margin-top:8px}.login input{margin-top:8px}.pequeno{font-size:12px;color:var(--muted);margin:6px 0 0}.dano{background:#111720;border:1px solid #34404d;border-radius:14px;padding:14px;margin-top:16px}.dano button{margin-top:8px}details.ajuda{background:#141a22;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:14px;font-size:14px}details.ajuda summary{cursor:pointer;font-weight:800;color:#f0c17c}details.ajuda h3{font-size:15px;margin:14px 0 6px;color:#f3d7ad}details.ajuda ol,details.ajuda ul{padding-left:20px;margin:6px 0}details.ajuda li{margin:5px 0;line-height:1.45}.tag.ok{background:#1e4d3d;color:#b6eed1}.tag{background:#34404b;margin-left:4px}.ficha-sistema{background:linear-gradient(160deg,#171f29,#111720);border:1px solid #394452;border-radius:18px;padding:16px;margin:14px 0}.ficha-sistema>h3{font-size:24px;color:#fff;margin:0 0 5px}.sistema-descricao{color:#b8c3cf;font-size:13px;margin:0 0 14px}.grupo-campos{padding:12px 0 4px;border-top:1px solid #303a46}.grupo-campos h3{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}.campos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:4px 12px}.sistema-aviso{padding:10px 12px;border-radius:10px;background:#28251c;border:1px solid #5c4d2e;color:#f4d8a3;font-size:12px;margin:12px 0}.campo-nota{font-size:11px;color:#9faab7;display:block;margin-top:4px}.system-title{display:flex;align-items:center;gap:10px}.icon-sistema{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#32242a;color:#efb37d;font-size:18px}.section-gap{margin-top:16px}
 </style>
 </head>
 <body>
 
 <div class="ficha">
-  <h1>RPG Hub</h1>
+  <header class="hero" id="inicio">
+    <p class="kicker">Sua mesa, seus sistemas</p>
+    <h1>RPG Hub</h1>
+    <p>Fichas e ferramentas para construir histórias do seu jeito.</p>
+  </header>
+  <nav class="menu" aria-label="Menu principal">
+    <a href="#catalogoSistemas">Sistemas</a><a href="#personagens">Personagens</a><a href="#ferramentas">Ferramentas</a><a href="#arquivos">Arquivos</a><a href="#musica">Música</a><a href="#sessaoMesa">Mesa</a>
+  </nav>
 
   <details class="ajuda">
     <summary>Como usar o RPG Hub</summary>
@@ -84,6 +65,12 @@ details.ajuda li { margin: 4px 0; }
     </ul>
   </details>
 
+  <section class="panel" id="catalogoSistemas">
+    <div class="panel-head"><div><p class="kicker">Escolha sua próxima história</p><h2>Catálogo de sistemas</h2><p>Modelos de ficha para testar e personalizar neste aparelho.</p></div></div>
+    <div class="catalog-grid" id="cartoesSistemas"></div>
+    <p class="pequeno" style="margin-top:12px">Projeto independente. Os modelos organizam campos de ficha e não incluem livros, páginas, ilustrações ou regras completas.</p>
+  </section>
+
   <div class="login" id="login">
     <div id="deslogado">
       <b>Entrar</b>
@@ -102,7 +89,7 @@ details.ajuda li { margin: 4px 0; }
     <p class="pequeno" id="loginMsg"></p>
   </div>
 
-  <div class="topo">
+  <div class="topo" id="personagens">
     <label style="margin-top:0;">Personagem
       <select id="lista"></select>
     </label>
@@ -112,8 +99,8 @@ details.ajuda li { margin: 4px 0; }
     </div>
   </div>
 
-  <details class="ajuda">
-    <summary>Sistemas — teste local</summary>
+  <details class="ajuda" id="configurarSistemas">
+    <summary>Configurar sistemas próprios</summary>
     <p>Crie um sistema e defina seus campos aqui. Sistemas e fichas deste teste ficam só neste navegador.</p>
     <label>Nome do novo sistema <input id="nomeSistemaNovo" maxlength="50" placeholder="Ex: Meu RPG"></label>
     <button type="button" onclick="criarSistema()">Criar sistema</button>
@@ -125,8 +112,8 @@ details.ajuda li { margin: 4px 0; }
     <button type="button" onclick="adicionarCampoSistema()">Adicionar campo ao sistema</button>
     <p id="msgSistemas" class="pequeno" aria-live="polite"></p>
   </details>
-  <details class="ajuda">
-    <summary>Arquivos — teste local</summary>
+  <details class="ajuda" id="arquivos">
+    <summary>Biblioteca de arquivos — local</summary>
     <p>Adicione apenas arquivos que você tem direito de usar. Eles ficam só neste navegador, não vão para o GitHub, não sincronizam nem são compartilhados na mesa. Limpar os dados do navegador pode apagá-los; mantenha os originais.</p>
     <label>Categoria <select id="categoriaArquivo"><option>Livro de regras</option><option>Token</option><option>Mapa</option><option>NPC</option><option>Outro</option></select></label>
     <label>Escolher arquivos <input id="selecionarArquivos" type="file" multiple></label>
@@ -134,8 +121,8 @@ details.ajuda li { margin: 4px 0; }
     <p id="msgArquivos" class="pequeno" aria-live="polite"></p>
     <div id="listaArquivos"></div>
   </details>
-  <details class="ajuda" id="geradores">
-    <summary>Geradores de aventura e conteúdo</summary>
+  <details class="ajuda" id="ferramentas">
+    <summary>Geradores de conteúdo</summary>
     <p>Geração aleatória local, sem IA e sem enviar dados para fora do aparelho. Resultados são ideias para você adaptar.</p>
     <label>O que gerar
       <select id="tipoGerador">
@@ -149,7 +136,7 @@ details.ajuda li { margin: 4px 0; }
     <button type="button" onclick="gerarConteudo()">Gerar</button>
     <div id="resultadoGerador" aria-live="polite"></div>
   </details>
-  <details class="ajuda" id="bibliotecaMusica">
+  <details class="ajuda" id="musica">
     <summary>Bibliotecas de música por sessão</summary>
     <p>Guarde links de Spotify ou de outro player e abra cada faixa no aplicativo/site escolhido. O RPG Hub não reproduz nem sincroniza o áudio. Esta biblioteca fica só neste navegador.</p>
     <label>Nome da sessão ou biblioteca <input id="nomeBibliotecaMusica" maxlength="50" placeholder="Ex: Exploração — sessão 1"></label>
@@ -159,7 +146,9 @@ details.ajuda li { margin: 4px 0; }
     <p id="avisoMusica" class="pequeno" aria-live="polite"></p>
     <div id="listaMusica"></div>
   </details>
-  <label>Sistema desta ficha <select id="sistemaSelecionado"></select></label>
+  <section class="panel section-gap" id="areaFicha">
+    <div class="panel-head"><div><p class="kicker">Ficha de personagem</p><h2>Personagem</h2><p>Os campos mudam conforme o sistema escolhido.</p></div></div>
+  <label>Sistema da ficha <select id="sistemaSelecionado"></select></label>
   <label>Nome <input id="nome" type="text"></label>
   <div class="dano">
     <b>Rolar dados</b>
@@ -225,7 +214,8 @@ details.ajuda li { margin: 4px 0; }
   <label>Anotações <textarea id="anotacoes" placeholder="Pistas, segredos, nomes..."></textarea></label>
   </div>
 
-  <div class="mesa">
+  </section>
+  <div class="mesa" id="sessaoMesa">
     <label style="margin-top:0;">Código da mesa
       <input id="mesa" type="text" placeholder="Ex: terror13">
     </label>
@@ -318,19 +308,71 @@ function mostrarLinksMusica(){
 var catalogo;
 try { catalogo = JSON.parse(localStorage.getItem('rpgHubSistemasTeste') || '[]'); } catch (_) { catalogo = []; }
 if (!Array.isArray(catalogo)) catalogo = [];
-var teste = {id:'teste-omec', nome:'Os Mortos Estão Chegando — teste', campos:[
+var teste = {id:'teste-omec', nome:'Os Mortos Estão Chegando — sobrevivente (teste)', descricao:'Sobrevivência em um apocalipse zumbi. A ficha reúne atributos, resistência, recursos, antecedentes e equipamento.', icone:'☣', campos:[
   {id:'for', nome:'FOR', categoria:'Atributos', tipo:'number'},
   {id:'des', nome:'DES', categoria:'Atributos', tipo:'number'},
   {id:'von', nome:'VON', categoria:'Atributos', tipo:'number'},
-  {id:'pr', nome:'PR', categoria:'Recursos', tipo:'number'},
+  {id:'pr', nome:'Pontos de Resistência (PR)', categoria:'Recursos', tipo:'number'},
   {id:'def', nome:'Defesa', categoria:'Recursos', tipo:'number'},
-  {id:'rec', nome:'Recursos', categoria:'Recursos', tipo:'text'},
+  {id:'rec', nome:'Recursos', categoria:'Recursos', tipo:'textarea'},
   {id:'ant', nome:'Antecedentes', categoria:'Outros', tipo:'text'},
+  {id:'desc', nome:'Descrição', categoria:'Outros', tipo:'textarea'},
   {id:'inv', nome:'Inventário', categoria:'Outros', tipo:'textarea'},
   {id:'notas', nome:'Anotações', categoria:'Outros', tipo:'textarea'}
 ]};
-if (!catalogo.some(function(s){return s.id === teste.id;})) catalogo.unshift(teste);
+var arquetiposBrutal=['Atleta','Cética','Esbelta','Heroína','Inocente','Nerd','Relaxada','Valentona'];
+var estilosBrutal=['Desenrolado','Firme','Ligeiro','Potente','Sagaz'];
+var brutal={id:'teste-brutal',nome:'Brutal: Corte Rápido — ficha de teste',descricao:'Terror slasher: organize Sobreviventes e a personagem da Diretora. Campos inspirados no material de consulta; sem automatizar as regras.',icone:'✦',campos:[
+ {id:'papel',nome:'Papel na mesa',categoria:'Outros',tipo:'select',opcoes:['Sobrevivente','Assassino']},
+ {id:'arquetipo',nome:'Arquétipo',categoria:'Atributos',tipo:'select',opcoes:arquetiposBrutal,mostrarSe:{papel:'Sobrevivente'}},
+ {id:'estilo1',nome:'Estilo principal',categoria:'Atributos',tipo:'select',opcoes:estilosBrutal,mostrarSe:{papel:'Sobrevivente'}},
+ {id:'estilo2',nome:'Segundo Estilo',categoria:'Atributos',tipo:'select',opcoes:estilosBrutal,mostrarSe:{papel:'Sobrevivente'}},
+ {id:'habilidade',nome:'Habilidade / características',categoria:'Outros',tipo:'textarea',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'pilha',nome:'Dados na Pilha Comum (0–6)',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'tensao',nome:'Pontos de Tensão (0–10)',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'apego1',nome:'Item marcante',categoria:'Outros',tipo:'text',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'apego2',nome:'Relação importante',categoria:'Outros',tipo:'text',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'apego3',nome:'Desejo ou segredo',categoria:'Outros',tipo:'text',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'marcadores',nome:'Feridas e condições',categoria:'Recursos',tipo:'textarea',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'fuga',nome:'Pilha de Fuga (durante Encontro)',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'ameaca1',nome:'Ameaça principal',categoria:'Atributos',tipo:'text',mostrarSe:{papel:'Assassino'}},
+ {id:'ameaca2',nome:'Segunda Ameaça',categoria:'Atributos',tipo:'text',mostrarSe:{papel:'Assassino'}},
+ {id:'brutalidade',nome:'Nível de Brutalidade',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Assassino'}},
+ {id:'horror',nome:'Pontos de Horror',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Assassino'}},
+ {id:'pilhaAssassino',nome:'Pilha de dados',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Assassino'}},
+ {id:'recursosAssassino',nome:'Intentos e habilidades (anotações)',categoria:'Outros',tipo:'textarea',mostrarSe:{papel:'Assassino'}},
+ {id:'inventarioBrutal',nome:'Equipamento e itens',categoria:'Outros',tipo:'textarea'},
+ {id:'notasBrutal',nome:'Notas da sessão',categoria:'Outros',tipo:'textarea'}
+]};
+var antigoO= catalogo.find(function(s){return s.id===teste.id;});
+if (!antigoO) catalogo.unshift(teste);
+else { antigoO.nome=teste.nome;antigoO.descricao=teste.descricao;antigoO.icone=teste.icone;teste.campos.forEach(function(c){if(!antigoO.campos.some(function(x){return x.id===c.id;}))antigoO.campos.push(c);}); }
+var antigoB=catalogo.find(function(s){return s.id===brutal.id;});
+if (!antigoB) catalogo.push(brutal);
+else { antigoB.nome=brutal.nome;antigoB.descricao=brutal.descricao;antigoB.icone=brutal.icone;brutal.campos.forEach(function(c){if(!antigoB.campos.some(function(x){return x.id===c.id;}))antigoB.campos.push(c);}); }
+salvarCatalogo();
 var exibidoSistema = '';
+function mostrarCatalogoCards(){
+ var area=document.getElementById('cartoesSistemas');if(!area)return;area.replaceChildren();
+ catalogo.forEach(function(s){
+  var info=s.id==='teste-omec'?{tipo:'Sobrevivência • Zumbis',cor:'#7cc39c',tags:['Atributos','PR','Recursos','Inventário']}:
+   s.id==='teste-brutal'?{tipo:'Terror • Slasher',cor:'#df7774',tags:['Sobreviventes','Arquétipos','Pilha de dados','Assassino']}:
+   {tipo:'Sistema personalizado',cor:'#dfba79',tags:[s.campos.length+' campos','Local neste aparelho']};
+  var card=document.createElement('article');card.className='system-card';card.style.setProperty('--accent',info.cor);
+  var label=document.createElement('p');label.className='system-type';label.textContent=info.tipo;card.appendChild(label);
+  var h=document.createElement('h3');h.textContent=s.nome;card.appendChild(h);
+  var desc=document.createElement('p');desc.textContent=s.descricao||('Sistema próprio com '+s.campos.length+' campos. Personalize na área de configuração.');card.appendChild(desc);
+  var chips=document.createElement('div');chips.className='chips';info.tags.forEach(function(t){var c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c);});card.appendChild(chips);
+  if(s.id==='teste-omec'||s.id==='teste-brutal'){var fine=document.createElement('p');fine.className='pequeno';fine.textContent='Modelo de organização pessoal; não contém o livro nem substitui as regras oficiais.';card.appendChild(fine);}
+  var btn=document.createElement('button');btn.type='button';btn.textContent='Usar esta ficha';btn.onclick=function(){escolherSistemaCatalogo(s.id);};card.appendChild(btn);area.appendChild(card);
+ });
+ var custom=document.createElement('article');custom.className='system-card';custom.style.setProperty('--accent','#87a6e1');
+ var tag=document.createElement('p');tag.className='system-type';tag.textContent='Crie do seu jeito';custom.appendChild(tag);
+ var title=document.createElement('h3');title.textContent='Outro sistema';custom.appendChild(title);
+ var desc=document.createElement('p');desc.textContent='Defina atributos, perícias, recursos e campos próprios no construtor local.';custom.appendChild(desc);
+ var btn=document.createElement('button');btn.type='button';btn.className='cinza';btn.textContent='Configurar sistema';btn.onclick=function(){document.getElementById('configurarSistemas').open=true;document.getElementById('configurarSistemas').scrollIntoView({behavior:'smooth'});};custom.appendChild(btn);area.appendChild(custom);
+}
+function escolherSistemaCatalogo(id){var sel=document.getElementById('sistemaSelecionado');sel.value=id;sel.dispatchEvent(new Event('change'));document.getElementById('areaFicha').scrollIntoView({behavior:'smooth'});}
 function salvarCatalogo() { localStorage.setItem('rpgHubSistemasTeste', JSON.stringify(catalogo)); }
 function sistema(id) { return catalogo.find(function(s){ return s.id === id; }); }
 function mostrarSeletores(sid) {
@@ -357,7 +399,7 @@ function criarSistema() {
   if (!nome) { document.getElementById('msgSistemas').textContent='Digite o nome do sistema.'; return; }
   if (catalogo.some(function(s){return s.nome.toLowerCase()===nome.toLowerCase();})) {document.getElementById('msgSistemas').textContent='Já existe um sistema com esse nome.';return;}
   var item={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nome:nome,campos:[]};
-  catalogo.push(item); salvarCatalogo(); input.value=''; mostrarSeletores(exibidoSistema);
+  catalogo.push(item); salvarCatalogo(); mostrarCatalogoCards(); input.value=''; mostrarSeletores(exibidoSistema);
   document.getElementById('editarSistema').value=item.id; mostrarDefinicao();
   document.getElementById('msgSistemas').textContent='Sistema criado neste aparelho. Agora adicione os campos.';
 }
@@ -380,16 +422,28 @@ function renderSistema(f) {
   if(!s){ area.textContent='Sistema não encontrado neste navegador. Os dados guardados na ficha foram preservados.';return; }
   var dados={}; try{dados=JSON.parse(f.valoresSistemas || '{}');}catch(_){}
   var valores=dados[sid] || {};
+  area.className='ficha-sistema';
   var h=document.createElement('h3'); h.textContent=s.nome; area.appendChild(h);
-  var nota=document.createElement('p'); nota.className='pequeno'; nota.textContent='Teste local. Não enviado à mesa. Regras automáticas de dano não implementadas.'; area.appendChild(nota);
+  var descricao=document.createElement('p');descricao.className='sistema-descricao';descricao.textContent=s.descricao||'Ficha configurável localmente.';area.appendChild(descricao);
+  var aviso=document.createElement('p');aviso.className='sistema-aviso';aviso.textContent=sid==='teste-omec'?'Ficha de teste, guardada só neste aparelho. PR zerado não significa morte automática; as regras de dano ainda não são automatizadas.':'Ficha de teste local, guardada só neste aparelho. Campos de organização, sem rolagens ou regras automáticas do livro.';area.appendChild(aviso);
   ['Atributos','Perícias','Recursos','Outros'].forEach(function(cat){
-    var grupo=s.campos.filter(function(c){return c.categoria===cat;}); if(!grupo.length)return;
-    var titulo=document.createElement('h3'); titulo.textContent=cat; area.appendChild(titulo);
+    var grupo=s.campos.filter(function(c){return c.categoria===cat && (!c.mostrarSe || Object.keys(c.mostrarSe).every(function(k){return valores[k]===c.mostrarSe[k];}));}); if(!grupo.length)return;
+    var section=document.createElement('section');section.className='grupo-campos';var titulo=document.createElement('h3');titulo.textContent=cat;section.appendChild(titulo);
+    var grid=document.createElement('div');grid.className='campos-grid';
     grupo.forEach(function(c){
-      var l=document.createElement('label'); l.textContent=c.nome;
-      var e=document.createElement(c.tipo==='textarea'?'textarea':'input'); if(c.tipo!=='textarea') e.type=c.tipo; e.dataset.campoSistema=c.id; e.value=valores[c.id] == null?'':valores[c.id];
-      e.maxLength=1800; l.appendChild(e); area.appendChild(l);
+      var l=document.createElement('label');l.textContent=c.nome;var e;
+      if(c.tipo==='select'){
+        e=document.createElement('select');var empty=document.createElement('option');empty.value='';empty.textContent='Escolha uma opção';e.appendChild(empty);
+        (c.opcoes||[]).forEach(function(v){var op=document.createElement('option');op.value=v;op.textContent=v;e.appendChild(op);});
+      }else{e=document.createElement(c.tipo==='textarea'?'textarea':'input');if(c.tipo!=='textarea')e.type=c.tipo;}
+      e.dataset.campoSistema=c.id;e.value=valores[c.id]==null?'':valores[c.id];e.maxLength=1800;l.appendChild(e);grid.appendChild(l);
+      if(c.id==='papel')e.onchange=function(){
+        var current={};try{current=JSON.parse(f.valoresSistemas||'{}');}catch(_){}var currentValues=current[sid]||{};
+        document.querySelectorAll('[data-campo-sistema]').forEach(function(el){currentValues[el.dataset.campoSistema]=el.value;});
+        currentValues.papel=e.value;current[sid]=currentValues;f.valoresSistemas=JSON.stringify(current);fichas[atual]=f;gravar();renderSistema(f);
+      };
     });
+    section.appendChild(grid);area.appendChild(section);
   });
 }
 function lerSistema(f) {
@@ -703,6 +757,7 @@ montaLista();
 mostra();
 listarArquivos();
 mostrarLinksMusica();
+mostrarCatalogoCards();
 </script>
 
 <script type="module">
