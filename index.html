@@ -93,6 +93,16 @@ body:not(.app-open){padding:12px}body:not(.app-open) .ficha{display:none!importa
 @media(max-width:760px){#frontDoor{margin:8px auto 18px;padding:18px;border-radius:20px}.front-top{align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}.front-hero{grid-template-columns:1fr;gap:18px;padding:16px 0 22px}.front-art{min-height:180px}.front-highlights{grid-template-columns:1fr}.front-theme{width:100%}.front-theme select{flex:1}.front-actions{display:grid;grid-template-columns:1fr}.front-actions button,.front-actions a{width:100%}}
 @media(prefers-reduced-motion:reduce){#frontDoor *,#frontDoor *:before,#frontDoor *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Clean progressive disclosure: infrequent advanced panels start folded. */
+details.ajuda>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;list-style:none}
+details.ajuda>summary::-webkit-details-marker{display:none}
+details.ajuda>summary::after{content:"＋";flex:0 0 auto;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:16px;line-height:1}
+details.ajuda[open]>summary::after{content:"−"}
+details.ajuda:not([open])>summary{min-height:30px}
+details.ajuda[open]>summary{margin-bottom:12px}
+body[data-theme="claro"] details.ajuda>summary::after{color:var(--muted)}
+
 </style>
 </head>
 <body data-theme="noite">
@@ -213,6 +223,7 @@ body:not(.app-open){padding:12px}body:not(.app-open) .ficha{display:none!importa
 
   <section class="panel" id="novidades">
     <div class="panel-head"><div><p class="kicker">Diário do projeto</p><h2>Novidades do site</h2><p>O que foi publicado e o que ainda está em desenvolvimento.</p></div></div>
+    <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 30/11/2026</p><h3>Áreas avançadas mais enxutas</h3><p>Configurações de sistemas próprios e gerenciamento de arquivos começam recolhidos para reduzir a informação aberta na tela. Os dados e recursos existentes não são alterados.</p></article>
     <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Rolagens rápidas e iniciativa local</h3><p>Crie botões para fórmulas simples de dados e organize uma ordem de iniciativa com turnos. Os dados ficam neste navegador; não são enviados à mesa.</p></article>
     <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Ações e busca na biblioteca</h3><p>Encontre arquivos pelo nome e use o botão Ações ou o clique direito para movê-los entre categorias ou excluir. Os arquivos permanecem locais.</p></article>
     <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Regras da casa e exclusão de fichas</h3><p>Notas de regras da casa por sistema são locais e não alteram o livro original. O botão de apagar ficha ficou mais claro; confirme antes de excluir.</p></article>
@@ -1064,7 +1075,7 @@ montarBibliotecaLivros();
 // Separate screens preserve the original elements, handlers and local storage.
 var divisoesHub={catalogoSistemas:['catalogoSistemas','configurarSistemas'],loja:['loja'],livrosRegras:['livrosRegras','arquivos'],novidades:['novidades'],personagens:['personagens','areaFicha'],ferramentas:['ferramentas'],musica:['musica'],sessaoMesa:['sessaoMesa'],login:['login']};
 var areasHub={};var raizHub=document.querySelector('.ficha');
-Object.keys(divisoesHub).forEach(function(key){var bloco=document.createElement('div');bloco.className='area-hub';bloco.setAttribute('data-area',key);bloco.hidden=true;divisoesHub[key].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;if(el.tagName==='DETAILS')el.open=true;bloco.appendChild(el);}});raizHub.appendChild(bloco);areasHub[key]=bloco;});
+Object.keys(divisoesHub).forEach(function(key){var bloco=document.createElement('div');bloco.className='area-hub';bloco.setAttribute('data-area',key);bloco.hidden=true;divisoesHub[key].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;if(el.tagName==='DETAILS'&&id==='configurarSistemas')el.open=false;if(el.tagName==='DETAILS'&&id==='arquivos')el.open=false;bloco.appendChild(el);}});raizHub.appendChild(bloco);areasHub[key]=bloco;});
 var ajudaHub=document.querySelector('details.ajuda:not([id])');if(ajudaHub)areasHub.catalogoSistemas.prepend(ajudaHub);
 var salvarFichaAtalho=document.createElement('button');salvarFichaAtalho.type='button';salvarFichaAtalho.textContent='Salvar ficha';salvarFichaAtalho.onclick=function(){document.getElementById('salvar').click();};document.getElementById('areaFicha').appendChild(salvarFichaAtalho);
 var avisoFicha=document.createElement('p');avisoFicha.id='avisoFicha';avisoFicha.setAttribute('aria-live','polite');document.getElementById('areaFicha').appendChild(avisoFicha);
