@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>RPG Hub</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b0e13">
+<style>
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#141a22;--panel2:#1a222d;--line:#2c3541;--ink:#edf1f5;--muted:#aab4c2;--red:#d15b59;--gold:#e4ba72;--mint:#79c6a3;--radius:18px}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 12% 0%,#392327 0,transparent 34%),radial-gradient(ellipse at 92% 22%,#19283a 0,transparent 35%),var(--bg);color:var(--ink);display:flex;justify-content:center;padding:24px 14px;margin:0;min-height:100vh}
+.ficha{background:rgba(17,22,30,.96);border:1px solid #303945;padding:clamp(16px,3vw,32px);border-radius:24px;width:100%;max-width:1400px;box-shadow:0 22px 80px #0008;height:fit-content;display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 26px;align-items:start}
+.ficha>.hero{grid-column:1/-1}.ficha>.menu{grid-column:1;grid-row:2/span 50;align-self:start}.ficha>:not(.hero):not(.menu){grid-column:2;min-width:0}
+h1{margin:0;color:#fff;font-size:clamp(30px,5vw,48px);letter-spacing:-1.8px}h2{font-size:23px;margin:0 0 8px}h3{margin:12px 0 8px;color:#f3d7ad}p{line-height:1.55}.hero{padding:8px 2px 20px}.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800;margin:0 0 8px}.hero p{color:var(--muted);margin:6px 0 0}.menu{position:sticky;top:20px;z-index:5;display:flex;flex-direction:column;gap:7px;overflow:visible;padding:10px;margin:0 0 18px;background:#0d121ae8;border:1px solid var(--line);border-radius:17px;backdrop-filter:blur(12px)}.menu:before{content:"NAVEGAR";color:var(--gold);font-size:10px;font-weight:850;letter-spacing:1.5px;padding:5px 10px 8px}.menu a{white-space:normal;color:#d9e0e8;text-decoration:none;border:1px solid transparent;border-radius:11px;padding:11px 12px;font-size:13px;font-weight:700;display:block}.menu a:hover,.menu a:focus{background:#272f3b;border-color:#485363;color:#fff}
+section.panel, .topo,.login,.mesa,details.ajuda,.dano{background:linear-gradient(145deg,#171e28,#121820);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 16px;box-shadow:0 8px 24px #0002}.panel-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.panel-head p{margin:0;color:var(--muted);font-size:13px}.catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.system-card{position:relative;overflow:hidden;background:linear-gradient(155deg,#232c38,#171d26);border:1px solid #36414e;border-radius:18px;padding:18px;display:flex;flex-direction:column;min-height:230px}.system-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent,var(--red))}.system-card .system-type{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent,var(--gold));margin:0 0 10px}.system-card h3{font-size:20px;color:#fff;margin:0 0 7px}.system-card p{color:#b7c0cb;font-size:13px;margin:0 0 12px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.chip,.tag{display:inline-flex;align-items:center;border:1px solid #3d4855;background:#232c37;color:#d8e0e8;border-radius:999px;padding:4px 9px;font-size:11px}.system-card button{margin-top:auto}.attrs{display:grid;grid-template-columns:1fr;gap:0 12px}@media(min-width:700px){.attrs{grid-template-columns:repeat(3,minmax(0,1fr))}.ficha{padding:32px}}@media(max-width:760px){body{padding:10px}.ficha{border-radius:18px;padding:14px;grid-template-columns:minmax(0,1fr);gap:0}.ficha>.hero,.ficha>.menu,.ficha>:not(.hero):not(.menu){grid-column:1}.ficha>.menu{grid-row:auto;position:static;display:grid;grid-template-columns:1fr;margin-bottom:14px}.menu:before{grid-column:1}.menu a{padding:10px 12px}.panel-head{align-items:start;flex-direction:column}}
+label{display:block;margin-top:12px;font-size:13px;font-weight:650;color:#dce3eb}input,textarea,select{display:block;width:100%;padding:11px 12px;margin-top:6px;border:1px solid #3c4653;border-radius:10px;box-sizing:border-box;background:#0d131b;color:var(--ink);font:inherit;min-height:42px}textarea{height:100px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #d15b5988;border-color:var(--red)}button{cursor:pointer;margin-top:14px;width:100%;padding:11px 14px;background:linear-gradient(135deg,#c94f50,#a63e42);color:white;border:1px solid #df7370;border-radius:11px;font-size:14px;font-weight:750;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.linha{display:flex;gap:8px}.linha button{flex:1}.cinza{background:#27313d;border-color:#465261;color:#e5ebf2}.cura{background:#24654e;border-color:#4b9d78}.topo{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}.mesa{background:linear-gradient(145deg,#1a2028,#111720);border:1px solid #485363;border-radius:var(--radius);padding:16px;margin-top:16px}.card{background:#18212b;border:1px solid #333e4b;border-left:4px solid var(--red);border-radius:12px;padding:13px;margin-top:10px;font-size:14px}.card b{color:#f1c17b}.card.morto{opacity:.55;border-left-color:#59616c}.login{background:#111720;border:1px solid #384352;border-radius:var(--radius);padding:16px;margin-bottom:16px;font-size:14px}.login button{margin-top:8px}.login input{margin-top:8px}.pequeno{font-size:12px;color:var(--muted);margin:6px 0 0}.dano{background:#111720;border:1px solid #34404d;border-radius:14px;padding:14px;margin-top:16px}.dano button{margin-top:8px}details.ajuda{background:#141a22;border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:14px;font-size:14px}details.ajuda summary{cursor:pointer;font-weight:800;color:#f0c17c}details.ajuda h3{font-size:15px;margin:14px 0 6px;color:#f3d7ad}details.ajuda ol,details.ajuda ul{padding-left:20px;margin:6px 0}details.ajuda li{margin:5px 0;line-height:1.45}.tag.ok{background:#1e4d3d;color:#b6eed1}.tag{background:#34404b;margin-left:4px}.ficha-sistema{background:linear-gradient(160deg,#171f29,#111720);border:1px solid #394452;border-radius:18px;padding:16px;margin:14px 0}.ficha-sistema>h3{font-size:24px;color:#fff;margin:0 0 5px}.sistema-descricao{color:#b8c3cf;font-size:13px;margin:0 0 14px}.grupo-campos{padding:12px 0 4px;border-top:1px solid #303a46}.grupo-campos h3{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}.campos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:4px 12px}.sistema-aviso{padding:10px 12px;border-radius:10px;background:#28251c;border:1px solid #5c4d2e;color:#f4d8a3;font-size:12px;margin:12px 0}.campo-nota{font-size:11px;color:#9faab7;display:block;margin-top:4px}.system-title{display:flex;align-items:center;gap:10px}.icon-sistema{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#32242a;color:#efb37d;font-size:18px}.section-gap{margin-top:16px}.config-rolagem{margin-top:14px;padding:12px;border:1px solid #394553;border-radius:13px;background:#121923}.config-rolagem h4{margin:0 0 5px;color:#f0c17c}.config-rolagem>p{margin:0 0 10px}.roll-config-row{display:grid;grid-template-columns:minmax(150px,1fr) repeat(3,minmax(85px,110px)) auto;gap:8px;align-items:end;padding:10px 0;border-top:1px solid #303a46}.roll-config-row label{margin-top:0}.roll-config-row .roll-enable{align-self:center}.roll-config-row input[type=checkbox]{width:auto;display:inline-block;min-height:0;margin:0 6px 0 0;vertical-align:middle}.roll-config-row button{margin:0;width:auto;padding:9px 11px}.roll-config-row .roll-current,.roll-config-row .roll-config-state{grid-column:1/-1}.roll-config-row .roll-current{margin:0}.roll-config-state{margin:0;color:var(--mint);font-size:12px}.campo-interativo{min-width:0}.campo-interativo>button{margin-top:6px}.roll-result{margin:5px 0 0;color:#f0d5a6;font-size:12px;min-height:1.4em}@media(max-width:600px){.roll-config-row{grid-template-columns:1fr 1fr}.roll-config-row .roll-enable,.roll-config-row .roll-current,.roll-config-row .roll-config-state,.roll-config-row button{grid-column:1/-1}.roll-config-row button{width:100%}}
+[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.menu a[aria-current="page"]{background:#39303a;border-color:#85645b;color:white}.area-hub{min-width:0}.area-hub>details.ajuda{margin-bottom:16px} #avisoFicha{display:none;background:#24523c;color:#e7fff0;padding:10px;border-radius:10px;text-align:center;margin:10px 0} #aviso{display:none;background:#24523c;color:#e7fff0;padding:10px;border-radius:10px;text-align:center}
+.library-note{background:#1d2825;border:1px solid #385547;border-radius:12px;color:#c9e3d4;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:15px}.library-title{margin:22px 0 8px}.book-author{color:#cbd5e0!important;font-weight:700}.book-license{font-size:12px!important;border-left:2px solid var(--accent);padding-left:9px;margin-top:auto!important}.book-actions{margin-top:8px}.official-link{color:#f2c47e;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #6a5634;background:#2a251d;border-radius:10px;padding:10px 12px;margin-top:8px;font-weight:750;font-size:13px}.book-actions .official-link{width:100%}.official-link:hover{background:#403520}.saved-books{display:grid;gap:8px}.saved-book{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;background:#101720;border:1px solid #34404d;border-radius:12px;padding:12px}.saved-book p{margin:4px 0 0}.remove-book{width:auto;margin:0;background:#282f39;border-color:#4a5562;padding:9px 12px}.library-empty{color:#aab4c2;font-size:13px;background:#101720;padding:14px;border:1px dashed #3b4653;border-radius:12px}@media(max-width:560px){.saved-book{grid-template-columns:1fr 1fr}.saved-book>div{grid-column:1/-1}.saved-book .official-link,.saved-book .remove-book{width:100%}}
+ .filtros-biblioteca{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filtros-biblioteca button{width:auto;margin:0;padding:9px 12px;background:#27313d;border-color:#465261}.filtros-biblioteca button[aria-pressed="true"]{background:#9b3b40;border-color:#df7370}.filtro-descricao{color:var(--muted);font-size:13px}
+.file-row{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#101720;border:1px solid #34404d;border-radius:12px;padding:12px;margin:8px 0}.file-row>span{flex:1;min-width:min(100%,220px);overflow-wrap:anywhere}.file-row>button{width:auto;margin:0;padding:9px 12px}.file-actions{display:grid;gap:9px;width:100%;padding:12px;background:#202a35;border:1px solid #536173;border-radius:10px}.file-actions[hidden]{display:none!important}.file-actions label{margin:0}.file-actions .file-action-buttons{display:flex;gap:8px;flex-wrap:wrap}.file-actions .file-action-buttons button{width:auto;margin:0}.file-actions .move-file{background:#24654e;border-color:#4b9d78}.file-actions .delete-file{background:#51282b;border-color:#a75255}.search-empty{padding:14px;border:1px dashed #3b4653;border-radius:10px;color:#c8d0da}
+ #morto{display:none;background:#30191d;color:#f6a8a6;padding:10px;border-radius:10px;text-align:center;margin-top:10px}
+@media(max-width:760px){body{padding:10px 10px calc(92px + env(safe-area-inset-bottom))}.ficha>.menu{position:fixed;left:50%;bottom:calc(7px + env(safe-area-inset-bottom));top:auto;transform:translateX(-50%);width:calc(100% - 18px);max-width:700px;display:flex;flex-direction:row;gap:5px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;z-index:20;padding:7px;background:#10151eF2;box-shadow:0 8px 30px #000b}.ficha>.menu::-webkit-scrollbar{display:none}.menu:before{display:none}.menu a{flex:0 0 auto;white-space:nowrap;padding:9px 11px;font-size:12px}.menu a[aria-current="page"]{background:#39303a;border-color:#85645b}.ficha>.hero{padding-bottom:14px}.ficha{width:100%;min-width:0}.panel-head{align-items:start;flex-direction:column}.linha{flex-wrap:wrap}.linha button{min-width:120px}}
+.quick-rolls,.initiative-box{background:#101720;border:1px solid #34404d;border-radius:14px;padding:14px;margin-top:14px}.quick-roll-list,.roll-history,.initiative-list{display:grid;gap:8px;margin-top:10px}.quick-roll-item,.roll-entry,.initiative-entry{background:#18212b;border:1px solid #333e4b;border-radius:10px;padding:10px}.quick-roll-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.quick-roll-item button{width:auto;margin:0}.quick-roll-item .roll-now{flex:1}.roll-entry{font-size:13px}.roll-entry b{color:#f1c17b}.initiative-entry{display:flex;gap:9px;align-items:center;justify-content:space-between}.initiative-entry.active{border-color:#e4ba72;box-shadow:0 0 0 1px #e4ba7244}.initiative-entry button{width:auto;margin:0;padding:7px 10px}.initiative-entry .turn-order{color:#e4ba72;font-weight:800;min-width:26px}.initiative-actions{display:flex;gap:8px;flex-wrap:wrap}.initiative-actions button{width:auto;flex:1;min-width:130px}.local-feature-note{font-size:12px;color:#aab4c2;margin:6px 0 0}
+
+.theme-inline{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin-top:12px}.theme-inline select{width:auto;min-width:145px;margin:0}
+@media(max-width:760px){.theme-inline{width:100%}.theme-inline select{flex:1}}
+/* RPG Hub appearance themes. Legacy app colors are overridden here without changing their controls or data. */
+:root{color-scheme:dark}
+body[data-theme="noite"]{--bg:#0b0e13;--panel:#141a22;--panel2:#1a222d;--line:#34404d;--ink:#edf1f5;--muted:#b9c3cf;--red:#d15b59;--gold:#e4ba72;--mint:#79c6a3;--surface:#111820;--surface2:#171f29;--field:#0d131b;--fieldline:#465261;--nav:#0d121a;--navtext:#e3e9ef;--focus:#f4ce83;--button:#a93b3b;--button2:#812d32;--okbg:#194633;--oktext:#d9ffe9;color-scheme:dark}
+body[data-theme="oled"]{--bg:#000;--panel:#08090b;--panel2:#111316;--line:#363a40;--ink:#f5f6f7;--muted:#c5c9cf;--red:#ff7774;--gold:#ffd477;--mint:#7ee0b4;--surface:#050607;--surface2:#0d0f11;--field:#050607;--fieldline:#4b5058;--nav:#050607;--navtext:#f5f6f7;--focus:#ffe08b;--button:#b52f34;--button2:#8f232b;--okbg:#123c2b;--oktext:#d9ffec;color-scheme:dark}
+body[data-theme="azul"]{--bg:#08111f;--panel:#101d30;--panel2:#172944;--line:#354d6d;--ink:#eef5ff;--muted:#c3d0e1;--red:#ff817d;--gold:#f3cd82;--mint:#83d9b0;--surface:#0b1728;--surface2:#14233a;--field:#091525;--fieldline:#405b7e;--nav:#0b1728;--navtext:#edf4ff;--focus:#ffda91;--button:#a93639;--button2:#812e37;--okbg:#163c35;--oktext:#d9fff0;color-scheme:dark}
+body[data-theme="claro"]{--bg:#f2f4f7;--panel:#fff;--panel2:#f7f8fa;--line:#c8d0da;--ink:#192330;--muted:#4c5a69;--red:#8f2630;--gold:#715000;--mint:#176948;--surface:#fff;--surface2:#f2f5f8;--field:#fff;--fieldline:#8996a4;--nav:#fff;--navtext:#253244;--focus:#704c00;--button:#922b32;--button2:#76222a;--okbg:#dcefe4;--oktext:#124a31;color-scheme:light}
+body[data-theme]{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--red) 14%,transparent) 0,transparent 34%),radial-gradient(ellipse at 92% 22%,color-mix(in srgb,var(--panel2) 80%,transparent) 0,transparent 35%),var(--bg);color:var(--ink)}
+body[data-theme] .ficha{background:color-mix(in srgb,var(--panel) 96%,transparent);border-color:var(--line)}
+body[data-theme] h1,body[data-theme] h2,body[data-theme] h3,body[data-theme] .system-card h3,body[data-theme] .ficha-sistema>h3{color:var(--ink)}
+body[data-theme] .hero p,body[data-theme] .panel-head p,body[data-theme] .system-card p,body[data-theme] .sistema-descricao,body[data-theme] .pequeno,body[data-theme] .campo-nota{color:var(--muted)}
+body[data-theme] .menu,body[data-theme] .ficha>.menu{background:var(--nav);border-color:var(--line)}
+body[data-theme] .menu a{color:var(--navtext)}
+body[data-theme] .menu a:hover,body[data-theme] .menu a:focus,body[data-theme] .menu a[aria-current="page"]{background:color-mix(in srgb,var(--red) 18%,var(--panel2));border-color:var(--red);color:var(--ink)}
+body[data-theme] section.panel,body[data-theme] .topo,body[data-theme] .login,body[data-theme] .mesa,body[data-theme] details.ajuda,body[data-theme] .dano{background:var(--panel);border-color:var(--line);color:var(--ink)}
+body[data-theme] .system-card,body[data-theme] .ficha-sistema{background:var(--surface2);border-color:var(--line)}
+body[data-theme] .sistema-descricao,body[data-theme] .system-card p{color:var(--muted)}
+body[data-theme] .grupo-campos{border-color:var(--line)}
+body[data-theme] .system-card .system-type,body[data-theme] .kicker,body[data-theme] details.ajuda summary,body[data-theme] details.ajuda h3{color:var(--gold)}
+body[data-theme] input,body[data-theme] textarea,body[data-theme] select{background:var(--field);border-color:var(--fieldline);color:var(--ink)}
+body[data-theme] input::placeholder,body[data-theme] textarea::placeholder{color:var(--muted);opacity:.85}
+body[data-theme] input:focus,body[data-theme] textarea:focus,body[data-theme] select:focus,body[data-theme] button:focus-visible,body[data-theme] a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+body[data-theme] button{background:var(--button);border-color:color-mix(in srgb,var(--button) 65%,white);color:#fff}
+body[data-theme] button.cinza,body[data-theme] .filtros-biblioteca button{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+body[data-theme] button.cura{background:#176342;border-color:#2c8a62;color:#fff}
+body[data-theme] .chip,body[data-theme] .tag,body[data-theme] .filtros-biblioteca button{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+body[data-theme] .tag.ok{background:var(--okbg);color:var(--oktext);border-color:color-mix(in srgb,var(--oktext) 35%,var(--line))}
+body[data-theme] .file-row,body[data-theme] .quick-rolls,body[data-theme] .initiative-box,body[data-theme] .quick-roll-item,body[data-theme] .roll-entry,body[data-theme] .initiative-item{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body[data-theme] .library-note{background:color-mix(in srgb,var(--mint) 12%,var(--panel));border-color:color-mix(in srgb,var(--mint) 35%,var(--line));color:var(--ink)}
+body[data-theme] .sistema-aviso{background:color-mix(in srgb,var(--gold) 13%,var(--panel));border-color:color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--ink)}
+body[data-theme] #morto{background:#7d2026;color:#fff}
+body[data-theme="claro"] .system-card .system-type,body[data-theme="claro"] .kicker,body[data-theme="claro"] details.ajuda summary,body[data-theme="claro"] details.ajuda h3{color:#664700}
+body[data-theme="claro"] .icon-sistema{background:#f0e6dc;color:#713b19}
+body[data-theme="claro"] .login{color:var(--ink)}
+body[data-theme] a{color:var(--red)}
+body[data-theme] .official-link{color:var(--gold);background:var(--panel2);border-color:var(--line)}
+body[data-theme] .menu a{text-decoration:none}
+body[data-theme] label{color:var(--ink)}
+body[data-theme] .ficha-sistema>h3{color:var(--ink)!important}
+body[data-theme] .config-rolagem,body[data-theme] .file-actions,body[data-theme] .saved-book{background:var(--surface2);border-color:var(--line);color:var(--ink)}
+body[data-theme] .roll-config-row{border-color:var(--line)}
+body[data-theme] .roll-result,body[data-theme] .roll-entry b,body[data-theme] .initiative-entry .turn-order,body[data-theme] .config-rolagem h4{color:var(--gold)}
+body[data-theme] .book-author,body[data-theme] .library-empty,body[data-theme] .search-empty,body[data-theme] .local-feature-note{color:var(--muted)!important}
+body[data-theme] .book-license{color:var(--muted)!important}
+body[data-theme] .library-empty,body[data-theme] .search-empty{background:var(--surface);border-color:var(--line)}
+body[data-theme] .file-actions label{color:var(--ink)}
+body[data-theme] .initiative-entry.active{border-color:var(--gold);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent)}
+body[data-theme] .ficha-sistema>h3{color:var(--ink)!important}
+body[data-theme] .sistema-aviso b,body[data-theme] .file-row b{color:var(--ink)}
+#frontDoor{max-width:1100px;margin:clamp(18px,6vh,72px) auto 28px;padding:clamp(18px,4vw,42px);border:1px solid var(--line);border-radius:28px;background:var(--panel);box-shadow:0 24px 80px #0003}
+.front-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}.front-brand{font-size:14px;font-weight:900;letter-spacing:.06em;color:var(--ink)}
+.front-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);align-items:center;gap:32px;padding:clamp(18px,4vw,44px) 0}
+.front-hero h1{font-size:clamp(40px,7vw,72px);line-height:.98;max-width:760px;letter-spacing:-.045em}.front-hero .lead{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:650px;margin:18px 0 24px}
+.front-actions{display:flex;flex-wrap:wrap;gap:10px}.front-actions button,.front-actions a{width:auto;min-height:46px;margin:0;padding:12px 18px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800}
+.front-actions a.front-primary{background:var(--button);border:1px solid color-mix(in srgb,var(--button) 65%,white);color:#fff}
+.front-secondary{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--ink)!important}.front-theme{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.front-theme select{min-width:150px;width:auto;margin:0}
+.front-art{min-height:250px;border-radius:24px;padding:22px;background:linear-gradient(145deg,color-mix(in srgb,var(--red) 22%,var(--panel)),var(--panel2));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.front-art:after{content:"✦";position:absolute;right:8px;bottom:-88px;font-size:300px;line-height:1;color:color-mix(in srgb,var(--gold) 14%,transparent);pointer-events:none}.front-art>*{position:relative;z-index:1}.front-art-label{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-weight:900}.front-art-card{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);padding:14px;border-radius:15px;max-width:290px;box-shadow:0 10px 30px #0002}.front-art-card strong{display:block;color:var(--ink);font-size:18px}.front-art-card span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.front-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 30px}.front-highlight{padding:17px;border-radius:16px;border:1px solid var(--line);background:var(--panel2)}.front-highlight b{display:block;margin-bottom:6px;color:var(--ink)}.front-highlight p{margin:0;color:var(--muted);font-size:13px}
+.front-more{border-top:1px solid var(--line);padding-top:22px}.front-more summary{font-weight:800;cursor:pointer;color:var(--ink)}.front-more p,.front-more li{color:var(--muted);line-height:1.6}.front-more a{color:var(--red)}.front-bottom{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#installHelp{margin-top:12px;padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);color:var(--ink)}#installHelp summary{cursor:pointer;font-weight:800}#installHelp p,#installHelp li{color:var(--muted);font-size:13px;line-height:1.55}
+body:not(.app-open){padding:12px}body:not(.app-open) .ficha{display:none!important}body.app-open #frontDoor{display:none}body.app-open .ficha{display:grid!important}
+#frontDoor [hidden]{display:none!important}
+@media(max-width:760px){#frontDoor{margin:8px auto 18px;padding:18px;border-radius:20px}.front-top{align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}.front-hero{grid-template-columns:1fr;gap:18px;padding:16px 0 22px}.front-art{min-height:180px}.front-highlights{grid-template-columns:1fr}.front-theme{width:100%}.front-theme select{flex:1}.front-actions{display:grid;grid-template-columns:1fr}.front-actions button,.front-actions a{width:100%}}
+@media(prefers-reduced-motion:reduce){#frontDoor *,#frontDoor *:before,#frontDoor *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body data-theme="noite">
+
+<main id="frontDoor" aria-labelledby="frontTitle">
+  <div class="front-top">
+    <div class="front-brand">✦ RPG HUB</div>
+    <label class="front-theme" for="themeFront">Tema visual
+      <select id="themeFront" aria-label="Escolher tema visual">
+        <option value="noite">Noite</option><option value="oled">OLED</option><option value="azul">Azul</option><option value="claro">Claro</option>
+      </select>
+    </label>
+  </div>
+  <section class="front-hero">
+    <div>
+      <p class="kicker">Sua mesa, seus sistemas</p>
+      <h1 id="frontTitle">Histórias próprias.<br>Regras do seu jeito.</h1>
+      <p class="lead">Crie fichas, organize ideias e leve ferramentas úteis para a sua próxima mesa de RPG — sem prender sua imaginação a um único sistema ou gênero.</p>
+      <div class="front-actions">
+        <a href="#catalogoSistemas" id="exploreHub" class="front-primary">Explorar como visitante</a>
+        <a href="#login" id="loginHub" class="front-secondary">Entrar ou criar conta</a>
+        <button type="button" id="installHub" class="front-secondary">Instalar</button>
+      </div>
+      <details id="installHelp" hidden>
+        <summary>Instalação depende do navegador e do dispositivo</summary>
+        <p id="installStatus" aria-live="polite">Se o navegador não mostrar uma janela de instalação, use as opções dele:</p>
+        <ul><li><b>Android / Chrome:</b> menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”.</li><li><b>iPhone / iPad (Safari):</b> Compartilhar → “Adicionar à Tela de Início”.</li><li><b>Computador:</b> procure o ícone de instalação na barra de endereço ou a opção de instalar no menu do navegador.</li></ul>
+        <p>O nome e a disponibilidade dessas opções variam por navegador. O RPG Hub é um site/PWA; este botão não baixa um APK.</p>
+      </details>
+    </div>
+    <aside class="front-art" aria-label="Prévia visual de uma ficha de RPG">
+      <span class="front-art-label">Um espaço para sua próxima aventura</span>
+      <div class="front-art-card"><strong>Fichas + ferramentas</strong><span>Sistemas, histórias e sessões organizados em um só lugar.</span></div>
+    </aside>
+  </section>
+  <section class="front-highlights" aria-label="Conheça o RPG Hub">
+    <article class="front-highlight"><b>✧ Sistemas e fichas</b><p>Explore modelos e monte campos para os sistemas que você joga. Fichas de sistema personalizadas ainda ficam neste navegador.</p></article>
+    <article class="front-highlight"><b>⚒ Ferramentas de mesa</b><p>Use rolagens, iniciativa local e geradores simples de mapas, NPCs, cenários e ideias.</p></article>
+    <article class="front-highlight"><b>♙ Suas coisas, com clareza</b><p>Arquivos, sistemas próprios e vários controles permanecem locais. A sincronização é limitada às funções explicadas dentro do app.</p></article>
+  </section>
+  <details class="front-more">
+    <summary>Um passeio rápido: como começar</summary>
+    <ol>
+      <li><b>Explore:</b> abra Sistemas para escolher um modelo ou criar a estrutura de um sistema seu.</li>
+      <li><b>Monte sua ficha:</b> visite Personagens. A ficha simples pode ser salva localmente; fichas de sistema ficam neste aparelho.</li>
+      <li><b>Prepare a sessão:</b> em Ferramentas, encontre rolagens rápidas, iniciativa local e geradores; em Mesa, há funções de colaboração que exigem conta.</li>
+    </ol>
+    <p>O RPG Hub está em desenvolvimento. Arquivos locais e fichas de sistema não são enviados nem sincronizados. Para conhecer todas as limitações, use “Como usar o RPG Hub” dentro do app.</p>
+  </details>
+  <footer class="front-bottom"><span>Projeto independente, em desenvolvimento.</span><span>Feito para criar histórias no seu próprio ritmo.</span></footer>
+</main>
+
+<div class="ficha">
+  <header class="hero" id="inicio">
+    <p class="kicker">Sua mesa, seus sistemas</p>
+    <h1>RPG Hub</h1>
+    <p>Fichas e ferramentas para construir histórias do seu jeito.</p><label class="theme-inline" for="themeApp">Tema visual <select id="themeApp" aria-label="Escolher tema visual"><option value="noite">Noite</option><option value="oled">OLED</option><option value="azul">Azul</option><option value="claro">Claro</option></select></label>
+  </header>
+  <nav class="menu" aria-label="Menu principal"><span class="sr-only">Navegação principal — no celular, deslize para o lado.</span>
+    <a href="#frontDoor" id="homeNav">⌂ Início</a><a href="#catalogoSistemas">✧ Sistemas</a><a href="#loja">◇ Loja</a><a href="#livrosRegras">▤ Biblioteca</a><a href="#novidades">✦ Novidades</a><a href="#personagens">♙ Personagens</a><a href="#ferramentas">⚒ Ferramentas</a><a href="#musica">♫ Música</a><a href="#sessaoMesa">⌂ Mesa</a><a href="#login">☻ Conta</a>
+  </nav>
+
+  <details class="ajuda">
+    <summary>Como usar o RPG Hub</summary>
+
+    <h3>O que é</h3>
+    <p>Um lugar pra criar fichas de RPG e jogar em mesa com seus amigos. Funciona em qualquer sistema e em qualquer gênero.</p>
+
+    <h3>Parte 1: o que já funciona <span class="tag ok">pronto</span></h3>
+    <ol>
+      <li><b>Entrar:</b> use o Google ou crie conta com e-mail e senha. Sem entrar, a ficha fica só neste aparelho.</li>
+      <li><b>Personagem:</b> crie quantos quiser com <b>Novo</b>, troque pela lista e toque em <b>Apagar ficha</b> para remover a ficha selecionada (confirme tocando de novo).</li>
+      <li><b>Ficha simples:</b> nome, vida, atributos, inventário, anotações e até 10 campos extras. A área Sistemas cria fichas de teste só neste navegador.</li>
+      <li><b>Arquivos:</b> a biblioteca de teste guarda arquivos apenas neste navegador. Não compartilha nem sincroniza.</li>
+      <li><b>Música:</b> guarde links por sessão; ao abrir um, ele vai para o Spotify ou outro player. O áudio não é tocado nem sincronizado pelo RPG Hub.</li>
+      <li><b>Vida:</b> use <b>+</b> e <b>−</b>, ou o <b>Dano rápido</b>: digite um valor e toque em Dano ou Cura. Com vida 0 ou menos, aparece <b>Morto</b>.</li>
+      <li><b>Rolagem de dados:</b> escolha quantos dados rolar, os lados e um modificador opcional.</li>
+      <li><b>Salvar ficha:</b> guarda no aparelho. Somente a ficha simples pode ser enviada à mesa com login e código; as fichas de sistema ainda são locais.</li>
+      <li><b>Mesa:</b> todos usam o mesmo <b>código da mesa</b>. Use um código difícil de adivinhar.</li>
+      <li><b>Ser mestre desta mesa:</b> o primeiro a tocar vira o mestre. Depois disso, ninguém toma o lugar.</li>
+      <li><b>Ver mesa:</b> mostra as fichas de todos e atualiza sozinho.</li>
+      <li><b>Instalar como app:</b> no Chrome, menu ⋮ e <b>Adicionar à tela inicial</b>.</li>
+    </ol>
+
+    <h3>Parte 2: avançado <span class="tag">planejado</span></h3>
+    <p class="pequeno">Ainda não existe. É o que está nos planos:</p>
+    <ul>
+      <li>Sincronização e compartilhamento seguro de sistemas, fichas de sistema e arquivos</li>
+      <li>Mestre editando a ficha dos jogadores</li>
+      <li>Mural do grupo</li>
+      <li>Imagens dos personagens, mapas e tokens</li>
+      <li>Música e sons na mesa</li>
+      <li>Biblioteca de sistemas e importação de arquivos com ajuda de IA</li>
+      <li>RPG por texto</li>
+    </ul>
+  </details>
+
+  <section class="panel" id="catalogoSistemas">
+    <div class="panel-head"><div><p class="kicker">Escolha sua próxima história</p><h2>Catálogo de sistemas</h2><p>Modelos de ficha para testar e personalizar neste aparelho.</p></div></div>
+    <div class="catalog-grid" id="cartoesSistemas"></div>
+    <p class="pequeno" style="margin-top:12px">Projeto independente. Os modelos organizam campos de ficha e não incluem livros, páginas, ilustrações ou regras completas.</p>
+  </section>
+
+  <section class="panel" id="loja">
+    <div class="panel-head"><div><p class="kicker">Explore novos mundos</p><h2>Loja — livros gratuitos</h2><p>Materiais gratuitos disponibilizados pelos autores ou editoras nas páginas oficiais.</p></div></div>
+    <div class="library-note"><b>Sem compra no RPG Hub:</b> adicione a referência à sua biblioteca e abra a página oficial para ler ou baixar. Gratuito não significa licença livre: confira os termos de cada obra antes de copiar ou compartilhar.</div>
+    <div class="catalog-grid" id="livrosGratuitos"></div>
+    <p class="pequeno" id="avisoBiblioteca" aria-live="polite"></p>
+  </section>
+  <section class="panel" id="livrosRegras">
+    <div class="panel-head"><div><p class="kicker">Sua coleção</p><h2>Biblioteca</h2><p>Organize suas referências e seus arquivos em categorias.</p></div></div>
+    <div class="library-note">Livros da loja são <b>links oficiais</b>, não cópias. Seus arquivos ficam só neste navegador: não sincronizam, não são enviados à mesa e podem sumir se você limpar os dados. Guarde os originais.</div>
+    <div id="filtrosBiblioteca" class="filtros-biblioteca" aria-label="Categorias da biblioteca"></div>
+    <label>Buscar arquivo pelo nome <input id="buscarArquivo" type="search" placeholder="Ex.: mapa, nome do livro, token…" autocomplete="off"></label>
+    <p class="pequeno">Clique com o botão direito num arquivo para mover ou excluir. No celular, use o botão <b>⋯ Ações</b>.</p>
+    <div id="secaoLivrosSalvos"><h3 class="library-title">Meus livros da loja</h3><div id="minhaBibliotecaLivros" class="saved-books"></div><p class="pequeno">Adicione referências na <a href="#loja">Loja</a>.</p></div>
+  </section>
+
+  <section class="panel" id="novidades">
+    <div class="panel-head"><div><p class="kicker">Diário do projeto</p><h2>Novidades do site</h2><p>O que foi publicado e o que ainda está em desenvolvimento.</p></div></div>
+    <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Rolagens rápidas e iniciativa local</h3><p>Crie botões para fórmulas simples de dados e organize uma ordem de iniciativa com turnos. Os dados ficam neste navegador; não são enviados à mesa.</p></article>
+    <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Ações e busca na biblioteca</h3><p>Encontre arquivos pelo nome e use o botão Ações ou o clique direito para movê-los entre categorias ou excluir. Os arquivos permanecem locais.</p></article>
+    <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Regras da casa e exclusão de fichas</h3><p>Notas de regras da casa por sistema são locais e não alteram o livro original. O botão de apagar ficha ficou mais claro; confirme antes de excluir.</p></article>
+    <article class="system-card" style="--accent:#79c6a3;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Loja e biblioteca por categorias</h3><p>Loja de links para materiais gratuitos nas fontes oficiais; filtros para livros, tokens de NPC, fichas, mobílias, locomoções/decorações, boss, mapas e outros. Arquivos guardados continuam locais a este navegador.</p></article>
+    <article class="system-card" style="--accent:#e4ba72;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>App instalado</h3><p>O manifesto agora pede tela cheia nos dispositivos compatíveis. O sistema e o navegador podem continuar mostrando as barras; depende do aparelho e da forma de instalação.</p></article>
+    <article class="system-card" style="--accent:#d15b59;min-height:0"><p class="system-type">Publicado · 29/11/2026</p><h3>Proteções iniciais da mesa</h3><p>Geração de código aleatório, validação de links externos e limpeza do painel ao trocar de mesa. Códigos difíceis não substituem uma lista de participantes autorizados.</p></article>
+    <article class="system-card" style="--accent:#e4ba72;min-height:0"><p class="system-type">Em desenvolvimento</p><h3>Chat dentro da mesa</h3><p>A conversa compartilhada ainda não foi ativada. Antes, é preciso restringir e testar o acesso às mesas para que mensagens não fiquem visíveis a quem só conhece o código.</p></article>
+    <p class="pequeno">Esta lista é uma nota de versão simples; não mostra atualizações automaticamente.</p>
+  </section>
+
+  <div class="login" id="login">
+    <div id="deslogado">
+      <b>Entrar</b>
+      <button type="button" id="btnGoogle">Entrar com Google</button>
+      <input id="email" type="email" placeholder="E-mail">
+      <input id="senha" type="password" placeholder="Senha (mín. 6 caracteres)">
+      <div class="linha">
+        <button type="button" class="cinza" id="btnEntrar">Entrar</button>
+        <button type="button" class="cinza" id="btnCriar">Criar conta</button>
+      </div>
+    </div>
+    <div id="logado" style="display:none;">
+      Logado como <b id="quem"></b>
+      <button type="button" class="cinza" id="btnSair">Sair</button>
+    </div>
+    <p class="pequeno" id="loginMsg"></p>
+  </div>
+
+  <div class="topo" id="personagens">
+    <label style="margin-top:0;">Personagem
+      <select id="lista"></select>
+    </label>
+    <div class="linha">
+      <button type="button" onclick="novo()" style="margin-top:8px;">Novo</button>
+      <button type="button" id="btnExcluir" class="cinza" onclick="excluir()" style="margin-top:8px;" aria-label="Apagar a ficha atual">Apagar ficha</button>
+    </div>
+    <p class="pequeno">Apaga a ficha selecionada deste navegador e tenta removê-la somente da mesa cujo código está preenchido. Não apaga cópias em outras mesas.</p>
+    <p class="pequeno" id="estadoExclusao" aria-live="polite"></p>
+  </div>
+
+  <details class="ajuda" id="configurarSistemas">
+    <summary>Configurar sistemas próprios</summary>
+    <p>Crie um sistema e defina seus campos aqui. Sistemas, regras da casa e fichas deste teste ficam só neste navegador e não são compartilhados na mesa.</p>
+    <label>Nome do novo sistema <input id="nomeSistemaNovo" maxlength="50" placeholder="Ex: Meu RPG"></label>
+    <button type="button" onclick="criarSistema()">Criar sistema</button>
+    <label>Sistema para configurar <select id="editarSistema"></select></label>
+    <div id="definicaoSistema"></div>
+    <label>Nome do campo <input id="nomeCampoSistema" maxlength="40"></label>
+    <label>Categoria <select id="categoriaSistema"><option>Atributos</option><option>Perícias</option><option>Recursos</option><option>Outros</option></select></label>
+    <label>Tipo <select id="tipoSistema"><option value="number">Número</option><option value="text">Texto</option><option value="textarea">Texto longo</option></select></label>
+    <button type="button" onclick="adicionarCampoSistema()">Adicionar campo ao sistema</button>
+    <p id="msgSistemas" class="pequeno" aria-live="polite"></p>
+  </details>
+  <details class="ajuda" id="arquivos">
+    <summary>Adicionar e ver arquivos — local</summary>
+    <p>Adicione apenas arquivos que você tem direito de usar. Eles ficam só neste navegador, não vão para o GitHub, não sincronizam nem são compartilhados na mesa. Limpar os dados do navegador pode apagá-los; mantenha os originais.</p>
+    <label>Categoria do arquivo <select id="categoriaArquivo"><option>Livro de regras</option><option>Token de NPC</option><option>Ficha de personagem</option><option>Mobílias</option><option>Locomoções / decorações</option><option>Boss</option><option>Mapa</option><option>Token</option><option>NPC</option><option>Outro</option></select></label>
+    <label>Escolher arquivos <input id="selecionarArquivos" type="file" multiple></label>
+    <button type="button" onclick="adicionarArquivos()">Adicionar neste aparelho</button>
+    <p id="msgArquivos" class="pequeno" aria-live="polite"></p>
+    <div id="listaArquivos"></div>
+  </details>
+  <details class="ajuda" id="ferramentas">
+    <summary>Geradores de conteúdo</summary>
+    <p>Geração aleatória local, sem IA e sem enviar dados para fora do aparelho. Resultados são ideias para você adaptar.</p>
+    <label>O que gerar
+      <select id="tipoGerador">
+        <option value="aventura">Gancho de aventura</option>
+        <option value="npc">NPC e token simples</option>
+        <option value="mobilia">Mobília/objeto</option>
+        <option value="local">Detalhe de cenário</option>
+        <option value="mapa">Mapa de salas</option>
+      </select>
+    </label>
+    <button type="button" onclick="gerarConteudo()">Gerar</button>
+    <div id="resultadoGerador" aria-live="polite"></div>
+  </details>
+  <details class="ajuda" id="musica">
+    <summary>Bibliotecas de música por sessão</summary>
+    <p>Guarde links de Spotify ou de outro player e abra cada faixa no aplicativo/site escolhido. O RPG Hub não reproduz nem sincroniza o áudio. Esta biblioteca fica só neste navegador.</p>
+    <label>Nome da sessão ou biblioteca <input id="nomeBibliotecaMusica" maxlength="50" placeholder="Ex: Exploração — sessão 1"></label>
+    <label>Nome da faixa ou playlist <input id="tituloMusica" maxlength="100" placeholder="Ex: Playlist de exploração"></label>
+    <label>Link do Spotify ou player <input id="urlMusica" type="url" placeholder="https://..."></label>
+    <button type="button" onclick="adicionarLinkMusica()">Guardar link</button>
+    <p id="avisoMusica" class="pequeno" aria-live="polite"></p>
+    <div id="listaMusica"></div>
+  </details>
+  <section class="panel section-gap" id="areaFicha">
+    <div class="panel-head"><div><p class="kicker">Ficha de personagem</p><h2>Personagem</h2><p>Os campos mudam conforme o sistema escolhido.</p></div></div>
+  <label>Sistema da ficha <select id="sistemaSelecionado"></select></label>
+  <label>Nome <input id="nome" type="text"></label>
+  <div class="dano">
+    <b>Rolar dados</b>
+    <div class="attrs" style="grid-template-columns: 1fr 1fr; gap: 0 8px;">
+      <label>Quantidade de dados (1 a 100)
+        <input id="qtdDados" type="number" min="1" max="100" step="1" value="1">
+      </label>
+      <label>Número de lados (2 ou mais)
+        <input id="ladosDados" type="number" min="2" max="1000000" step="1" value="20">
+      </label>
+    </div>
+    <label>Modificador (opcional)
+      <input id="modDados" type="number" placeholder="Ex: 2 ou -1">
+    </label>
+    <button type="button" onclick="rolarDados()">Rolar</button>
+    <p id="resultadoDados" aria-live="polite">Os resultados aparecem aqui.</p>
+  </div>
+  <section class="quick-rolls" aria-labelledby="tituloRolagens">
+    <h3 id="tituloRolagens">Ações e rolagens rápidas</h3>
+    <p class="local-feature-note">Crie botões para suas rolagens mais usadas — por exemplo, “Ataque” com 1d20+4 ou “Dano” com 2d6. Fórmulas simples; nada é enviado à mesa.</p>
+    <div class="attrs" style="grid-template-columns:1fr 1fr;gap:0 8px">
+      <label>Nome da rolagem<input id="nomeRolagemRapida" maxlength="32" placeholder="Ex.: Ataque"></label>
+      <label>Fórmula<input id="formulaRolagemRapida" maxlength="24" placeholder="Ex.: 1d20+4"></label>
+    </div>
+    <button type="button" class="cinza" id="adicionarRolagemRapida">Criar ação rápida</button>
+    <p id="avisoRolagemRapida" class="pequeno" aria-live="polite"></p>
+    <div id="listaRolagensRapidas" class="quick-roll-list"></div>
+    <h3>Resultados recentes</h3><div id="historicoRolagens" class="roll-history" aria-live="polite"></div>
+  </section>
+
+  <div id="fichaSistema" style="display:none"></div>
+  <div id="fichaOriginal">
+  <label>Vida
+    <div style="display:flex; gap:6px;">
+      <button type="button" onclick="mudaVida(-1)" style="margin-top:4px; width:50px;">-</button>
+      <input id="vida" type="number">
+      <button type="button" onclick="mudaVida(1)" style="margin-top:4px; width:50px;">+</button>
+    </div>
+  </label>
+  <p id="morto">Morto 💀</p>
+
+  <div class="dano">
+    <label style="margin-top:0;">Dano rápido
+      <input id="valor" type="number" placeholder="Ex: 5">
+    </label>
+    <div class="linha">
+      <button type="button" onclick="aplicar(-1)">Dano</button>
+      <button type="button" class="cura" onclick="aplicar(1)">Cura</button>
+    </div>
+  </div>
+
+
+  <div class="attrs">
+    <label>Força <input id="forca" type="number"></label>
+    <label>Agilidade <input id="agilidade" type="number"></label>
+    <label>Inteligência <input id="inteligencia" type="number"></label>
+  </div>
+  <div class="dano">
+    <b>Campos extras da ficha</b>
+    <p class="pequeno">Crie até 10 campos de texto ou número, como Sanidade, Nível ou Perícias.</p>
+    <label>Nome do campo
+      <input id="novoCampoNome" type="text" maxlength="30" placeholder="Ex: Sanidade">
+    </label>
+    <label>Tipo do campo
+      <select id="novoCampoTipo">
+        <option value="text">Texto</option>
+        <option value="number">Número</option>
+      </select>
+    </label>
+    <button type="button" class="cinza" onclick="adicionarCampo()">Adicionar campo</button>
+    <p class="pequeno" id="avisoCampos" aria-live="polite"></p>
+    <div id="camposExtras"></div>
+  </div>
+  <label>Inventário <textarea id="inventario" placeholder="Faca, lanterna, corda..."></textarea></label>
+  <label>Anotações <textarea id="anotacoes" placeholder="Pistas, segredos, nomes..."></textarea></label>
+  </div>
+
+  </section>
+  <div class="mesa" id="sessaoMesa">
+    <p class="sistema-aviso"><b>Mesa em teste:</b> quem tem uma conta e conhece este código pode ler a mesa. Um código longo reduz tentativas de adivinhação, mas não substitui uma lista de participantes. Não coloque dados sensíveis nem divulgue o código publicamente.</p>
+    <label style="margin-top:0;">Código da mesa
+      <input id="mesa" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Código da mesa">
+    </label>
+    <p id="avisoCodigo" class="pequeno" aria-live="polite"></p>
+    <button type="button" class="cinza" id="gerarCodigoMesa">Gerar código aleatório</button>
+    <p class="pequeno">Gerar um código só preenche o campo: não move dados de uma mesa antiga nem convida jogadores.</p>
+    <button id="salvar">Salvar ficha</button>
+    <button type="button" class="cinza" onclick="verMesa()">Ver mesa</button>
+    <button type="button" class="cinza" onclick="souMestre()">Ser mestre desta mesa</button>
+    <section class="initiative-box" aria-labelledby="tituloIniciativa">
+      <h3 id="tituloIniciativa">Ordem de iniciativa — controle local</h3>
+      <p class="local-feature-note">Organize a ordem da rodada neste navegador. Não sincroniza com os outros jogadores.</p>
+      <div class="attrs" style="grid-template-columns:1fr 1fr;gap:0 8px">
+        <label>Personagem ou criatura<input id="nomeIniciativa" maxlength="50" placeholder="Ex.: Jogador, NPC, monstro"></label>
+        <label>Iniciativa<input id="valorIniciativa" type="number" step="any" placeholder="Ex.: 18"></label>
+      </div>
+      <button type="button" class="cinza" id="adicionarIniciativa">Adicionar à ordem</button>
+      <p id="avisoIniciativa" class="pequeno" aria-live="polite"></p>
+      <div id="listaIniciativa" class="initiative-list"></div>
+      <div class="initiative-actions"><button type="button" class="cinza" id="proximoTurno">Próximo turno</button><button type="button" class="cinza" id="limparIniciativa">Limpar ordem</button></div>
+    </section>
+    <p id="aviso">Ficha salva!</p>
+    <div id="painel"></div>
+  </div>
+</div>
+
+<script>
+var campos = ["nome", "vida", "forca", "agilidade", "inteligencia", "inventario", "anotacoes"];
+var numeros = ["vida", "forca", "agilidade", "inteligencia"];
+var fichas = JSON.parse(localStorage.getItem("fichas") || "{}");
+var atual = localStorage.getItem("atual");
+var confirmando = false;
+
+
+
+var nomesNpc=['Mara','Davi','Luna','Caio','Nara','Ivo','Rosa','Téo','Samira','Bento','Yara','Noah'];
+var papeisNpc=['guia que conhece atalhos','comerciante de objetos raros','pesquisadora curiosa','guarda desconfiado','artesã habilidosa','curandeira cautelosa','viajante observador','mensageira apressada'];
+var motivosNpc=['procura alguém desaparecido','esconde um ferimento','quer trocar informação por abrigo','não confia em recém-chegados','protege um segredo do grupo','precisa atravessar uma área perigosa'];
+var lugares=['uma torre abandonada','um mercado movimentado','uma estação isolada','uma vila cercada por mata','um templo antigo','um laboratório esquecido','uma biblioteca misteriosa','um castelo em ruínas'];
+var ameacas=['um grupo rival','uma criatura que reage ao som','uma armadilha escondida','uma tempestade que se aproxima','um morador que sumiu','um bloqueio inesperado'];
+var objetivos=['recuperar um objeto perdido','encontrar uma pessoa desaparecida','escapar antes do anoitecer','negociar passagem segura','descobrir a origem de uma mensagem','escoltar alguém até um abrigo'];
+var detalhes=['uma luz acesa no andar de cima','marcas recentes na porta','uma mensagem repetindo a mesma frase','pegadas que terminam numa parede','um mapa com uma área riscada','um pedido de socorro vindo do alto'];
+var mobílias=['armário tombado','mesa de metal com uma gaveta trancada','cadeiras empilhadas bloqueando a passagem','estante prestes a cair','sofá rasgado com algo escondido','cama improvisada atrás de um biombo','bancada com ferramentas espalhadas','arquivo de fichas parcialmente queimado'];
+var usos=['serve de cobertura, mas atrapalha a fuga','guarda uma pista ou objeto pequeno','faz barulho se alguém mexer','pode ser arrastado para bloquear uma porta','está danificado e precisa de cuidado','tem uma marca que aponta para outro lugar'];
+var paletas=['#d95f59','#4f83cc','#4d9b73','#b17bd1','#d0923b','#4aa6a6'];
+function escolha(a){return a[Math.floor(Math.random()*a.length)];}
+function tokenNpc(nome,papel){
+ var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 128 128');svg.setAttribute('width','128');svg.setAttribute('height','128');svg.setAttribute('role','img');svg.setAttribute('aria-label','Token simples de '+nome);
+ var c=document.createElementNS(svg.namespaceURI,'circle');c.setAttribute('cx','64');c.setAttribute('cy','64');c.setAttribute('r','58');c.setAttribute('fill',escolha(paletas));c.setAttribute('stroke','#18202a');c.setAttribute('stroke-width','6');svg.appendChild(c);
+ var t=document.createElementNS(svg.namespaceURI,'text');t.setAttribute('x','64');t.setAttribute('y','70');t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','middle');t.setAttribute('font-family','sans-serif');t.setAttribute('font-size','42');t.setAttribute('font-weight','bold');t.setAttribute('fill','#fff');t.textContent=nome.slice(0,1).toUpperCase();svg.appendChild(t);return svg;
+}
+function mapaAleatorio(){
+ var ns='http://www.w3.org/2000/svg', cols=22, rows=16, size=24, grid=Array.from({length:rows},()=>Array(cols).fill(0)), rooms=[];
+ var count=5+Math.floor(Math.random()*4);
+ for(var tries=0;tries<180 && rooms.length<count;tries++){
+  var w=3+Math.floor(Math.random()*5),h=3+Math.floor(Math.random()*4),x=1+Math.floor(Math.random()*(cols-w-2)),y=1+Math.floor(Math.random()*(rows-h-2));
+  var overlap=rooms.some(r=>x<r.x+r.w+1&&x+w+1>r.x&&y<r.y+r.h+1&&y+h+1>r.y);if(overlap)continue;
+  rooms.push({x:x,y:y,w:w,h:h,cx:Math.floor(x+w/2),cy:Math.floor(y+h/2)});
+  for(var yy=y;yy<y+h;yy++)for(var xx=x;xx<x+w;xx++)grid[yy][xx]=1;
+ }
+ for(var i=1;i<rooms.length;i++){
+  var a=rooms[i-1],b=rooms[i],cx=a.cx,cy=a.cy;
+  while(cx!==b.cx){grid[cy][cx]=1;cx+=cx<b.cx?1:-1;}
+  while(cy!==b.cy){grid[cy][cx]=1;cy+=cy<b.cy?1:-1;}
+ }
+ var svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+(cols*size)+' '+(rows*size));svg.setAttribute('width','100%');svg.setAttribute('style','max-width:600px;background:#111;border:2px solid #777');svg.setAttribute('role','img');svg.setAttribute('aria-label','Mapa aleatório de salas visto de cima');
+ for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var r=document.createElementNS(ns,'rect');r.setAttribute('x',x*size);r.setAttribute('y',y*size);r.setAttribute('width',size);r.setAttribute('height',size);r.setAttribute('fill',grid[y][x]?'#b6aa88':'#252a30');r.setAttribute('stroke','#41454a');r.setAttribute('stroke-width','1');svg.appendChild(r);}
+ rooms.forEach(function(r,i){var t=document.createElementNS(ns,'text');t.setAttribute('x',(r.cx+.5)*size);t.setAttribute('y',(r.cy+.5)*size);t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','middle');t.setAttribute('font-size','13');t.setAttribute('font-family','sans-serif');t.setAttribute('fill','#111');t.textContent=String(i+1);svg.appendChild(t);});return svg;
+}
+function gerarConteudo(){
+ var tipo=document.getElementById('tipoGerador').value, area=document.getElementById('resultadoGerador');area.replaceChildren();
+ if(tipo==='mapa'){
+  var titulo=document.createElement('p');titulo.textContent='Mapa esquemático aleatório — os números marcam as salas. Você pode baixar e editar o arquivo em outro programa.';area.appendChild(titulo);var svg=mapaAleatorio();area.appendChild(svg);
+  var b=document.createElement('button');b.type='button';b.className='cinza';b.textContent='Baixar mapa SVG';b.onclick=function(){var blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mapa-rpg.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);};area.appendChild(b);return;
+ }
+ var box=document.createElement('div');box.className='card';
+ if(tipo==='aventura')box.textContent='GANCHO: Em '+escolha(lugares)+', o grupo precisa '+escolha(objetivos)+'. Complicação: '+escolha(ameacas)+'. Pista: '+escolha(detalhes)+'.';
+ if(tipo==='npc'){
+  var nome=escolha(nomesNpc), papel=escolha(papeisNpc), motiv=escolha(motivosNpc);box.textContent=nome+' — '+papel+'. Agora '+motiv+'.';area.appendChild(box);var token=tokenNpc(nome,papel);area.appendChild(token);var baixar=document.createElement('button');baixar.type='button';baixar.className='cinza';baixar.textContent='Baixar token SVG';baixar.onclick=function(){var blob=new Blob([new XMLSerializer().serializeToString(token)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='token-npc.svg';a.click();setTimeout(function(){URL.revokeObjectURL(url);},10000);};area.appendChild(baixar);return;
+ }
+ if(tipo==='mobilia')box.textContent=escolha(mobílias)+': '+escolha(usos)+'.';
+ if(tipo==='local')box.textContent='No local, '+escolha(detalhes)+'. Há também '+escolha(mobílias)+', que '+escolha(usos)+'.';
+ area.appendChild(box);
+}
+
+
+// Links são sempre validados também ao recuperar dados já armazenados.
+function linkSeguro(raw){try{var u=new URL(raw);if((u.protocol==='https:'||u.protocol==='http:')&&!u.username&&!u.password)return u.href;}catch(_){}return null;}
+// Biblioteca de links externos: não autentica nem lê dados do Spotify.
+function lerBibliotecaMusica(){try{var d=JSON.parse(localStorage.getItem('rpgHubLinksMusica')||'[]');return Array.isArray(d)?d:[];}catch(_){return[];}}
+function salvarBibliotecaMusica(d){localStorage.setItem('rpgHubLinksMusica',JSON.stringify(d));}
+function adicionarLinkMusica(){
+ var grupo=document.getElementById('nomeBibliotecaMusica').value.trim().slice(0,50), titulo=document.getElementById('tituloMusica').value.trim().slice(0,100), raw=document.getElementById('urlMusica').value.trim(), msg=document.getElementById('avisoMusica');
+ if(!grupo||!titulo||!raw){msg.textContent='Preencha o nome da sessão/biblioteca, o título e o link.';return;}
+ var u;try{u=new URL(raw);}catch(_){msg.textContent='Esse link não parece válido.';return;}
+ if(!linkSeguro(raw)){msg.textContent='Use um link http ou https válido, sem usuário ou senha no endereço.';return;}
+ var d=lerBibliotecaMusica();d.push({id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),grupo:grupo,titulo:titulo,url:u.href});salvarBibliotecaMusica(d);
+ document.getElementById('tituloMusica').value='';document.getElementById('urlMusica').value='';msg.textContent='Link guardado neste navegador.';mostrarLinksMusica();
+}
+function mostrarLinksMusica(){
+ var area=document.getElementById('listaMusica');area.replaceChildren();var d=lerBibliotecaMusica();if(!d.length){area.textContent='Nenhum link guardado ainda.';return;}
+ var grupos=[];d.forEach(function(item){if(!grupos.includes(item.grupo))grupos.push(item.grupo);});
+ grupos.forEach(function(grupo){var h=document.createElement('h3');h.textContent=grupo;area.appendChild(h);d.filter(function(x){return x.grupo===grupo;}).forEach(function(item){var row=document.createElement('div');row.className='linha';var a=document.createElement('a');a.textContent=item.titulo;var url=linkSeguro(item.url);if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}else{a.textContent+=' (link inválido)';}a.style.flex='1';row.appendChild(a);var del=document.createElement('button');del.type='button';del.className='cinza';del.style.width='auto';del.textContent='Remover';del.onclick=function(){var next=lerBibliotecaMusica().filter(function(x){return x.id!==item.id;});salvarBibliotecaMusica(next);mostrarLinksMusica();};row.appendChild(del);area.appendChild(row);});});
+}
+
+// Sistemas locais. Os dados antigos da ficha são preservados, sem migração.
+var catalogo;
+try { catalogo = JSON.parse(localStorage.getItem('rpgHubSistemasTeste') || '[]'); } catch (_) { catalogo = []; }
+if (!Array.isArray(catalogo)) catalogo = [];
+var teste = {id:'teste-omec', nome:'Os Mortos Estão Chegando — sobrevivente (teste)', descricao:'Sobrevivência em um apocalipse zumbi. A ficha reúne atributos, resistência, recursos, antecedentes e equipamento.', icone:'☣', campos:[
+  {id:'for', nome:'FOR', categoria:'Atributos', tipo:'number'},
+  {id:'des', nome:'DES', categoria:'Atributos', tipo:'number'},
+  {id:'von', nome:'VON', categoria:'Atributos', tipo:'number'},
+  {id:'pr', nome:'Pontos de Resistência (PR)', categoria:'Recursos', tipo:'number'},
+  {id:'def', nome:'Defesa', categoria:'Recursos', tipo:'number'},
+  {id:'rec', nome:'Recursos', categoria:'Recursos', tipo:'textarea'},
+  {id:'ant', nome:'Antecedentes', categoria:'Outros', tipo:'text'},
+  {id:'desc', nome:'Descrição', categoria:'Outros', tipo:'textarea'},
+  {id:'inv', nome:'Inventário', categoria:'Outros', tipo:'textarea'},
+  {id:'notas', nome:'Anotações', categoria:'Outros', tipo:'textarea'}
+]};
+var arquetiposBrutal=['Atleta','Cética','Esbelta','Heroína','Inocente','Nerd','Relaxada','Valentona'];
+var estilosBrutal=['Desenrolado','Firme','Ligeiro','Potente','Sagaz'];
+var brutal={id:'teste-brutal',nome:'Brutal: Corte Rápido — ficha de teste',descricao:'Terror slasher: organize Sobreviventes e a personagem da Diretora. Campos inspirados no material de consulta; sem automatizar as regras.',icone:'✦',campos:[
+ {id:'papel',nome:'Papel na mesa',categoria:'Outros',tipo:'select',opcoes:['Sobrevivente','Assassino']},
+ {id:'arquetipo',nome:'Arquétipo',categoria:'Atributos',tipo:'select',opcoes:arquetiposBrutal,mostrarSe:{papel:'Sobrevivente'}},
+ {id:'estilo1',nome:'Estilo principal',categoria:'Atributos',tipo:'select',opcoes:estilosBrutal,mostrarSe:{papel:'Sobrevivente'}},
+ {id:'estilo2',nome:'Segundo Estilo',categoria:'Atributos',tipo:'select',opcoes:estilosBrutal,mostrarSe:{papel:'Sobrevivente'}},
+ {id:'habilidade',nome:'Habilidade / características',categoria:'Outros',tipo:'textarea',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'pilha',nome:'Dados na Pilha Comum (0–6)',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'tensao',nome:'Pontos de Tensão (0–10)',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'apego1',nome:'Item marcante',categoria:'Outros',tipo:'text',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'apego2',nome:'Relação importante',categoria:'Outros',tipo:'text',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'apego3',nome:'Desejo ou segredo',categoria:'Outros',tipo:'text',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'marcadores',nome:'Feridas e condições',categoria:'Recursos',tipo:'textarea',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'fuga',nome:'Pilha de Fuga (durante Encontro)',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Sobrevivente'}},
+ {id:'ameaca1',nome:'Ameaça principal',categoria:'Atributos',tipo:'text',mostrarSe:{papel:'Assassino'}},
+ {id:'ameaca2',nome:'Segunda Ameaça',categoria:'Atributos',tipo:'text',mostrarSe:{papel:'Assassino'}},
+ {id:'brutalidade',nome:'Nível de Brutalidade',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Assassino'}},
+ {id:'horror',nome:'Pontos de Horror',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Assassino'}},
+ {id:'pilhaAssassino',nome:'Pilha de dados',categoria:'Recursos',tipo:'number',mostrarSe:{papel:'Assassino'}},
+ {id:'recursosAssassino',nome:'Intentos e habilidades (anotações)',categoria:'Outros',tipo:'textarea',mostrarSe:{papel:'Assassino'}},
+ {id:'inventarioBrutal',nome:'Equipamento e itens',categoria:'Outros',tipo:'textarea'},
+ {id:'notasBrutal',nome:'Notas da sessão',categoria:'Outros',tipo:'textarea'}
+]};
+var antigoO= catalogo.find(function(s){return s.id===teste.id;});
+if (!antigoO) catalogo.unshift(teste);
+else { antigoO.nome=teste.nome;antigoO.descricao=teste.descricao;antigoO.icone=teste.icone;teste.campos.forEach(function(c){if(!antigoO.campos.some(function(x){return x.id===c.id;}))antigoO.campos.push(c);}); }
+var antigoB=catalogo.find(function(s){return s.id===brutal.id;});
+if (!antigoB) catalogo.push(brutal);
+else { antigoB.nome=brutal.nome;antigoB.descricao=brutal.descricao;antigoB.icone=brutal.icone;brutal.campos.forEach(function(c){if(!antigoB.campos.some(function(x){return x.id===c.id;}))antigoB.campos.push(c);}); }
+salvarCatalogo();
+var exibidoSistema = '';
+var catalogoLivrosGratuitos=[
+ {id:'cairn2',titulo:'Cairn — 2ª edição',autor:'Yochai Gal',idioma:'Inglês (site com opções de tradução)',descricao:'RPG de fantasia de exploração. As regras e arquivos oficiais estão disponíveis gratuitamente no site do projeto.',licenca:'Texto: Creative Commons BY-SA 4.0. Confira a licença para cada recurso/arquivo antes de reutilizar.',url:'https://cairnrpg.com/second-edition/'},
+ {id:'olddragon2',titulo:'Old Dragon 2 — Regras Básicas',autor:'Old Dragon',idioma:'Português',descricao:'Livro básico de fantasia medieval disponibilizado gratuitamente em versão digital pelo site oficial.',licenca:'Gratuito na fonte oficial; confira os termos antes de reutilizar ou redistribuir.',url:'https://olddragon.com.br/livros/lb1'},
+ {id:'ironsworn',titulo:'Ironsworn',autor:'Shawn Tomkin',idioma:'Inglês',descricao:'RPG de fantasia sombria; edição digital gratuita e completa oferecida pelo próprio autor.',licenca:'Gratuito para baixar na página oficial. A página não informa uma licença aberta geral: não redistribuir nem adaptar sem checar os termos.',url:'https://shawn-tomkin.itch.io/ironsworn'},
+ {id:'mausritter-br',titulo:'Mausritter — versão brasileira',autor:'Caramelo Jogos',idioma:'Português (Brasil)',descricao:'Página da editora brasileira, com jogo disponível por preço livre (inclui opção gratuita) e materiais oficiais para baixar.',licenca:'A página oferece download por preço livre; isso não concede automaticamente permissão para redistribuir ou adaptar. Consulte os termos específicos de cada arquivo.',url:'https://caramelojogos.itch.io/mausritter'},
+ {id:'all-in-rpg',titulo:'All in RPG',autor:'Herbherth',idioma:'Português (Brasil)',descricao:'RPG narrativo criado pelo autor; a página disponibiliza gratuitamente o livro, regras rápidas e ficha para download.',licenca:'Página do criador indica download gratuito; licença aberta geral do texto não confirmada. Não redistribuir nem adaptar sem verificar termos.',url:'https://herbherth.itch.io/all-in-rpg-pt-br'},
+ {id:'d20age',titulo:'d20age RPG — Livro Base',autor:'Quiral / Caramelo Jogos',idioma:'Português (Brasil)',descricao:'Livro base disponível na página do autor/editora por preço livre (inclui opção gratuita).',licenca:'Preço livre na página oficial; isso não implica licença aberta. Verifique os termos e não redistribua os arquivos.',url:'https://caramelojogos.itch.io/d20age-rpg'},
+ {id:'cairn-ptbr',titulo:'Cairn 1e — versão brasileira',autor:'Rafa Arruda',idioma:'Português (Brasil)',descricao:'Tradução/adaptação brasileira disponibilizada gratuitamente pelo tradutor; a fonte também identifica licença CC BY 4.0 para os assets.',licenca:'A página do tradutor lista CC BY 4.0 para assets; para texto e demais materiais, consulte os termos do projeto Cairn antes de reutilizar. Link apenas, sem cópia de arquivos.',url:'https://rafaarruda.itch.io/cairn-pt-br'}
+];
+function lerLivrosSalvos(){try{var d=JSON.parse(localStorage.getItem('rpgHubBibliotecaLivros')||'[]');return Array.isArray(d)?d:[];}catch(_){return[];}}
+function gravarLivrosSalvos(d){localStorage.setItem('rpgHubBibliotecaLivros',JSON.stringify(d));}
+function montarBibliotecaLivros(){
+ var vitrine=document.getElementById('livrosGratuitos'), meus=document.getElementById('minhaBibliotecaLivros');if(!vitrine||!meus)return;
+ vitrine.replaceChildren();meus.replaceChildren();var salvos=lerLivrosSalvos();
+ catalogoLivrosGratuitos.forEach(function(livro){
+  var card=document.createElement('article');card.className='system-card';card.style.setProperty('--accent',livro.id==='cairn2'?'#79c6a3':'#e4ba72');
+  var tipo=document.createElement('p');tipo.className='system-type';var rotulos={cairn2:'Fantasia • licença aberta',olddragon2:'Fantasia • grátis oficial',ironsworn:'Fantasia sombria • grátis oficial', 'mausritter-br':'Aventura • fonte da editora','all-in-rpg':'Narrativo • fonte do autor',d20age:'Fantasia • preço livre','cairn-ptbr':'Aventura • tradução gratuita'};tipo.textContent=rotulos[livro.id]||'RPG • fonte do autor';card.appendChild(tipo);
+  var h=document.createElement('h3');h.textContent=livro.titulo;card.appendChild(h);
+  var autoria=document.createElement('p');autoria.className='book-author';autoria.textContent='Por '+livro.autor+' · '+livro.idioma;card.appendChild(autoria);
+  var desc=document.createElement('p');desc.textContent=livro.descricao;card.appendChild(desc);
+  var lic=document.createElement('p');lic.className='book-license';lic.textContent=livro.licenca;card.appendChild(lic);
+  var actions=document.createElement('div');actions.className='book-actions';
+  var add=document.createElement('button');add.type='button';add.className='cinza';add.textContent=salvos.some(function(x){return x.id===livro.id;})?'Já está na biblioteca':'Adicionar à biblioteca';add.disabled=salvos.some(function(x){return x.id===livro.id;});add.onclick=function(){var list=lerLivrosSalvos();if(!list.some(function(x){return x.id===livro.id;})){list.push(livro);gravarLivrosSalvos(list);montarBibliotecaLivros();document.getElementById('avisoBiblioteca').textContent=livro.titulo+' adicionado à biblioteca deste navegador.';}};actions.appendChild(add);
+  var a=document.createElement('a');a.href=livro.url;a.target='_blank';a.rel='noopener noreferrer';a.className='official-link';a.textContent='Fonte oficial ↗';actions.appendChild(a);card.appendChild(actions);vitrine.appendChild(card);
+ });
+ if(!salvos.length){var empty=document.createElement('p');empty.className='library-empty';empty.textContent='Nenhum livro adicionado ainda. Explore a Loja para guardar referências neste navegador.';meus.appendChild(empty);return;}
+ salvos.forEach(function(book){var row=document.createElement('div');row.className='saved-book';var info=document.createElement('div');var title=document.createElement('b');title.textContent=book.titulo;var meta=document.createElement('p');meta.className='pequeno';meta.textContent=book.autor+' · '+book.licenca;info.appendChild(title);info.appendChild(meta);var a=document.createElement('a');var url=linkSeguro(book.url);if(url){a.href=url;a.target='_blank';a.rel='noopener noreferrer';}a.className='official-link';a.textContent=url?'Abrir fonte':'Link inválido';var del=document.createElement('button');del.type='button';del.className='remove-book';del.textContent='Remover';del.onclick=function(){gravarLivrosSalvos(lerLivrosSalvos().filter(function(x){return x.id!==book.id;}));montarBibliotecaLivros();};row.appendChild(info);row.appendChild(a);row.appendChild(del);meus.appendChild(row);});
+}
+function mostrarCatalogoCards(){
+ var area=document.getElementById('cartoesSistemas');if(!area)return;area.replaceChildren();
+ catalogo.forEach(function(s){
+  var info=s.id==='teste-omec'?{tipo:'Sobrevivência • Zumbis',cor:'#7cc39c',tags:['Atributos','PR','Recursos','Inventário']}:
+   s.id==='teste-brutal'?{tipo:'Terror • Slasher',cor:'#df7774',tags:['Sobreviventes','Arquétipos','Pilha de dados','Assassino']}:
+   {tipo:'Sistema personalizado',cor:'#dfba79',tags:[s.campos.length+' campo(s)','Local neste aparelho']};
+  var card=document.createElement('article');card.className='system-card';card.style.setProperty('--accent',info.cor);
+  var label=document.createElement('p');label.className='system-type';label.textContent=info.tipo;card.appendChild(label);
+  var h=document.createElement('h3');h.textContent=s.nome;card.appendChild(h);
+  var desc=document.createElement('p');desc.textContent=s.descricao||('Sistema próprio com '+s.campos.length+' campos. Personalize na área de configuração.');card.appendChild(desc);
+  var chips=document.createElement('div');chips.className='chips';info.tags.forEach(function(t){var c=document.createElement('span');c.className='chip';c.textContent=t;chips.appendChild(c);});card.appendChild(chips);
+  if(s.id==='teste-omec'||s.id==='teste-brutal'){var fine=document.createElement('p');fine.className='pequeno';fine.textContent='Modelo de organização pessoal; não contém o livro nem substitui as regras oficiais.';card.appendChild(fine);}
+  var btn=document.createElement('button');btn.type='button';btn.textContent='Usar esta ficha';btn.onclick=function(){escolherSistemaCatalogo(s.id);};card.appendChild(btn);area.appendChild(card);
+ });
+ var custom=document.createElement('article');custom.className='system-card';custom.style.setProperty('--accent','#87a6e1');
+ var tag=document.createElement('p');tag.className='system-type';tag.textContent='Crie do seu jeito';custom.appendChild(tag);
+ var title=document.createElement('h3');title.textContent='Outro sistema';custom.appendChild(title);
+ var desc=document.createElement('p');desc.textContent='Defina atributos, perícias, recursos e campos próprios no construtor local.';custom.appendChild(desc);
+ var btn=document.createElement('button');btn.type='button';btn.className='cinza';btn.textContent='Configurar sistema';btn.onclick=function(){document.getElementById('configurarSistemas').open=true;document.getElementById('configurarSistemas').scrollIntoView({behavior:'smooth'});};custom.appendChild(btn);area.appendChild(custom);
+}
+function escolherSistemaCatalogo(id){var sel=document.getElementById('sistemaSelecionado');sel.value=id;sel.dispatchEvent(new Event('change'));abrirArea('personagens');document.getElementById('areaFicha').scrollIntoView({behavior:'smooth'});}
+function salvarCatalogo() { localStorage.setItem('rpgHubSistemasTeste', JSON.stringify(catalogo)); }
+function sistema(id) { return catalogo.find(function(s){ return s.id === id; }); }
+function mostrarSeletores(sid) {
+  var sel = document.getElementById('sistemaSelecionado'), edit = document.getElementById('editarSistema');
+  var editId = edit.value;
+  sel.replaceChildren(); edit.replaceChildren();
+  var op = document.createElement('option'); op.value = ''; op.textContent = 'Ficha simples (existente)'; sel.appendChild(op);
+  catalogo.forEach(function(s) {
+    var a=document.createElement('option'); a.value=s.id; a.textContent=s.nome; sel.appendChild(a);
+    var b=document.createElement('option'); b.value=s.id; b.textContent=s.nome; edit.appendChild(b);
+  });
+  sel.value = sid || ''; if (editId && sistema(editId)) edit.value = editId;
+  mostrarDefinicao();
+}
+function campoPodeRolar(c){return c&&c.tipo==='number'&&(c.categoria==='Atributos'||c.categoria==='Perícias');}
+function mostrarConfiguracaoRolagens(s,area){
+  var elegiveis=(s.campos||[]).filter(campoPodeRolar);if(!elegiveis.length)return;
+  var box=document.createElement('section');box.className='config-rolagem';
+  var h=document.createElement('h4');h.textContent='Rolagens por campo';box.appendChild(h);
+  var intro=document.createElement('p');intro.className='pequeno';intro.textContent='Ative somente onde fizer sentido para este sistema. Defina os dados manualmente: nada é presumido. O valor do campo só entra na soma se você marcar a opção.';box.appendChild(intro);
+  elegiveis.forEach(function(c){var cfg=c.rolagem&&typeof c.rolagem==='object'?c.rolagem:{},row=document.createElement('div');row.className='roll-config-row';
+    var toggleLabel=document.createElement('label');toggleLabel.className='roll-enable';var toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=!!cfg.ativa;toggleLabel.appendChild(toggle);toggleLabel.appendChild(document.createTextNode('Ativar em '+c.nome));row.appendChild(toggleLabel);
+    function control(text,value,min,max){var label=document.createElement('label');label.textContent=text;var input=document.createElement('input');input.type='number';input.value=value==null?'':String(value);input.min=String(min);input.max=String(max);input.step='1';input.disabled=!toggle.checked;label.appendChild(input);row.appendChild(label);return input;}
+    var count=control('Dados',cfg.quantidade,1,100),sides=control('Lados',cfg.lados,2,1000000),modifier=control('Modificador fixo',cfg.modificador==null?0:cfg.modificador,-1000000,1000000);
+    var addLabel=document.createElement('label');addLabel.className='roll-current';var add=document.createElement('input');add.type='checkbox';add.checked=!!cfg.somarValor;add.disabled=!toggle.checked;addLabel.appendChild(add);addLabel.appendChild(document.createTextNode('Somar o valor atual deste campo'));row.appendChild(addLabel);
+    var save=document.createElement('button');save.type='button';save.className='cinza';save.textContent='Salvar configuração';row.appendChild(save);var state=document.createElement('p');state.className='roll-config-state';state.setAttribute('aria-live','polite');row.appendChild(state);
+    toggle.addEventListener('change',function(){[count,sides,modifier,add].forEach(function(x){x.disabled=!toggle.checked;});});
+    save.addEventListener('click',function(){var current=exibidoSistema===s.id?lerTela():null;
+      if(!toggle.checked){delete c.rolagem;salvarCatalogo();state.textContent='Rolagem desativada para este campo.';}
+      else{var n=Number(count.value),d=Number(sides.value),m=modifier.value===''?0:Number(modifier.value);if(!Number.isInteger(n)||n<1||n>100||!Number.isInteger(d)||d<2||d>1000000||!Number.isInteger(m)){state.textContent='Confira: dados 1–100, lados 2–1.000.000 e modificador inteiro.';return;}c.rolagem={ativa:true,quantidade:n,lados:d,modificador:m,somarValor:add.checked};salvarCatalogo();state.textContent='Configuração salva neste navegador.';}
+      if(current){fichas[atual]=current;gravar();renderSistema(current);}
+    });box.appendChild(row);
+  });area.appendChild(box);
+}
+function mostrarDefinicao() {
+  var s=sistema(document.getElementById('editarSistema').value), area=document.getElementById('definicaoSistema'); area.replaceChildren();
+  if (!s) return;
+  var p=document.createElement('p'); p.textContent=s.campos.map(function(c){return c.categoria+': '+c.nome;}).join(' • '); area.appendChild(p);
+  document.getElementById('nomeCampoSistema').disabled=(s.id==='teste-omec'||s.id==='teste-brutal');
+  if(s.id!=='teste-omec'&&s.id!=='teste-brutal')mostrarConfiguracaoRolagens(s,area);
+  var aviso=document.createElement('p');aviso.className='pequeno';aviso.textContent='Anote suas regras da casa ou lembretes autorais. Isso não altera nem substitui o livro original. Salva neste navegador.';area.appendChild(aviso);
+  var rotulo=document.createElement('label');rotulo.textContent='Regras da casa / notas';var notas=document.createElement('textarea');notas.id='regrasCasaSistema';notas.maxLength=10000;notas.placeholder='Ex.: nesta mesa, a regra X funciona assim...';notas.value=typeof s.regrasCasa==='string'?s.regrasCasa:'';rotulo.appendChild(notas);area.appendChild(rotulo);
+  var estado=document.createElement('p');estado.id='estadoRegrasCasa';estado.className='pequeno';estado.setAttribute('aria-live','polite');area.appendChild(estado);
+  notas.addEventListener('input',function(){var anterior=s.regrasCasa;s.regrasCasa=notas.value.slice(0,10000);try{salvarCatalogo();estado.textContent='Notas salvas neste navegador.';}catch(e){s.regrasCasa=anterior;estado.textContent='Não foi possível salvar. Copie suas notas e confira o espaço do navegador.';}});
+  document.getElementById('msgSistemas').textContent=(s.id==='teste-omec'||s.id==='teste-brutal')?'Modelo de teste. As notas abaixo são suas anotações e não mudam o livro nem as regras automáticas.':'';
+}
+function criarSistema() {
+  var input=document.getElementById('nomeSistemaNovo'), nome=input.value.trim();
+  if (!nome) { document.getElementById('msgSistemas').textContent='Digite o nome do sistema.'; return; }
+  if (catalogo.some(function(s){return s.nome.toLowerCase()===nome.toLowerCase();})) {document.getElementById('msgSistemas').textContent='Já existe um sistema com esse nome.';return;}
+  var item={id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nome:nome,campos:[]};
+  catalogo.push(item); salvarCatalogo(); mostrarCatalogoCards(); input.value=''; mostrarSeletores(exibidoSistema);
+  document.getElementById('editarSistema').value=item.id; mostrarDefinicao();
+  document.getElementById('msgSistemas').textContent='Sistema criado neste aparelho. Agora adicione os campos.';
+}
+function adicionarCampoSistema() {
+  var s=sistema(document.getElementById('editarSistema').value), nome=document.getElementById('nomeCampoSistema').value.trim();
+  if (!s || s.id==='teste-omec' || s.id==='teste-brutal') {document.getElementById('msgSistemas').textContent='Crie ou escolha um sistema próprio para editar.'; return;}
+  if (!nome || s.campos.some(function(c){return c.nome.toLowerCase()===nome.toLowerCase();})) {document.getElementById('msgSistemas').textContent='Digite um nome diferente dos campos existentes.';return;}
+  if (s.campos.length>=50) {document.getElementById('msgSistemas').textContent='Limite de 50 campos neste teste.';return;}
+  // Capture before rebuilding so already entered character values are not lost.
+  fichas[atual]=lerTela();
+  s.campos.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),nome:nome,categoria:document.getElementById('categoriaSistema').value,tipo:document.getElementById('tipoSistema').value});
+  salvarCatalogo(); document.getElementById('nomeCampoSistema').value=''; mostrarDefinicao();
+  if(exibidoSistema===s.id) renderSistema(fichas[atual]);
+  document.getElementById('msgSistemas').textContent='Campo adicionado. Salve a ficha para guardar seus valores.';
+}
+function renderSistema(f) {
+  var sid=f.sistemaTeste || '', s=sistema(sid), area=document.getElementById('fichaSistema');
+  exibidoSistema=sid; area.replaceChildren(); document.getElementById('fichaOriginal').style.display=sid?'none':''; area.style.display=sid?'':'none';
+  if(!sid) return;
+  if(!s){ area.textContent='Sistema não encontrado neste navegador. Os dados guardados na ficha foram preservados.';return; }
+  var dados={}; try{dados=JSON.parse(f.valoresSistemas || '{}');}catch(_){}
+  var valores=dados[sid] || {};
+  area.className='ficha-sistema';
+  var h=document.createElement('h3'); h.textContent=s.nome; area.appendChild(h);
+  var descricao=document.createElement('p');descricao.className='sistema-descricao';descricao.textContent=s.descricao||'Ficha configurável localmente.';area.appendChild(descricao);
+  var aviso=document.createElement('p');aviso.className='sistema-aviso';aviso.textContent=sid==='teste-omec'?'Ficha de teste, guardada só neste aparelho. PR zerado não significa morte automática; as regras de dano ainda não são automatizadas.':sid==='teste-brutal'?'Ficha de teste local, guardada só neste aparelho. Campos de organização, sem rolagens ou regras automáticas do livro.':'Ficha local, guardada só neste aparelho. Campos personalizados; rolagens aparecem somente onde você configurar. Nenhuma regra é inferida automaticamente.';area.appendChild(aviso);
+  if(typeof s.regrasCasa==='string' && s.regrasCasa.trim()){var casa=document.createElement('details');casa.className='ajuda';var sum=document.createElement('summary');sum.textContent='Regras da casa / notas';var texto=document.createElement('p');texto.style.whiteSpace='pre-wrap';texto.textContent=s.regrasCasa;casa.appendChild(sum);casa.appendChild(texto);area.appendChild(casa);}
+  ['Atributos','Perícias','Recursos','Outros'].forEach(function(cat){
+    var grupo=s.campos.filter(function(c){return c.categoria===cat && (!c.mostrarSe || Object.keys(c.mostrarSe).every(function(k){return valores[k]===c.mostrarSe[k];}));}); if(!grupo.length)return;
+    var section=document.createElement('section');section.className='grupo-campos';var titulo=document.createElement('h3');titulo.textContent=cat;section.appendChild(titulo);
+    var grid=document.createElement('div');grid.className='campos-grid';
+    grupo.forEach(function(c){
+      var l=document.createElement('label');l.textContent=c.nome;var e;
+      if(c.tipo==='select'){
+        e=document.createElement('select');var empty=document.createElement('option');empty.value='';empty.textContent='Escolha uma opção';e.appendChild(empty);
+        (c.opcoes||[]).forEach(function(v){var op=document.createElement('option');op.value=v;op.textContent=v;e.appendChild(op);});
+      }else{e=document.createElement(c.tipo==='textarea'?'textarea':'input');if(c.tipo!=='textarea')e.type=c.tipo;}
+      e.dataset.campoSistema=c.id;e.value=valores[c.id]==null?'':valores[c.id];e.maxLength=1800;l.appendChild(e);var cell=document.createElement('div');cell.className='campo-interativo';cell.appendChild(l);
+      if(campoPodeRolar(c)&&c.rolagem&&c.rolagem.ativa){
+        var roll=document.createElement('button');roll.type='button';roll.className='cinza';roll.textContent='Rolar '+c.nome;var result=document.createElement('p');result.className='roll-result';result.setAttribute('aria-live','polite');
+        roll.onclick=function(){var rule=c.rolagem||{},n=Number(rule.quantidade),d=Number(rule.lados),m=Number(rule.modificador||0);if(!Number.isInteger(n)||n<1||n>100||!Number.isInteger(d)||d<2||d>1000000||!Number.isInteger(m)){result.textContent='Configuração inválida. Revise este campo na área Sistemas.';return;}var value=0;if(rule.somarValor){if(e.value===''){result.textContent='Preencha o valor do campo antes de rolar.';return;}value=Number(e.value);if(!Number.isFinite(value)){result.textContent='O valor do campo precisa ser numérico.';return;}}var dice=[];for(var i=0;i<n;i++)dice.push(Math.floor(Math.random()*d)+1);var sum=dice.reduce(function(a,x){return a+x;},0),total=sum+m+value,parts=[n+'d'+d+' ['+dice.join(', ')+']'];if(m)parts.push('modificador '+(m>0?'+ ':'− ')+Math.abs(m));if(rule.somarValor)parts.push('valor do campo '+(value>0?'+ ':'− ')+Math.abs(value));result.textContent=parts.join(' · ')+' = '+total;};
+        cell.appendChild(roll);cell.appendChild(result);
+      }
+      grid.appendChild(cell);
+      if(c.id==='papel')e.onchange=function(){
+        var atualizada=lerTela();fichas[atual]=atualizada;gravar();renderSistema(atualizada);
+      };
+    });
+    section.appendChild(grid);area.appendChild(section);
+  });
+}
+function lerSistema(f) {
+  f.sistemaTeste=exibidoSistema;
+  var dados={}; try{dados=JSON.parse(f.valoresSistemas || '{}');}catch(_){}
+  if(exibidoSistema && sistema(exibidoSistema)) {
+    var vals=dados[exibidoSistema] || {};
+    document.querySelectorAll('[data-campo-sistema]').forEach(function(e){ vals[e.dataset.campoSistema]=e.value; });
+    dados[exibidoSistema]=vals;
+  }
+  f.valoresSistemas=JSON.stringify(dados); return f;
+}
+document.getElementById('editarSistema').onchange=mostrarDefinicao;
+document.getElementById('sistemaSelecionado').onchange=function(){
+  var id=this.value; fichas[atual]=lerTela(); fichas[atual].sistemaTeste=id; gravar(); renderSistema(fichas[atual]);
+};
+// Filtros locais: preservar categorias antigas sem modificar os dados guardados.
+var filtroBiblioteca='Todos';
+var categoriasBiblioteca=['Todos','Livro de regras','Token de NPC','Ficha de personagem','Mobílias','Locomoções / decorações','Boss','Mapa','Outros'];
+function categoriaNoFiltro(item){var c=item.categoria||'Outro';if(filtroBiblioteca==='Todos')return true;if(filtroBiblioteca==='Token de NPC')return c==='Token de NPC'||c==='Token'||c==='NPC';if(filtroBiblioteca==='Outros')return categoriasBiblioteca.indexOf(c)===-1 && c!=='Token' && c!=='NPC';return c===filtroBiblioteca;}
+document.getElementById('buscarArquivo').addEventListener('input',listarArquivos);
+function fecharMenusArquivo(exceto){document.querySelectorAll('.file-actions').forEach(function(m){if(m!==exceto){m.hidden=true;var b=m.parentElement.querySelector('[aria-expanded]');if(b)b.setAttribute('aria-expanded','false');}});}
+function mudarCategoriaArquivo(item,categoria){var msg=document.getElementById('msgArquivos');if(!categoria||categoria===item.categoria){msg.textContent='Escolha uma categoria diferente da atual.';return;}
+ abrirBiblioteca().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('arquivos','readwrite');tx.objectStore('arquivos').put(Object.assign({},item,{categoria:categoria}));tx.oncomplete=function(){db.close();resolve();};tx.onerror=tx.onabort=function(){var e=tx.error;db.close();reject(e);};});}).then(function(){msg.textContent='Arquivo movido para “'+categoria+'”.';listarArquivos();}).catch(function(){msg.textContent='Não foi possível mover o arquivo.';});
+}
+function excluirArquivoBiblioteca(item){if(!confirm('Excluir “'+item.nome+'” deste aparelho? Esta ação não pode ser desfeita.'))return;
+ abrirBiblioteca().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction('arquivos','readwrite');tx.objectStore('arquivos').delete(item.id);tx.oncomplete=function(){db.close();resolve();};tx.onerror=tx.onabort=function(){var e=tx.error;db.close();reject(e);};});}).then(function(){document.getElementById('msgArquivos').textContent='Arquivo excluído deste aparelho.';listarArquivos();}).catch(function(){document.getElementById('msgArquivos').textContent='Não foi possível excluir o arquivo.';});
+}
+function montarFiltrosBiblioteca(){var area=document.getElementById('filtrosBiblioteca');area.replaceChildren();categoriasBiblioteca.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c==='Livro de regras'?'Livros':c;b.setAttribute('aria-pressed',String(c===filtroBiblioteca));b.onclick=function(){filtroBiblioteca=c;montarFiltrosBiblioteca();document.getElementById('secaoLivrosSalvos').hidden=c!=='Todos'&&c!=='Livro de regras';if(c!=='Todos'&&c!=='Outros')document.getElementById('categoriaArquivo').value=c;else if(c==='Outros')document.getElementById('categoriaArquivo').value='Outro';listarArquivos();};area.appendChild(b);});}
+montarFiltrosBiblioteca();
+// Files are stored as Blobs in the browser only; never in GitHub or Firebase.
+function abrirBiblioteca() {
+  return new Promise(function(resolve,reject){
+    var req=indexedDB.open('rpgHubArquivosTeste',1);
+    req.onupgradeneeded=function(){req.result.createObjectStore('arquivos',{keyPath:'id'});};
+    req.onsuccess=function(){resolve(req.result);}; req.onerror=function(){reject(req.error);};
+  });
+}
+function adicionarArquivos() {
+  var input=document.getElementById('selecionarArquivos'), arqs=Array.from(input.files), msg=document.getElementById('msgArquivos');
+  if(!arqs.length){msg.textContent='Escolha pelo menos um arquivo.';return;}
+  if(arqs.some(function(f){return f.size>25*1024*1024;})){msg.textContent='Neste teste, cada arquivo pode ter até 25 MB.';return;}
+  var categoria=document.getElementById('categoriaArquivo').value;
+  abrirBiblioteca().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction('arquivos','readwrite'), store=tx.objectStore('arquivos');
+      arqs.forEach(function(f){store.add({id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),nome:f.name,categoria:categoria,arquivo:f});});
+      tx.oncomplete=function(){db.close();resolve();}; tx.onabort=tx.onerror=function(){db.close();reject(tx.error);};
+    });
+  }).then(function(){input.value='';msg.textContent=arqs.length+' arquivo(s) guardado(s) neste navegador.';listarArquivos();}).catch(function(){msg.textContent='Não foi possível salvar. Pode faltar espaço ou o navegador pode bloquear armazenamento.';});
+}
+var pedidoListagem=0;
+function listarArquivos() {
+  var pedido=++pedidoListagem;
+  abrirBiblioteca().then(function(db){
+    var tx=db.transaction('arquivos','readonly'), req=tx.objectStore('arquivos').getAll();
+    req.onsuccess=function(){
+      if(pedido!==pedidoListagem){db.close();return;}
+      var area=document.getElementById('listaArquivos'); area.replaceChildren();
+      var termo=(document.getElementById('buscarArquivo').value||'').trim().toLocaleLowerCase('pt-BR');
+      var encontrados=req.result.filter(function(item){return categoriaNoFiltro(item)&&(!termo||String(item.nome||'').toLocaleLowerCase('pt-BR').includes(termo));});
+      if(!encontrados.length){var vazio=document.createElement('p');vazio.className='search-empty';vazio.textContent=termo?'Nenhum arquivo com esse nome nesta categoria. Tente “Todos” ou limpe a busca.':'Nenhum arquivo nesta categoria.';area.appendChild(vazio);}
+      encontrados.forEach(function(item){
+        var linha=document.createElement('div');linha.className='file-row';linha.tabIndex=0;linha.setAttribute('aria-label',item.nome+'. Clique com botão direito ou use Ações para mover ou excluir.');
+        var label=document.createElement('span');label.textContent=(item.categoria||'Outro')+' — '+item.nome+' ('+(item.arquivo.size/1048576).toFixed(2)+' MB)';linha.appendChild(label);
+        var abrir=document.createElement('button'); abrir.type='button'; abrir.className='cinza'; abrir.textContent='Baixar arquivo';
+        abrir.onclick=function(){var url=URL.createObjectURL(item.arquivo), a=document.createElement('a');a.href=url;a.download=item.nome;a.click();setTimeout(function(){URL.revokeObjectURL(url);},30000);}; linha.appendChild(abrir);
+        var acoesBtn=document.createElement('button');acoesBtn.type='button';acoesBtn.className='cinza';acoesBtn.textContent='⋯ Ações';acoesBtn.setAttribute('aria-expanded','false');linha.appendChild(acoesBtn);
+        var menu=document.createElement('div');menu.className='file-actions';menu.hidden=true;menu.setAttribute('role','group');menu.setAttribute('aria-label','Ações para '+item.nome);
+        var labelMove=document.createElement('label');labelMove.textContent='Mover para categoria';var select=document.createElement('select');
+        ['Livro de regras','Token de NPC','Ficha de personagem','Mobílias','Locomoções / decorações','Boss','Mapa','Token','NPC','Outro'].forEach(function(c){var op=document.createElement('option');op.value=c;op.textContent=c;if(c===(item.categoria||'Outro'))op.selected=true;select.appendChild(op);});labelMove.appendChild(select);menu.appendChild(labelMove);
+        var botoes=document.createElement('div');botoes.className='file-action-buttons';var mover=document.createElement('button');mover.type='button';mover.className='move-file';mover.textContent='Mover arquivo';mover.onclick=function(){mudarCategoriaArquivo(item,select.value);};botoes.appendChild(mover);
+        var apagar=document.createElement('button');apagar.type='button';apagar.className='delete-file';apagar.textContent='Excluir arquivo';apagar.onclick=function(){excluirArquivoBiblioteca(item);};botoes.appendChild(apagar);menu.appendChild(botoes);linha.appendChild(menu);
+        function alternarMenu(){var abrirMenu=menu.hidden;fecharMenusArquivo(menu);menu.hidden=!abrirMenu;acoesBtn.setAttribute('aria-expanded',String(abrirMenu));}
+        acoesBtn.onclick=function(e){e.stopPropagation();alternarMenu();};linha.addEventListener('contextmenu',function(e){e.preventDefault();fecharMenusArquivo(menu);if(menu.hidden){menu.hidden=false;acoesBtn.setAttribute('aria-expanded','true');}});
+        linha.addEventListener('keydown',function(e){if((e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10'))){e.preventDefault();alternarMenu();}});
+        area.appendChild(linha);
+      }); db.close();
+    }; req.onerror=function(){db.close();};
+  }).catch(function(){document.getElementById('msgArquivos').textContent='Biblioteca indisponível neste navegador.';});
+}
+
+function lerExtrasDaFicha(valor) {
+  var lista;
+  try { lista = typeof valor === "string" ? JSON.parse(valor || "[]") : valor; }
+  catch (e) { lista = []; }
+  if (!Array.isArray(lista)) return [];
+  return lista.slice(0, 10).map(function (campo) {
+    return {
+      nome: String(campo && campo.nome || "Campo").slice(0, 30),
+      tipo: campo && campo.tipo === "number" ? "number" : "text",
+      valor: String(campo && campo.valor != null ? campo.valor : "").slice(0, 100)
+    };
+  });
+}
+
+window.lerExtrasDaFicha = lerExtrasDaFicha;
+
+function lerExtrasDaTela() {
+  return Array.prototype.slice.call(document.querySelectorAll(".campo-extra")).map(function (linha) {
+    var campo = linha.querySelector("input[data-valor]");
+    return {
+      nome: linha.getAttribute("data-nome") || "Campo",
+      tipo: linha.getAttribute("data-tipo") === "number" ? "number" : "text",
+      valor: String(campo ? campo.value : "").slice(0, 100)
+    };
+  });
+}
+
+function mostrarExtras(lista) {
+  var area = document.getElementById("camposExtras");
+  area.innerHTML = "";
+  lista.forEach(function (campo, indice) {
+    var linha = document.createElement("div");
+    linha.className = "campo-extra";
+    linha.setAttribute("data-nome", campo.nome);
+    linha.setAttribute("data-tipo", campo.tipo);
+    var grupo = document.createElement("div");
+    grupo.className = "linha";
+    var label = document.createElement("label");
+    label.style.flex = "1";
+    label.textContent = campo.nome;
+    var entrada = document.createElement("input");
+    entrada.type = campo.tipo;
+    entrada.setAttribute("data-valor", "");
+    entrada.value = campo.valor;
+    if (campo.tipo === "text") entrada.maxLength = 100;
+    label.appendChild(entrada);
+    var botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "cinza";
+    botao.style.width = "auto";
+    botao.textContent = "Excluir";
+    botao.onclick = function () { removerCampo(indice); };
+    grupo.appendChild(label);
+    grupo.appendChild(botao);
+    linha.appendChild(grupo);
+    area.appendChild(linha);
+  });
+}
+
+function adicionarCampo() {
+  var entradaNome = document.getElementById("novoCampoNome");
+  var nome = entradaNome.value.trim().slice(0, 30);
+  var tipo = document.getElementById("novoCampoTipo").value === "number" ? "number" : "text";
+  var aviso = document.getElementById("avisoCampos");
+  var extras = lerExtrasDaTela();
+  if (!nome) { aviso.textContent = "Escreva um nome para o campo."; return; }
+  if (extras.length >= 10) { aviso.textContent = "Esta ficha já tem o limite de 10 campos extras."; return; }
+  if (extras.some(function (campo) { return campo.nome.toLowerCase() === nome.toLowerCase(); })) {
+    aviso.textContent = "Já existe um campo com esse nome nesta ficha.";
+    return;
+  }
+  extras.push({ nome: nome, tipo: tipo, valor: "" });
+  var ficha = lerTela();
+  ficha.extras = JSON.stringify(extras);
+  fichas[atual] = ficha;
+  gravar();
+  entradaNome.value = "";
+  aviso.textContent = "Campo adicionado. Salve a ficha para enviar para a mesa.";
+  mostrarExtras(extras);
+}
+
+function removerCampo(indice) {
+  var extras = lerExtrasDaTela();
+  if (!extras[indice]) return;
+  if (!confirm("Excluir o campo ‘" + extras[indice].nome + "’ e o valor dele desta ficha?")) return;
+  extras.splice(indice, 1);
+  var ficha = lerTela();
+  ficha.extras = JSON.stringify(extras);
+  fichas[atual] = ficha;
+  gravar();
+  mostrarExtras(extras);
+  document.getElementById("avisoCampos").textContent = "Campo removido. Salve a ficha para enviar para a mesa.";
+}
+
+function gravar() {
+  localStorage.setItem("fichas", JSON.stringify(fichas));
+  localStorage.setItem("atual", atual);
+}
+
+function pad(id) {
+  // Mantido vazio de propósito: campos numéricos não começam com 0.
+}
+
+function checaMorte() {
+  var vida = document.getElementById("vida").value;
+  var morto = vida !== "" && Number(vida) <= 0;
+  document.getElementById("morto").style.display = morto ? "block" : "none";
+}
+
+function lerTela() {
+  var f = Object.assign({}, fichas[atual] || {});
+  campos.forEach(function (id) { f[id] = document.getElementById(id).value; });
+  f.extras = JSON.stringify(lerExtrasDaTela());
+  return lerSistema(f);
+}
+
+function montaLista() {
+  var sel = document.getElementById("lista");
+  sel.innerHTML = "";
+  Object.keys(fichas).forEach(function (id) {
+    var op = document.createElement("option");
+    op.value = id;
+    op.textContent = fichas[id].nome || "Sem nome";
+    if (id === atual) op.selected = true;
+    sel.appendChild(op);
+  });
+}
+
+function mostra() {
+  var f = fichas[atual] || {};
+  campos.forEach(function (id) {
+    var valor = f[id];
+    // Zeros antigos eram preenchidos automaticamente; mostram vazio agora.
+    if (numeros.indexOf(id) !== -1 && (valor === "0" || valor === 0)) valor = "";
+    document.getElementById(id).value = valor == null ? "" : valor;
+  });
+  mostrarExtras(lerExtrasDaFicha(f.extras));
+  document.getElementById("avisoCampos").textContent = "";
+  mostrarSeletores(f.sistemaTeste || "");
+  renderSistema(f);
+  checaMorte();
+}
+
+function novo() {
+  confirmando=false; document.getElementById('btnExcluir').textContent='Apagar ficha';
+  fichas[atual] = lerTela();
+  atual = "p" + Date.now();
+  fichas[atual] = {};
+  gravar();
+  montaLista();
+  mostra();
+}
+
+function excluir() {
+  var btn = document.getElementById("btnExcluir");
+  if (!confirmando) {
+    confirmando = true;
+    btn.textContent = "Confirmar apagar";
+    setTimeout(function () { confirmando = false; btn.textContent = "Apagar ficha"; }, 5000);
+    return;
+  }
+  confirmando = false;
+  btn.textContent = "Apagar ficha";
+  var estado=document.getElementById('estadoExclusao');
+  if (window.apagarDaMesa) window.apagarDaMesa(atual).then(function(msg){estado.textContent=msg;});
+  else estado.textContent='Ficha apagada deste navegador. Não foi possível verificar a mesa.';
+  delete fichas[atual];
+  var ids = Object.keys(fichas);
+  if (ids.length === 0) { atual = "p" + Date.now(); fichas[atual] = {}; }
+  else { atual = ids[0]; }
+  gravar();
+  montaLista();
+  mostra();
+}
+
+document.getElementById("lista").onchange = function () {
+  confirmando=false; document.getElementById('btnExcluir').textContent='Apagar ficha';
+  fichas[atual] = lerTela();
+  atual = this.value;
+  gravar();
+  montaLista();
+  mostra();
+};
+
+document.getElementById("vida").oninput = checaMorte;
+
+document.getElementById("mesa").value = localStorage.getItem("mesa") || "";
+function atualizarAvisoCodigo(){var v=document.getElementById('mesa').value.trim(), c=v.toLowerCase().replace(/[^a-z0-9]/g,'');document.getElementById('avisoCodigo').textContent=!v?'Gere um código longo para uma mesa nova.':c.length<16?'Código curto: mais fácil de adivinhar. Prefira gerar um para uma mesa nova.':'Código com 16 ou mais caracteres. Só isso não limita a leitura a convidados.';}
+document.getElementById("mesa").oninput = function () {
+  localStorage.setItem("mesa", this.value);
+  atualizarAvisoCodigo();
+  if(window.pararVisualizacaoMesa) window.pararVisualizacaoMesa();
+};
+document.getElementById('gerarCodigoMesa').onclick=function(){
+ var input=document.getElementById('mesa');
+ if(input.value && !confirm('Gerar um novo código? A mesa antiga não será movida nem apagada. Anote o código atual se precisar voltar.'))return;
+ if(!window.crypto || !window.crypto.getRandomValues){document.getElementById('avisoCodigo').textContent='Este navegador não oferece geração segura. Use um navegador atualizado.';return;}
+ var bytes=new Uint8Array(16);window.crypto.getRandomValues(bytes);input.value=Array.from(bytes,function(n){return n.toString(16).padStart(2,'0');}).join('');input.dispatchEvent(new Event('input',{bubbles:true}));
+};
+atualizarAvisoCodigo();
+
+document.getElementById("salvar").onclick = function () {
+  fichas[atual] = lerTela();
+  gravar();
+  montaLista();
+  var aviso = document.getElementById("aviso");
+  function msg(t) {
+    aviso.textContent = t;
+    aviso.style.display = "block";
+    setTimeout(function () { aviso.style.display = "none"; }, 3500);
+  }
+  if (fichas[atual].sistemaTeste) { msg("Ficha de sistema salva só neste aparelho. Compartilhamento na mesa ainda não está pronto."); return; }
+  if (!window.publicar) { msg("Ficha salva neste aparelho."); return; }
+  var fichaPublica = Object.assign({}, fichas[atual]);
+  delete fichaPublica.sistemaTeste; delete fichaPublica.valoresSistemas;
+  window.publicar(atual, fichaPublica).then(function (r) { msg(r); });
+};
+
+function rolarDados() {
+  var qtd = Number(document.getElementById("qtdDados").value);
+  var lados = Number(document.getElementById("ladosDados").value);
+  var campoMod = document.getElementById("modDados");
+  var mod = campoMod.value === "" ? 0 : Number(campoMod.value);
+  var saida = document.getElementById("resultadoDados");
+
+  if (!Number.isInteger(qtd) || qtd < 1 || qtd > 100) {
+    saida.textContent = "Escolha de 1 a 100 dados.";
+    return;
+  }
+  if (!Number.isInteger(lados) || lados < 2 || lados > 1000000 || !Number.isFinite(mod)) {
+    saida.textContent = "Os lados precisam ser um número inteiro entre 2 e 1.000.000.";
+    return;
+  }
+
+  var resultados = [];
+  for (var i = 0; i < qtd; i++) {
+    resultados.push(Math.floor(Math.random() * lados) + 1);
+  }
+  var soma = resultados.reduce(function (total, valor) { return total + valor; }, 0);
+  var total = soma + mod;
+  var textoMod = mod > 0 ? " + " + mod : mod < 0 ? " - " + Math.abs(mod) : "";
+  saida.textContent = qtd + "d" + lados + textoMod + " → " + resultados.join(" + ") + textoMod + " = " + total;
+}
+
+var chaveRolagensRapidas='rpgHubRolagensRapidas-v1';
+function lerRolagensRapidas(){try{var d=JSON.parse(localStorage.getItem(chaveRolagensRapidas)||'[]');return Array.isArray(d)?d.slice(0,20):[];}catch(_){return[];}}
+function salvarRolagensRapidas(d){localStorage.setItem(chaveRolagensRapidas,JSON.stringify(d.slice(0,20)));}
+function executarFormulaDado(formula){var m=/^(\d{1,3})d(\d{1,7})([+-]\d{1,6})?$/i.exec(String(formula||'').replace(/\s+/g,''));if(!m)return{erro:'Use formato simples como 1d20+4 ou 2d6.'};var q=Number(m[1]),l=Number(m[2]),mod=Number(m[3]||0);if(q<1||q>100||l<2||l>1000000||!Number.isSafeInteger(mod))return{erro:'Limite: 1–100 dados, 2–1.000.000 lados e modificador até 6 dígitos.'};var dados=[];for(var i=0;i<q;i++)dados.push(Math.floor(Math.random()*l)+1);var soma=dados.reduce(function(a,b){return a+b;},0),total=soma+mod;return{texto:q+'d'+l+(mod>0?' + '+mod:mod<0?' - '+Math.abs(mod):'')+' → '+dados.join(' + ')+(mod?' '+(mod>0?'+':'−')+' '+Math.abs(mod):'')+' = '+total,total:total,dados:dados};}
+function rolarAcaoRapida(i){var a=lerRolagensRapidas()[i];if(!a)return;var r=executarFormulaDado(a.formula),av=document.getElementById('avisoRolagemRapida');if(r.erro){av.textContent=r.erro;return;}av.textContent=a.nome+': '+r.texto;var hist=[];try{hist=JSON.parse(localStorage.getItem('rpgHubHistoricoRolagens')||'[]');if(!Array.isArray(hist))hist=[];}catch(_){}hist.unshift({nome:a.nome,formula:a.formula,texto:r.texto,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});hist=hist.slice(0,8);try{localStorage.setItem('rpgHubHistoricoRolagens',JSON.stringify(hist));}catch(_){}mostrarHistoricoRolagens();}
+function mostrarHistoricoRolagens(){var el=document.getElementById('historicoRolagens');if(!el)return;el.replaceChildren();var h=[];try{h=JSON.parse(localStorage.getItem('rpgHubHistoricoRolagens')||'[]');}catch(_){}if(!Array.isArray(h)||!h.length){el.textContent='As rolagens rápidas aparecerão aqui.';return;}h.slice(0,8).forEach(function(x){var row=document.createElement('div');row.className='roll-entry';var b=document.createElement('b');b.textContent=x.nome+' · '+x.hora;row.appendChild(b);row.appendChild(document.createTextNode(' — '+x.texto));el.appendChild(row);});}
+function mostrarRolagensRapidas(){var el=document.getElementById('listaRolagensRapidas');if(!el)return;el.replaceChildren();var a=lerRolagensRapidas();if(!a.length){el.textContent='Nenhuma ação rápida ainda.';return;}a.forEach(function(x,i){var row=document.createElement('div');row.className='quick-roll-item';var go=document.createElement('button');go.type='button';go.className='roll-now';go.textContent=x.nome+' · '+x.formula;go.onclick=function(){rolarAcaoRapida(i);};row.appendChild(go);var del=document.createElement('button');del.type='button';del.className='cinza';del.textContent='Remover';del.setAttribute('aria-label','Remover '+x.nome);del.onclick=function(){var d=lerRolagensRapidas();d.splice(i,1);salvarRolagensRapidas(d);mostrarRolagensRapidas();};row.appendChild(del);el.appendChild(row);});}
+document.getElementById('adicionarRolagemRapida').onclick=function(){var nome=document.getElementById('nomeRolagemRapida').value.trim(),formula=document.getElementById('formulaRolagemRapida').value.trim(),out=document.getElementById('avisoRolagemRapida'),r=executarFormulaDado(formula);if(!nome){out.textContent='Dê um nome para a ação.';return;}if(r.erro){out.textContent=r.erro;return;}var a=lerRolagensRapidas();if(a.length>=20){out.textContent='Limite de 20 ações rápidas neste aparelho.';return;}a.push({nome:nome.slice(0,32),formula:formula});try{salvarRolagensRapidas(a);out.textContent='Ação adicionada neste navegador.';document.getElementById('nomeRolagemRapida').value='';document.getElementById('formulaRolagemRapida').value='';mostrarRolagensRapidas();}catch(_){out.textContent='Não foi possível salvar no armazenamento do navegador.';}};
+mostrarRolagensRapidas();mostrarHistoricoRolagens();
+
+var chaveIniciativa='rpgHubIniciativaLocal-v1', turnoAtual=0;
+function lerIniciativa(){try{var d=JSON.parse(localStorage.getItem(chaveIniciativa)||'[]');return Array.isArray(d)?d:[];}catch(_){return[];}}
+function guardarIniciativa(d){localStorage.setItem(chaveIniciativa,JSON.stringify(d));}
+function renderIniciativa(){var el=document.getElementById('listaIniciativa');if(!el)return;var d=lerIniciativa();el.replaceChildren();if(!d.length){el.textContent='A ordem de iniciativa está vazia.';turnoAtual=0;return;}if(turnoAtual>=d.length)turnoAtual=0;d.forEach(function(x,i){var row=document.createElement('div');row.className='initiative-entry'+(i===turnoAtual?' active':'');var num=document.createElement('span');num.className='turn-order';num.textContent=(i+1)+'.';row.appendChild(num);var nome=document.createElement('b');nome.textContent=x.nome;row.appendChild(nome);var valor=document.createElement('span');valor.textContent='Iniciativa '+x.valor;row.appendChild(valor);var remove=document.createElement('button');remove.type='button';remove.className='cinza';remove.textContent='Tirar';remove.onclick=function(){d.splice(i,1);if(i<turnoAtual)turnoAtual=Math.max(0,turnoAtual-1);guardarIniciativa(d);renderIniciativa();};row.appendChild(remove);el.appendChild(row);});}
+document.getElementById('adicionarIniciativa').onclick=function(){var n=document.getElementById('nomeIniciativa'),v=document.getElementById('valorIniciativa'),nome=n.value.trim(),valor=Number(v.value),av=document.getElementById('avisoIniciativa');if(!nome||v.value===''||!Number.isFinite(valor)){av.textContent='Preencha o nome e um valor de iniciativa válido.';return;}var d=lerIniciativa();if(d.length>=40){av.textContent='Limite de 40 participantes nesta ordem local.';return;}d.push({nome:nome.slice(0,50),valor:valor,ordem:Date.now()});d.sort(function(a,b){return b.valor-a.valor||a.ordem-b.ordem;});try{guardarIniciativa(d);turnoAtual=0;renderIniciativa();n.value='';v.value='';av.textContent='Ordem atualizada neste navegador.';}catch(_){av.textContent='Não foi possível salvar a ordem no navegador.';}};
+document.getElementById('proximoTurno').onclick=function(){var d=lerIniciativa();if(!d.length){document.getElementById('avisoIniciativa').textContent='Adicione alguém primeiro.';return;}turnoAtual=(turnoAtual+1)%d.length;renderIniciativa();document.getElementById('avisoIniciativa').textContent='Turno de '+d[turnoAtual].nome+'.';};
+document.getElementById('limparIniciativa').onclick=function(){if(!lerIniciativa().length)return;if(!confirm('Limpar a ordem de iniciativa deste navegador?'))return;try{guardarIniciativa([]);turnoAtual=0;renderIniciativa();document.getElementById('avisoIniciativa').textContent='Ordem limpa.';}catch(_){document.getElementById('avisoIniciativa').textContent='Não foi possível limpar.';}};
+renderIniciativa();
+
+function mudaVida(n) {
+  var v = document.getElementById("vida");
+  v.value = Number(v.value) + n;
+  checaMorte();
+}
+
+function aplicar(sinal) {
+  var campoValor = document.getElementById("valor");
+  if (campoValor.value === "") return;
+  var valor = Number(campoValor.value);
+  var v = document.getElementById("vida");
+  v.value = Number(v.value) + sinal * valor;
+  campoValor.value = "";
+  checaMorte();
+}
+
+if (Object.keys(fichas).length === 0) {
+  var antiga = {};
+  campos.forEach(function (id) { antiga[id] = localStorage.getItem(id) || ""; });
+  atual = "p" + Date.now();
+  fichas[atual] = antiga;
+  gravar();
+}
+if (!fichas[atual]) atual = Object.keys(fichas)[0];
+montaLista();
+mostra();
+listarArquivos();
+mostrarLinksMusica();
+mostrarCatalogoCards();
+montarBibliotecaLivros();
+// Separate screens preserve the original elements, handlers and local storage.
+var divisoesHub={catalogoSistemas:['catalogoSistemas','configurarSistemas'],loja:['loja'],livrosRegras:['livrosRegras','arquivos'],novidades:['novidades'],personagens:['personagens','areaFicha'],ferramentas:['ferramentas'],musica:['musica'],sessaoMesa:['sessaoMesa'],login:['login']};
+var areasHub={};var raizHub=document.querySelector('.ficha');
+Object.keys(divisoesHub).forEach(function(key){var bloco=document.createElement('div');bloco.className='area-hub';bloco.setAttribute('data-area',key);bloco.hidden=true;divisoesHub[key].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=false;if(el.tagName==='DETAILS')el.open=true;bloco.appendChild(el);}});raizHub.appendChild(bloco);areasHub[key]=bloco;});
+var ajudaHub=document.querySelector('details.ajuda:not([id])');if(ajudaHub)areasHub.catalogoSistemas.prepend(ajudaHub);
+var salvarFichaAtalho=document.createElement('button');salvarFichaAtalho.type='button';salvarFichaAtalho.textContent='Salvar ficha';salvarFichaAtalho.onclick=function(){document.getElementById('salvar').click();};document.getElementById('areaFicha').appendChild(salvarFichaAtalho);
+var avisoFicha=document.createElement('p');avisoFicha.id='avisoFicha';avisoFicha.setAttribute('aria-live','polite');document.getElementById('areaFicha').appendChild(avisoFicha);
+var observadorAviso=new MutationObserver(function(){var origem=document.getElementById('aviso');avisoFicha.textContent=origem.textContent;avisoFicha.style.display=origem.style.display;});observadorAviso.observe(document.getElementById('aviso'),{attributes:true,childList:true,characterData:true,subtree:true});
+function abrirArea(id){var key=id==='configurarSistemas'?'catalogoSistemas':id==='areaFicha'?'personagens':id==='arquivos'?'livrosRegras':id;if(!areasHub[key])key='catalogoSistemas';Object.keys(areasHub).forEach(function(k){areasHub[k].hidden=k!==key;});document.querySelectorAll('.menu a').forEach(function(a){if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+function trocarAreaPorHash(){abrirArea(location.hash.slice(1)||'catalogoSistemas');}
+document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){abrirArea(a.getAttribute('href').slice(1));});});
+
+function aplicarTemaHub(tema){var permitidos=['noite','oled','azul','claro'];if(!permitidos.includes(tema))tema='noite';document.body.setAttribute('data-theme',tema);try{localStorage.setItem('rpgHubTemaVisual',tema);}catch(e){}var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',tema==='claro'?'#f2f4f7':tema==='oled'?'#000000':tema==='azul'?'#08111f':'#0b0e13');['themeFront','themeApp'].forEach(function(id){var el=document.getElementById(id);if(el)el.value=tema;});}
+try{aplicarTemaHub(localStorage.getItem('rpgHubTemaVisual')||'noite');}catch(e){aplicarTemaHub('noite');}
+['themeFront','themeApp'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){aplicarTemaHub(el.value);});});
+function abrirInicio(){document.body.classList.remove('app-open');if(location.hash!=='#frontDoor')location.hash='frontDoor';window.scrollTo({top:0,behavior:'smooth'});}
+function abrirAplicativo(hash){document.body.classList.add('app-open');if(hash&&location.hash!=='#'+hash)location.hash=hash;else{abrirArea(hash||'catalogoSistemas');if(hash){var destino=document.getElementById(hash);if(destino)destino.scrollIntoView({block:'start'});}}}
+
+document.getElementById('homeNav').addEventListener('click',function(){document.body.classList.remove('app-open');window.scrollTo({top:0,behavior:'smooth'});});
+var installEvent=null;var installHelp=document.getElementById('installHelp');var installStatus=document.getElementById('installStatus');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installEvent=e;});
+window.addEventListener('appinstalled',function(){installEvent=null;if(installStatus)installStatus.textContent='Instalação concluída. Você pode abrir o RPG Hub pela tela inicial ou pelo menu de aplicativos.';});
+document.getElementById('installHub').addEventListener('click',function(){installHelp.hidden=false;installHelp.open=true;installHelp.scrollIntoView({behavior:'smooth',block:'nearest'});if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true){installStatus.textContent='O RPG Hub parece já estar instalado neste dispositivo.';return;}if(installEvent){var solicitado=installEvent;installEvent=null;installStatus.textContent='Seu navegador pode exibir uma solicitação de instalação. Se ela não aparecer ou você preferir, use as opções específicas abaixo.';try{solicitado.prompt();solicitado.userChoice.then(function(res){installStatus.textContent=res&&res.outcome==='accepted'?'O navegador aceitou a solicitação de instalação. A conclusão depende do navegador e do dispositivo.':'A solicitação foi cancelada ou adiada. Você ainda pode usar as opções do menu do navegador.';}).catch(function(){installStatus.textContent='Não foi possível abrir a solicitação nesta sessão. Use as opções do menu do navegador abaixo.';});}catch(e){installStatus.textContent='Não foi possível abrir a solicitação nesta sessão. Use as opções do menu do navegador abaixo.';}}else{installStatus.textContent='Este navegador não disponibilizou uma janela de instalação agora. Siga as opções específicas acima; nem todos os navegadores oferecem instalação.';}});
+function trocarAreaPorHash(){var rota=location.hash.slice(1);if(rota==='frontDoor'){document.body.classList.remove('app-open');window.scrollTo({top:0});return;}if(rota){document.body.classList.add('app-open');abrirArea(rota);}else{document.body.classList.remove('app-open');}}
+window.addEventListener('hashchange',trocarAreaPorHash);
+// This replaces the earlier initial hash handler: a fresh home is a single landing, not an extra modal.
+trocarAreaPorHash();
+
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, set, remove, onValue, get } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+var firebaseConfig = {
+  apiKey: "AIzaSyDl3bn2DM8XQToZXk1p9Ar-n5hFxuWbnBg",
+  authDomain: "rpg-hub-5868c.firebaseapp.com",
+  databaseURL: "https://rpg-hub-5868c-default-rtdb.firebaseio.com",
+  projectId: "rpg-hub-5868c",
+  storageBucket: "rpg-hub-5868c.firebasestorage.app",
+  messagingSenderId: "534041201471",
+  appId: "1:534041201471:web:bbac4c987811be67b0a18a"
+};
+
+var app = initializeApp(firebaseConfig);
+var db = getDatabase(app);
+var auth = getAuth(app);
+var parar = null;
+var usuario = null;
+
+function $(id) { return document.getElementById(id); }
+function loginMsg(t) { $("loginMsg").textContent = t || ""; }
+
+function erroLogin(e) {
+  var c = e && e.code ? e.code : "";
+  if (c.indexOf("invalid-email") !== -1) return "E-mail inválido.";
+  if (c.indexOf("weak-password") !== -1) return "Senha fraca: use pelo menos 6 caracteres.";
+  if (c.indexOf("email-already-in-use") !== -1) return "Esse e-mail já tem conta. Toque em Entrar.";
+  if (c.indexOf("invalid-credential") !== -1 || c.indexOf("wrong-password") !== -1 || c.indexOf("user-not-found") !== -1) return "E-mail ou senha incorretos.";
+  if (c.indexOf("popup-closed") !== -1) return "Login cancelado.";
+  if (c.indexOf("unauthorized-domain") !== -1) return "Este site ainda não foi autorizado no Firebase.";
+  if (c.indexOf("operation-not-allowed") !== -1) return "Esse tipo de login ainda não foi ativado no Firebase.";
+  return "Não deu certo (" + c + ").";
+}
+
+window.pararVisualizacaoMesa = function () {
+  if (parar) { parar(); parar = null; }
+  $("painel").replaceChildren();
+};
+onAuthStateChanged(auth, function (u) {
+  if ((usuario && usuario.uid) !== (u && u.uid)) window.pararVisualizacaoMesa();
+  usuario = u;
+  $("deslogado").style.display = u ? "none" : "block";
+  $("logado").style.display = u ? "block" : "none";
+  $("quem").textContent = u ? (u.displayName || u.email) : "";
+  loginMsg(u ? "" : "Sem login, a ficha fica só neste aparelho.");
+});
+
+$("btnGoogle").onclick = function () {
+  loginMsg("Abrindo o Google...");
+  signInWithPopup(auth, new GoogleAuthProvider()).catch(function (e) { loginMsg(erroLogin(e)); });
+};
+$("btnEntrar").onclick = function () {
+  signInWithEmailAndPassword(auth, $("email").value.trim(), $("senha").value).catch(function (e) { loginMsg(erroLogin(e)); });
+};
+$("btnCriar").onclick = function () {
+  createUserWithEmailAndPassword(auth, $("email").value.trim(), $("senha").value).catch(function (e) { loginMsg(erroLogin(e)); });
+};
+$("btnSair").onclick = function () { signOut(auth); };
+
+function codigoMesa() {
+  return $("mesa").value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+window.publicar = function (id, ficha) {
+  var c = codigoMesa();
+  if (!usuario) return Promise.resolve("Ficha salva neste aparelho. Entre na sua conta pra enviar pra mesa.");
+  if (!c) return Promise.resolve("Ficha salva neste aparelho. Digite o código da mesa pra enviar.");
+  if (ficha.extras && ficha.extras.length > 2000) return Promise.resolve("Ficha salva neste aparelho. Encurte os campos extras antes de enviar para a mesa.");
+  var dados = {};
+  Object.keys(ficha).forEach(function (k) { dados[k] = String(ficha[k]).slice(0, 2000); });
+  dados.dono = usuario.uid;
+  return set(ref(db, "mesas/" + c + "/fichas/" + id), dados).then(function () {
+    return "Ficha salva e enviada pra mesa!";
+  }).catch(function () {
+    return "Ficha salva aqui, mas a mesa recusou o envio.";
+  });
+};
+
+window.apagarDaMesa = function (id) {
+  var c = codigoMesa();
+  if (!c || !usuario) return Promise.resolve('Ficha apagada deste navegador. Sem conta conectada e código preenchido, qualquer cópia na mesa permanece lá.');
+  return remove(ref(db, "mesas/" + c + "/fichas/" + id)).then(function(){return 'Ficha apagada deste navegador e removida da mesa informada (se estava nela).';}).catch(function(){return 'Ficha apagada deste navegador, mas não foi possível remover a cópia da mesa.';});
+};
+
+window.souMestre = function () {
+  var painel = $("painel");
+  var c = codigoMesa();
+  if (!usuario) { painel.textContent = "Entre na sua conta primeiro."; return; }
+  if (!c) { painel.textContent = "Digite o código da mesa primeiro."; return; }
+  get(ref(db, "mesas/" + c + "/mestre")).then(function (s) {
+    if (s.exists() && s.val() !== usuario.uid) { painel.textContent = "Essa mesa já tem mestre."; return; }
+    return set(ref(db, "mesas/" + c + "/mestre"), usuario.uid).then(function () {
+      painel.textContent = "Você agora é o mestre desta mesa.";
+    });
+  }).catch(function () { painel.textContent = "Não deu pra assumir a mesa."; });
+};
+
+window.verMesa = function () {
+  var painel = $("painel");
+  var c = codigoMesa();
+  if (!usuario) { painel.textContent = "Entre na sua conta pra ver a mesa."; return; }
+  if (!c) { painel.textContent = "Digite o código da mesa primeiro."; return; }
+  if (parar) { parar(); parar = null; }
+  painel.textContent = "Carregando...";
+  parar = onValue(ref(db, "mesas/" + c + "/fichas"), function (snap) {
+    painel.innerHTML = "";
+    var dados = snap.val();
+    if (!dados) { painel.textContent = "Nenhuma ficha nessa mesa ainda."; return; }
+    Object.keys(dados).forEach(function (id) {
+      var f = dados[id];
+      var card = document.createElement("div");
+      card.className = "card" + (Number(f.vida) <= 0 ? " morto" : "");
+      var t = document.createElement("div");
+      var b = document.createElement("b");
+      b.textContent = f.nome || "Sem nome";
+      t.appendChild(b);
+      if (Number(f.vida) <= 0) t.appendChild(document.createTextNode(" \uD83D\uDC80"));
+      card.appendChild(t);
+      var s = document.createElement("div");
+      s.textContent = "Vida " + (f.vida || 0) + " | For " + (f.forca || 0) + " | Agi " + (f.agilidade || 0) + " | Int " + (f.inteligencia || 0);
+      card.appendChild(s);
+      if (f.inventario) {
+        var i = document.createElement("div");
+        i.textContent = "Inventário: " + f.inventario;
+        card.appendChild(i);
+      }
+      var extras = window.lerExtrasDaFicha(f.extras);
+      extras.forEach(function (campo) {
+        if (!campo.valor) return;
+        var linhaExtra = document.createElement("div");
+        linhaExtra.textContent = campo.nome + ": " + campo.valor;
+        card.appendChild(linhaExtra);
+      });
+      painel.appendChild(card);
+    });
+  }, function () {
+    painel.textContent = "A mesa recusou o acesso.";
+  });
+};
+</script>
+
+
+<script>
+/* Welcome once on this browser; no remote assets or tracking. */
+(function(){
+  var key='rpgHubWelcomeSeenV1';
+  try{if(localStorage.getItem(key)==='1')return;}catch(_){/* still allow dismissing this visit */}
+  var css=document.createElement('style');css.textContent='.welcome-layer{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:18px;background:#05080dcc;backdrop-filter:blur(8px);animation:welcomeFade .35s ease-out}.welcome-card{width:min(100%,480px);padding:clamp(22px,5vw,36px);border:1px solid #51414a;border-radius:22px;background:linear-gradient(145deg,#20232d,#131922);box-shadow:0 24px 80px #000a;animation:welcomeRise .45s cubic-bezier(.2,.75,.25,1) both}.welcome-card .kicker{margin-top:0}.welcome-card h2{font-size:clamp(25px,6vw,34px);margin:6px 0}.welcome-card p{color:#c1cad5}.welcome-card button{max-width:220px;margin-top:16px}@keyframes welcomeFade{from{opacity:0}to{opacity:1}}@keyframes welcomeRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@media(prefers-reduced-motion:reduce){.welcome-layer,.welcome-card{animation:none;scroll-behavior:auto;transition:none}}';document.head.appendChild(css);
+  var layer=document.createElement('div');layer.className='welcome-layer';layer.setAttribute('role','presentation');
+  var card=document.createElement('section');card.className='welcome-card';card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','welcomeTitle');card.setAttribute('aria-describedby','welcomeText');
+  var kicker=document.createElement('p');kicker.className='kicker';kicker.textContent='Bem-vindo ao RPG Hub';
+  var title=document.createElement('h2');title.id='welcomeTitle';title.textContent='Sua mesa, seus sistemas';
+  var text=document.createElement('p');text.id='welcomeText';text.textContent='Organize fichas e materiais do seu jeito. Comece escolhendo um sistema; o que você cria neste teste fica neste navegador.';
+  var button=document.createElement('button');button.type='button';button.textContent='Entrar no RPG Hub';
+  function dismiss(){try{localStorage.setItem(key,'1');}catch(_){}if(layer.parentNode)layer.parentNode.removeChild(layer);}
+  button.addEventListener('click',dismiss);layer.addEventListener('keydown',function(e){if(e.key==='Escape')dismiss();});card.appendChild(kicker);card.appendChild(title);card.appendChild(text);card.appendChild(button);layer.appendChild(card);document.body.appendChild(layer);button.focus();
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById('installHub'); if(!b)return;
+var d=document.createElement('dialog'); d.id='rpgInstallChooser';
+d.innerHTML='<section class="ri-box"><button data-close type="button" class="ri-close" aria-label="Fechar">×</button><h2>Instalar o RPG Hub</h2><p>Escolha seu sistema. Instaladores nativos ainda não foram publicados; não há arquivos de download disponíveis.</p><nav class="ri-platforms"><button data-os="Windows">Windows</button><button data-os="Linux">Linux</button><button data-os="Android">Android</button></nav><section data-info hidden aria-live="polite"></section><p class="ri-note"><b>Seus dados:</b> fichas, sistemas, arquivos e configurações locais ficam neste navegador/dispositivo. Um app nativo pode ter armazenamento separado; nada será apagado ou migrado automaticamente. Login Google por popup e os demais logins precisam ser testados em cada aplicativo.</p><button type="button" data-pwa class="ri-pwa">Usar a versão web / opções PWA (não é app nativo)</button></section>';
+var s=document.createElement('style');s.textContent='#rpgInstallChooser{width:min(620px,calc(100% - 24px));max-height:90vh;padding:0;border:1px solid var(--line,#39404c);border-radius:18px;background:var(--panel,#151922);color:var(--ink,#f4f6fa);box-shadow:0 24px 80px #0009}#rpgInstallChooser::backdrop{background:#000b;backdrop-filter:blur(3px)}.ri-box{position:relative;padding:22px}.ri-box h2{margin:0 50px 10px 0}.ri-box p{line-height:1.55}.ri-close{position:absolute!important;right:14px!important;top:12px!important;z-index:2;width:40px!important;height:38px!important;min-width:40px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;border:1px solid var(--line,#39404c)!important;border-radius:10px!important;background:var(--panel2,#222936)!important;color:inherit!important;font-size:22px!important;line-height:1!important;box-shadow:none!important}.ri-platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.ri-platforms button,.ri-pwa{border:1px solid var(--line,#39404c);border-radius:11px;padding:12px;background:var(--panel2,#222936);color:inherit;font-weight:800;cursor:pointer}.ri-platforms button:hover,.ri-pwa:hover{outline:2px solid var(--accent,#5488ff)}[data-info]{padding:14px;border-radius:12px;background:var(--panel2,#222936);line-height:1.5}[data-info] h3{margin:0 0 7px}.ri-note{padding:12px;background:var(--panel2,#222936);border-left:3px solid var(--accent,#5488ff);font-size:13px}.ri-pwa{width:100%;text-align:left}@media(max-width:430px){.ri-platforms{grid-template-columns:1fr}}';document.head.appendChild(s);document.body.appendChild(d);
+var info=d.querySelector('[data-info]');
+var texts={Windows:'<h3>Windows · x64</h3><p><b>Download:</b> instalador Windows não disponível. Não há .exe verificado publicado. A versão web continua disponível; PWA pelo navegador é uma alternativa, não um app nativo.</p>',Linux:'<h3>Linux · x86_64</h3><p><b>Download:</b> pacote Linux não disponível. Não há .AppImage/.deb verificado publicado. A versão web continua disponível; PWA pelo navegador é uma alternativa, não um app nativo.</p>',Android:'<h3>Android · APK</h3><p><b>Sim, é possível criar um APK</b>, mas não há APK construído, testado ou publicado para baixar. Uma versão de produção precisa de assinatura Android duradoura, controlada e guardada pelo Elias; a chave nunca deve ser publicada. APK de teste não substitui versão de produção. Login, compatibilidade e armazenamento precisam ser testados no app real.</p>'};
+b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();if(!d.open)d.showModal()},{capture:true});
+d.addEventListener('click',function(e){var p=e.target.closest('[data-os]');if(p){info.innerHTML=texts[p.dataset.os];info.hidden=false;return}if(e.target.closest('[data-close]')||e.target===d){d.close();return}if(e.target.closest('[data-pwa]')){d.close();var h=document.getElementById('installHelp');if(h){h.hidden=false;h.open=true;h.scrollIntoView({behavior:'smooth',block:'nearest'});}}});
+var h=document.getElementById('installHelp');if(h)h.innerHTML='<summary>Instalar a versão web pelo navegador (PWA, opcional)</summary><p>Isso instala/atalha o site; não baixa instalador Windows/Linux nem APK Android.</p><ul><li><b>Windows:</b> em Chrome/Edge, procure “Instalar RPG Hub” no menu ou na barra de endereço.</li><li><b>Linux:</b> em navegador compatível, procure “Instalar página como app” no menu.</li><li><b>Android:</b> no Chrome, menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”.</li></ul><p>Disponibilidade varia por navegador/dispositivo. Dados locais não migram automaticamente para aplicativos nativos.</p>';
+})();
+</script>
+
+</body>
+</html>
